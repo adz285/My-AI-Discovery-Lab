@@ -1,0 +1,75 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="description" content="An interactive farm booking prototype by Adeel Ahmed. See how to recover a lost confirmation without booking twice."><title>Meadow Day · Adeel Ahmed</title>
+<style>
+*{box-sizing:border-box}body{background:#f7f5ed;color:#193d33;font:16px/1.45 'Segoe UI',sans-serif;margin:0}main{max-width:1120px;margin:auto;padding:0 24px 32px}header,.row,.between,footer{display:flex;align-items:center;gap:12px}.between,header,footer{justify-content:space-between}header{padding:21px 0;border-bottom:1px solid #ced6c8}.brand{font:bold 26px Georgia;letter-spacing:-1px}.brand b{color:#b44825}small,.sub{font-size:14px;color:#52675e}h1,h2,p{margin:0}h1,h2{font:normal clamp(34px,4vw,55px)/1.05 Georgia;letter-spacing:-.045em}h2{font-size:30px}button{font:inherit;font-weight:600;cursor:pointer;color:inherit;background:white;border:1px solid #b3c1b7;border-radius:12px;padding:11px 14px;min-height:44px}button:hover:enabled{background:#e7efdc}button:focus-visible,summary:focus-visible{outline:3px solid #b84823;outline-offset:3px}button:disabled{cursor:default;opacity:.55}.choice[aria-pressed=true]{box-shadow:inset 0 0 0 1px #245840;border-color:#245840;background:#e1efda}.grid{display:grid;grid-template-columns:1.13fr 1fr;gap:5%;margin:28px 0}.pic{width:100%;display:block;border-radius:22px}.k{font-weight:700;font-size:12px;letter-spacing:1.7px;text-transform:uppercase;color:#93401f;margin:19px 0 9px}.intro{margin:13px 0 16px;max-width:480px}.tags{display:flex;flex-wrap:wrap;gap:8px}.tags span{border-radius:22px;padding:6px 12px;background:#ebe8d9;font-size:14px}.card{background:#fff;border-radius:22px;box-shadow:0 5px 22px #213c2710;padding:26px;border:1px solid #e2e2d9}.options{display:grid;gap:8px;grid-template-columns:repeat(3,1fr);margin:12px 0 16px}.line{padding:9px 0;border-bottom:1px solid #e1e5dd}.step{width:44px;padding:0;font-size:21px;border-radius:50%}.row strong{min-width:16px;text-align:center}.cta{background:#174936;color:white;width:100%;border:none;margin-top:14px;padding:15px}.cta:hover:enabled{background:#27694e}#notice{padding:12px 14px;background:#fff1d6;border-radius:10px;font-size:15px;margin-top:12px}#notice:empty{display:none}#notice.good{background:#dfefda}.total{margin-top:14px;font-size:19px}.lab{background:#173f35;color:white;border-radius:20px;padding:21px 24px}.lab small{color:#d5e5d5}.lab button{background:transparent;border-color:#759387;color:white;font-size:14px}.lab button:hover:enabled,.lab button[aria-pressed=true]{background:#f9d780;border-color:#f9d780;color:#263f2b}.lab .row{flex-wrap:wrap;margin:15px 0;gap:8px}#trace{font:14px/1.6 Consolas,monospace;color:#e8f3dd;overflow-wrap:anywhere}.lab h2{font-size:25px}.lab summary{cursor:pointer;padding-top:12px}footer{padding:18px 0;font-size:13px;color:#52675e}#proof{font-size:14px;max-width:780px}#proof p{margin-top:10px}
+@media(max-width:800px){.grid{grid-template-columns:1fr;gap:20px;margin:16px 0}main{padding:0 14px 20px}.card,.lab{padding:17px}.pic{max-height:230px;object-fit:cover}.options{gap:5px}.options button{padding:10px 2px;font-size:14px}header small{max-width:130px;text-align:right}.brand{font-size:22px}.row{gap:7px}footer{flex-wrap:wrap}.k{margin-top:14px}.lab .between{flex-wrap:wrap}}
+</style>
+<main><header><div class="brand"><b>✳</b> Meadow Day</div><small>Adeel Ahmed · Independent prototype</small></header>
+<div class="grid"><section>
+<svg class="pic" viewBox="0 0 600 340" role="img" aria-label="Two sheep in a sunny meadow beside a red barn and rolling hills">
+<defs><g id="tree"><path fill="#264937" d="M-4 0v-63h8V0z"/><ellipse cy="-55" rx="23" ry="43" fill="#295844"/><path d="M0-88V-17Q36-59 0-88" fill="#437254"/></g>
+<g id="sheep"><ellipse rx="49" ry="8" cy="5" fill="#385d3a" opacity=".55"/><path d="M-22 2v-30M21 2v-30" stroke="#283d36" stroke-width="8" stroke-linecap="round"/><g fill="#fff9e9"><ellipse cy="-35" rx="44" ry="27"/><circle cx="-24" cy="-48" r="19"/><circle cy="-51" r="21"/><circle cx="21" cy="-49" r="18"/></g><g fill="#273e39"><ellipse cx="37" cy="-38" rx="16" ry="21"/><ellipse cx="19" cy="-49" rx="11" ry="5"/><ellipse cx="54" cy="-49" rx="11" ry="5"/></g><path d="M24-52Q26-72 44-60Q55-59 50-51Z" fill="#fff8e7"/><circle fill="white" cx="32" cy="-41" r="2"/><circle fill="white" cx="44" cy="-41" r="2"/></g></defs>
+<rect width="600" height="340" fill="#abd8d4"/><circle cx="436" cy="76" r="46" fill="#ffdf89"/><path fill="#faf4db" d="M30 70Q42 45 65 51Q93 12 128 53Q162 48 171 70ZM251 99Q270 67 293 84Q320 72 335 99Z"/>
+<path fill="#83ab86" d="M0 166Q125 86 306 157Q490 69 600 109V340H0Z"/><path fill="#d4cf71" d="M0 125Q163 127 360 212H0Z"/><path fill="#8daa50" d="M0 237Q300 200 600 121V340H0Z"/>
+<use href="#tree" x="330" y="192"/><use href="#tree" transform="translate(550 167) scale(.8)"/>
+<path fill="#ac492c" d="M370 187v-56l42-40 42 40v56Z"/><path fill="#853e2e" d="M454 187v-56h68v56Z"/><path fill="#254c42" d="M361 136l51-52h76l46 52h-84l-38-39-39 39Z"/><path fill="#502f29" stroke="#ffe8bd" stroke-width="4" d="M397 187v-42h30v42m-30-42 30 42m0-42-30 42"/><circle cx="412" cy="123" r="7" fill="#ffdf9a"/>
+<path d="M412 187Q270 211 455 238T540 340H348Q450 300 353 260T403 187" fill="#f3ce84"/>
+<path fill="#537e42" d="M0 176Q222 181 470 340H0Z"/><path fill="#295d44" d="M0 310Q302 357 600 204V340H0Z"/>
+<use href="#tree" transform="translate(40 212) scale(1.37)"/><use href="#sheep" transform="translate(160 268) scale(1.25)"/><use href="#sheep" transform="translate(290 297) scale(-.83 .83)"/>
+<g fill="#ffe397"><circle cx="0" cy="305" r="1"/><circle cx="113" cy="322" r="2"/><circle cx="226" cy="339" r="3"/><circle cx="339" cy="321" r="1"/><circle cx="452" cy="338" r="2"/><circle cx="565" cy="320" r="3"/><circle cx="78" cy="337" r="1"/><circle cx="191" cy="319" r="2"/><circle cx="304" cy="336" r="3"/><circle cx="417" cy="318" r="1"/><circle cx="530" cy="335" r="2"/><circle cx="43" cy="317" r="3"/><circle cx="156" cy="334" r="1"/><circle cx="269" cy="316" r="2"/><circle cx="382" cy="333" r="3"/><circle cx="495" cy="315" r="1"/><circle cx="8" cy="332" r="2"/><circle cx="121" cy="314" r="3"/><circle cx="234" cy="331" r="1"/><circle cx="347" cy="313" r="2"/><circle cx="460" cy="330" r="3"/><circle cx="573" cy="312" r="1"/><circle cx="86" cy="329" r="2"/><circle cx="199" cy="311" r="3"/><circle cx="312" cy="328" r="1"/><circle cx="425" cy="310" r="2"/><circle cx="538" cy="327" r="3"/><circle cx="51" cy="309" r="1"/><circle cx="164" cy="326" r="2"/><circle cx="277" cy="308" r="3"/><circle cx="390" cy="325" r="1"/><circle cx="503" cy="307" r="2"/><circle cx="16" cy="324" r="3"/><circle cx="129" cy="306" r="1"/><circle cx="242" cy="323" r="2"/><circle cx="355" cy="305" r="3"/><circle cx="468" cy="322" r="1"/></g></svg>
+<div class="k">Ribble Valley &nbsp; / &nbsp; Lancashire</div><h1>Meet the lambs</h1><p class="intro">Pull on your wellies and join the shepherd for a morning in the lambing barn. Then head out into the meadow to meet the flock.</p>
+<div class="tags"><span>60 minutes</span><span>All ages</span><span>Small groups</span></div>
+</section><section class="card"><div class="between"><h2>Plan your visit</h2><small>April 2027</small></div>
+<div id="dates" class="options" role="group" aria-label="Visit date"></div>
+<strong>Arrival time</strong><div id="times" class="options" role="group" aria-label="Arrival time"></div>
+<div id="guests"></div><div class="between total"><strong id="count"></strong><strong id="price"></strong></div>
+<div id="notice" aria-live="polite"></div><button class="cta" id="go"></button>
+<small style="display:block;text-align:center;margin-top:8px">Demo only · No payment or real booking</small></section></div>
+<section class="lab"><div class="between"><h2>What if the connection drops?</h2><button id="reset">Reset demo</button></div>
+<small>Choose a scenario, then try the booking above. Watch the simulated requests here.</small>
+<div class="row" id="modes"></div><div id="trace" aria-live="polite"></div>
+<details id="proof"><summary>Why the two connection failures need different buttons</summary><p>Before a reservation is sent, it’s safe to check availability again. Once it’s sent, a missing reply could mean the booking went through. Asking someone to book again could give them two reservations.</p><p>This demo keeps a reference in memory and looks it up after a lost reply. A live service would need to store the reference across refreshes, enforce uniqueness on the server and check capacity when confirming. All prices, places and responses here are fictional.</p></details></section>
+<footer><span>Independent design exercise · Built with OpenAI Codex</span><span>Fictional farm · Simulated bookings</span></footer></main>
+<script>
+const el=id=>document.getElementById(id), dates=['Sat 3','Sun 4','Sat 10'], times=['10:00','11:30','14:00'], modes=['Smooth visit','Slow connection','Last places taken','Lost confirmation'];
+let d,t,a,c,m,phase,checks,writes,reads,msg,log,timer;
+function reset(mode=0,keep=false){
+clearTimeout(timer);if(!keep){d=0;t=0;a=2;c=2}if(mode===2){t=0;if(a+c<=2){a=2;c=2}}m=mode;phase='start';checks=writes=reads=0;msg='';log='Ready to check availability.';paint()
+}
+function options(id,names,handler){
+names.forEach((name,i)=>{let b=document.createElement('button');b.textContent=name;b.className='choice';b.onclick=()=>handler(i);el(id).append(b)})
+}
+function edit(fn){fn();if(phase==='full'&&t===0&&a+c>2){paint();return}phase='start';msg='';log='Selection updated. Check availability again.';paint()}
+options('dates',dates,i=>edit(()=>d=i));options('times',times,i=>edit(()=>t=i));options('modes',modes,i=>{reset(i,true);if(innerWidth<=800)document.querySelector('.card').scrollIntoView({block:'center'})});
+for(let [key,title,price] of [['a','Adults',12],['c','Children',6]]){
+el('guests').insertAdjacentHTML('beforeend','<div class="between line"><div><strong>'+title+'</strong><br><small>£'+price+' each</small></div><div class="row"><button class="step" id="'+key+'minus" aria-label="Remove one '+title.toLowerCase().replace("children","child").replace("adults","adult")+'">−</button><strong id="'+key+'"></strong><button class="step" id="'+key+'plus" aria-label="Add one '+title.toLowerCase().replace("children","child").replace("adults","adult")+'">+</button></div></div>')
+for(let delta of [-1,1])el(key+(delta===1?'plus':'minus')).onclick=()=>edit(()=>key==='a'?a+=delta:c+=delta)
+}
+function paint(){
+let busy=phase==='busy',locked=busy||phase==='unknown'||phase==='done';
+for(let [id,v] of [['dates',d],['times',t],['modes',m]])Array.from(el(id).children).forEach((b,i)=>{b.setAttribute('aria-pressed',i===v);b.disabled=id==='modes'?busy:locked});
+el('a').textContent=a;el('c').textContent=c;
+el('aminus').disabled=locked||a===1;el('cminus').disabled=locked||c===0;el('aplus').disabled=el('cplus').disabled=locked||a+c>=8;
+el('count').textContent=(a+c)+' '+(a+c===1?'visitor':'visitors');el('price').textContent='£'+(12*a+6*c);
+el('notice').textContent=msg;el('notice').className=['ready','done'].includes(phase)?'good':'';
+el('go').disabled=busy;el('go').textContent=({start:'Check availability',busy:'Please wait…',retry:'Check again',full:'Try 11:30 instead',ready:'Confirm demo booking',unknown:'Check booking status',done:'Start another demo'})[phase];
+el('trace').textContent='Checks '+checks+' · Reservations '+writes+' · Status lookups '+reads+' — '+log;
+}
+function act(){
+if(phase==='busy')return;
+if(phase==='done'){reset();return}
+let next=phase;if(next==='full')t=1;
+phase='busy';msg=next==='unknown'?'Looking up your reservation…':next==='ready'?'Reserving your places…':'Checking places…';log=msg;paint();
+timer=setTimeout(()=>{
+if(next==='unknown'||next==='ready'){
+if(next==='unknown')reads++;else writes++;
+if(m===3&&!reads){phase='unknown';msg='We lost the connection after you pressed confirm. Your places may already be reserved. Check the status before trying again.';log='Reservation saved. Reply lost. No second booking sent.'}
+else{phase='done';msg='Demo confirmed · MD-0427 · '+dates[d]+' April at '+times[t]+' · '+(a+c)+' place'+(a+c===1?'':'s');log=reads?'Found MD-0427. Recovered the original reservation.':'Saved MD-0427.'}
+}else{
+checks++;
+if(m===1&&checks===1){phase='retry';msg='We couldn’t check availability. Nothing has been booked. Your choices are still here.';log='Availability timed out before booking.'}
+else if(m===2&&t===0&&a+c>2){phase='full';msg='Only 2 places left at 10:00. Keep your group together and try 11:30 on the same day.';log='Group exceeds remaining capacity.'}
+else{phase='ready';msg='Places available for '+dates[d]+' April at '+times[t]+'. Ready to confirm?';log='Enough places for your group.'}
+}paint();if(!el('go').disabled)el('go').focus({preventScroll:true})
+},700)}
+el('go').onclick=act;el('reset').onclick=()=>reset();reset(3);msg='Try a lost confirmation. Check availability, then confirm to see what happens when the reply goes missing.';paint()
+</script></html>
