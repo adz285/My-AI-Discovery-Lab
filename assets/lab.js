@@ -156,6 +156,15 @@ function show() {
   $('report').hidden=false;
   const empty=!listings[0].rows.length;
   $('kind').textContent=listings.some(l=>l.demo)?'Sample data · fictional products':'Product report';
+  if (listings.every(l=>l.demo)) {
+    const share=el('button','Copy demo link','plain');
+    share.onclick=async()=>{
+      const url=location.origin+'/#sample';
+      try { await navigator.clipboard.writeText(url);share.textContent='Demo link copied'; }
+      catch {share.replaceWith(el('span',url));}
+    };
+    $('kind').append(share);
+  } else if (location.hash==='#sample') history.replaceState(null,'',location.pathname+location.search);
   $('reportTitle').textContent=empty?'No product data found':'Would it make the shortlist?';
   $('context').textContent=empty?'We found no Product or ProductGroup in the initial JSON-LD. The shop may add it after loading or use a different format. Try a saved page under “Use page source”.':
     'Choose an offer and edit the brief. Try changing the price limit or adding a feature such as waterproof.';
@@ -287,3 +296,9 @@ $('download').onclick=()=>{
   a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),10000);
 };
+
+function openExample() {
+  if (location.hash==='#sample') $('demo').click();
+}
+window.addEventListener('hashchange',openExample);
+window.addEventListener('load',openExample,{once:true});

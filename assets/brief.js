@@ -27,6 +27,9 @@ export function assess(row,rows,{stock,budget,currency,wants}) {
     if (!match) fixes.push('Check “'+phrase+'” against the actual item. If accurate, add the specific detail to the listing and its structured fields.');
   }
   if (!row.typed) fixes.unshift('Check offers.@type. Attach an individual Offer with a price and stock state to this product.');
+  if (row.gtin && row.sku && rows.some(other=>other.gtin===row.gtin && other.sku && other.sku!==row.sku)) {
+    fixes.unshift('GTIN '+row.gtin+' appears on different SKUs. Check whether these are distinct variants sharing a parent barcode. Verify each against the manufacturer’s records.');
+  }
   if (issues.length) fixes.unshift('Reconcile conflicting '+issues.join(' and ')+' entries for this identifier across sellers, theme and apps.');
   fixes.push(...facts.filter(([,value])=>!value).map(([, ,fix])=>fix));
   const count = result.filter(t=>t.state==='yes').length;

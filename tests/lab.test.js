@@ -39,6 +39,11 @@ test('invalid JSON-LD, absent fields, aggregate offer and zero price',()=>{
   assert.equal(rows[0].price,'');
   assert.equal(rows[1].price,'0');
 });
+test('offer barcodes take priority and a shared parent barcode warrants a review',()=>{
+  const rows=read({...p,gtin:'123',offers:[{...offer,sku:'a',gtin13:'456'},{...offer,sku:'b'},{...offer,sku:'c'}]});
+  assert.equal(rows[0].gtin,'456');
+  assert.ok(assess(rows[1],rows,brief).fixes.some(s=>s.includes('different SKUs')));
+});
 test('restrict to public HTTPS and ordinary public IPv4 addresses',()=>{
   for(const url of ['http://shop.com','https://localhost','https://127.0.0.1/','https://[::1]','https://x:y@shop.com','https://shop.com:8080']) assert.throws(()=>publicPage(url));
   for(const ip of ['0.0.0.0','127.0.0.1','10.0.0.1','169.254.169.254','192.168.1.1','172.16.1.1','::1','100.64.0.1']) assert.equal(publicIP(ip),false);

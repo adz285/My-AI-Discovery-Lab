@@ -59,7 +59,9 @@ export function inspect(blocks) {
       }
       rows.push({
         name: label(p.name || g.name), brand: label(ref(p.brand || g.brand)),
-        sku: text(o.sku ?? p.sku), gtin: text(p.gtin || p.gtin13 || p.gtin14 || p.gtin12 || p.gtin8 || p.mpn || o.gtin),
+        sku: text(o.sku ?? p.sku),
+        gtin: text(o.gtin || o.gtin13 || o.gtin14 || o.gtin12 || o.gtin8 || p.gtin || p.gtin13 || p.gtin14 || p.gtin12 || p.gtin8),
+        mpn: text(o.mpn || p.mpn),
         image: link(ref(list(p.image ?? g.image)[0])), url: link(o.url || p.url),
         price: /^\d+(\.\d+)?$/.test(price) && Number.isFinite(+price) ? price : '',
         currency: /^[A-Z]{3}$/.test(currency) ? currency : '',
@@ -81,7 +83,7 @@ export function checks(r) {
       'Add a numeric offers.price and three-letter priceCurrency to this option.'],
     ['Availability',r.stock,'Set offers.availability from stock for this option, for example https://schema.org/OutOfStock.'],
     ['Product link',r.url,'Add an absolute URL that opens this exact option to the Product or Offer.'],
-    ['Identifier',r.sku || r.gtin,'Use the real SKU, GTIN or MPN for this option. Never invent an identifier.'],
+    ['Identifier',[r.sku && 'SKU '+r.sku,r.gtin && 'GTIN '+r.gtin,r.mpn && 'MPN '+r.mpn].filter(Boolean).join(' · '),'Use the real SKU, GTIN or MPN for this option. Never invent an identifier.'],
     ['Brand',r.brand,'Add the brand shown on the page as brand.name, if applicable.'],
     ['Image',r.image,'Supply the public image URL for this product.'],
     ['Specifications',r.attributes,'Publish relevant properties such as size, color, material or additionalProperty.']

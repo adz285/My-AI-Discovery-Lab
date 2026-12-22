@@ -142,6 +142,8 @@ article h2{font-size:30px;margin:36px 0 12px}
 .editInputs{display:grid;gap:9px;grid-template-columns:36% 1fr}
 .editor pre{white-space:pre-wrap;background:#102949;color:#f5faff;border-radius:8px;padding:12px}
 #restart{white-space:nowrap}
+#kind{flex-wrap:wrap}
+#kind .plain{text-transform:none;font-size:14px;letter-spacing:0}
 @media(max-width:520px){.editInputs{grid-template-columns:1fr;gap:0}.editor{padding:12px}}
 @media(max-width:1020px){
  #menu{display:block;font-weight:600;padding:12px 0}
