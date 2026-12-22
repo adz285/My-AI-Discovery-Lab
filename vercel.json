@@ -1,0 +1,14 @@
+{
+  "redirects": [
+    {"source":"/ai-discovery-audit.html","destination":"/#offers","permanent":true},
+    {"source":"/favicon.ico","destination":"/logo-icon.png","permanent":true},
+    {"source":"/og-image.png","destination":"/assets/social.jpg","permanent":true}
+  ],
+  "headers": [
+    {"source":"/(.*)","headers":[
+      {"key":"X-Content-Type-Options","value":"nosniff"},
+      {"key":"Referrer-Policy","value":"strict-origin-when-cross-origin"}
+    ]}
+  ],
+  "functions":{"api/check.js":{"maxDuration":15}}
+}

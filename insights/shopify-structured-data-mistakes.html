@@ -1,212 +1,45 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-GB">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shopify Structured Data Mistakes That Hurt Product Visibility | My AI Discovery Lab</title>
+<meta name="description" content="Four checks for stores where the theme, an app and the product feed tell different stories.">
 
-  <title>Shopify Structured Data Mistakes That Hurt Product Visibility</title>
-  <meta name="description" content="Common Shopify structured data mistakes limit product visibility. Learn how to fix schema markup properly for ecommerce stores." />
-  <meta name="robots" content="index,follow" />
-  <link rel="canonical" href="https://myaidiscoverylab.com/insights/shopify-structured-data-mistakes.html" />
+<link rel="canonical" href="https://www.myaidiscoverylab.com/insights/shopify-structured-data-mistakes.html">
+<link rel="icon" href="/logo-icon.png">
+<meta property="og:title" content="Shopify Structured Data Mistakes That Hurt Product Visibility | My AI Discovery Lab">
+<meta property="og:description" content="Four checks for stores where the theme, an app and the product feed tell different stories.">
+<meta property="og:image" content="https://www.myaidiscoverylab.com/assets/social.jpg">
+<meta property="og:url" content="https://www.myaidiscoverylab.com/insights/shopify-structured-data-mistakes.html">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/inter.woff2">
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
 
-  <!-- Open Graph -->
-  <meta property="og:title" content="Shopify Structured Data Mistakes That Hurt Product Visibility" />
-  <meta property="og:description" content="Common Shopify structured data mistakes limit product visibility. Learn how to fix schema markup properly for ecommerce stores." />
-  <meta property="og:type" content="article" />
-  <meta property="og:url" content="https://myaidiscoverylab.com/insights/shopify-structured-data-mistakes.html" />
-  <meta property="og:image" content="https://myaidiscoverylab.com/insights/shopify-structured-data-schema-hero.webp" />
-
-  <!-- Twitter -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Shopify Structured Data Mistakes That Hurt Product Visibility" />
-  <meta name="twitter:description" content="Common Shopify structured data mistakes limit product visibility. Learn how to fix schema markup properly for ecommerce stores." />
-  <meta name="twitter:image" content="https://myaidiscoverylab.com/insights/shopify-structured-data-schema-hero.webp" />
-
-  <link rel="icon" href="/favicon.ico" />
-
-  <!-- Inter Font -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CDN (matches site) -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <script>
-    window.__AIDL__ = {
-      GA4_ID: "G-7QQ93HP5N6",
-      ADSENSE_CLIENT: "ca-pub-7230693944040551"
-    };
-  </script>
-
-  <style>
-    html, body { overflow-x: hidden; }
-    img { max-width: 100%; height: auto; }
-    body { min-height: 100vh; background:#FFFFFF; color:#0B1220; font-family: Inter, system-ui, sans-serif; }
-    .article h2 { font-size: 1.5rem; font-weight: 600; margin-top: 2.5rem; }
-    .article p { margin-top: 1rem; line-height: 1.75; color:#475569; }
-    .article ul { margin-top: 1rem; padding-left: 1.25rem; list-style: disc; color:#475569; }
-    .article pre { background:#F6F8FB; padding:1rem; border-radius:12px; overflow:auto; margin-top:1rem; }
-  </style>
 </head>
-
-<body class="font-sans">
-
-<!-- NAV (matches other pages exactly) -->
-<header class="sticky top-0 z-50 border-b border-gray-200 bg-white">
-  <div class="mx-auto max-w-6xl px-4 sm:px-6 h-16 flex items-center justify-between">
-    <a href="/index.html" class="flex items-center gap-3">
-      <img src="/logo-icon.png" class="h-10 w-10 object-contain" alt="My AI Discovery Lab logo">
-      <span class="text-sm font-semibold text-[#0A2540]">My AI Discovery Lab</span>
-    </a>
-    <nav class="hidden md:flex gap-6 text-sm text-gray-600">
-      <a href="/snapshot.html" class="hover:text-black">Free Snapshot</a>
-      <a href="/index.html#offers" class="hover:text-black">Offers</a>
-      <a href="/insights.html" class="hover:text-black">Insights</a>
-    </nav>
-    <a href="https://buy.stripe.com/bJe14hglS2UQ5BgfrReQM00"
-       class="px-4 py-2 rounded-xl text-white bg-[#2563EB] font-semibold text-sm">
-       £149 Audit
-    </a>
-  </div>
-</header>
-
-<main class="mx-auto max-w-3xl px-4 sm:px-6 py-14 article">
-
-<h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-[#0A2540]">
-Shopify Structured Data Mistakes That Hurt Product Visibility
-</h1>
-
-<figure class="mt-8">
-  <img src="/insights/shopify-structured-data-schema-hero.webp"
-       alt="Structured data code overlay on ecommerce product page"
-       loading="eager">
-</figure>
-
-<p>
-Most Shopify stores have structured data.
-Almost none have it implemented correctly.
-</p>
-
-<p>
-If your schema markup is incomplete, duplicated, or mis-typed, search engines and AI systems don’t interpret your product properly.
-That limits visibility.
-</p>
-
-<h2>1. Using Generic Product Instead of the Correct Schema Type</h2>
-
-<figure>
-  <img src="/insights/schema-type-mistake.webp"
-       alt="Comparison of Product vs DietarySupplement schema types"
-       loading="lazy">
-</figure>
-
-<p>
-Many supplement stores use generic <code>Product</code> schema.
-This misses structured signals like active ingredient modelling and dosage representation.
-</p>
-
-<pre>{
- "@type": "Product"
-}</pre>
-
-<p>
-Instead, supplement brands should use <code>DietarySupplement</code> where applicable.
-</p>
-
-<h2>2. Incorrect Variant Offer Structure</h2>
-
-<figure>
-  <img src="/insights/variant-offer-structure.webp"
-       alt="Improper Shopify variant offer structure example"
-       loading="lazy">
-</figure>
-
-<p>
-Shopify frequently outputs only one Offer even when multiple variants exist.
-This causes price and availability confusion.
-</p>
-
-<ul>
-<li>Each variant must have its own Offer object</li>
-<li>SKU must match variant SKU</li>
-<li>GTIN must match the correct variant</li>
-</ul>
-
-<h2>3. Duplicate Schema from Apps</h2>
-
-<p>
-Apps often inject additional Product JSON-LD.
-This results in:
-</p>
-
-<ul>
-<li>Multiple Product objects</li>
-<li>Conflicting price signals</li>
-<li>Validation inconsistencies</li>
-</ul>
-
-<p>
-AI systems ignore inconsistent data.
-</p>
-
-<h2>4. Missing additionalProperty Modelling</h2>
-
-<figure>
-  <img src="/insights/additional-property-example.webp"
-       alt="JSON-LD additionalProperty example structure"
-       loading="lazy">
-</figure>
-
-<p>
-Critical product attributes like:
-</p>
-
-<ul>
-<li>Capsule count</li>
-<li>Potency percentage</li>
-<li>Form factor</li>
-<li>Country of manufacture</li>
-</ul>
-
-<p>
-Are rarely structured properly.
-That reduces machine readability.
-</p>
-
-<h2>Checklist</h2>
-
-<ul>
-<li>Correct schema type</li>
-<li>Variant-level Offer array</li>
-<li>No duplicate Product objects</li>
-<li>Accurate SKU + GTIN mapping</li>
-<li>Structured additionalProperty fields</li>
-</ul>
-
-<p class="mt-8 font-semibold text-[#0A2540]">
-If you’d like a structured breakdown of how your Shopify structured data is currently configured,
-<a href="/snapshot.html" class="text-[#2563EB] underline">request a Free Snapshot</a>.
-</p>
-
-<p class="mt-4">
-For a full implementation blueprint, see the
-<a href="https://buy.stripe.com/bJe14hglS2UQ5BgfrReQM00"
-   class="text-[#2563EB] underline">£149 AI Discovery Audit</a>.
-</p>
-
-</main>
-
-<!-- FOOTER -->
-<footer class="border-t border-gray-200 bg-white mt-16">
-  <div class="mx-auto max-w-6xl px-4 sm:px-6 py-10 text-sm text-gray-500">
-    © <span id="year"></span> My AI Discovery Lab.
-  </div>
-</footer>
-
-<script>
-document.getElementById("year").textContent = new Date().getFullYear();
-</script>
-
-</body>
-</html>
+<body id="top">
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="wrap bar"><a href="/" class="brand"><img src="/logo-icon.png" width="37" height="37" alt="">My AI Discovery Lab</a>
+<button id="menu" type="button" aria-expanded="false" aria-controls="navigation">Menu ☰</button>
+<nav id="navigation" aria-label="Main">
+<a href="/#checker" >Product checker</a>
+<a href="/#method">How it works</a><a href="/#offers">Services</a>
+<a href="/insights.html" aria-current="page">Insights</a>
+<a class="btn dark" href="https://buy.stripe.com/bJe14hglS2UQ5BgfrReQM00">Book £149 audit <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></nav></div></header>
+<main id="main"><section class="wrap space narrow"><div class="eyebrow"><a href="/insights.html">← Insights</a></div><h1>Shopify Structured Data Mistakes That Hurt Product Visibility</h1><p class="lead">Four checks for stores where the theme, an app and the product feed tell different stories.</p><article><img src="/insights/shopify-structured-data-schema-hero.webp" alt=""><h2>1. Treating a product group as one item</h2><p>Keep Product for the items you sell. For grouped variants, describe their shared properties with ProductGroup and connect the individual products with hasVariant or isVariantOf. List the dimensions that change, such as size and colour, in variesBy.</p>
+ <h2>2. Showing one price for every size</h2><p>Compare the cheapest available size and a sold-out size. Check the SKU, GTIN where assigned, link, price and stock state in each variant’s Offer against the actual page.</p>
+ <img loading="lazy" src="/insights/variant-offer-structure.webp" alt="Variant and offer structure example">
+ <h2>3. Publishing conflicting records</h2><p>A theme and an app can both output Product JSON-LD. Search the source for the same SKU twice. If the prices conflict, identify which template supplies each record and correct the outdated one. Multiple records can be intentional when products have different sellers or markets.</p>
+ <h2>4. Leaving specifications in prose</h2><p>Use fields such as material and color where applicable. For a detail without a dedicated property, a named PropertyValue in additionalProperty can communicate a verified fact, such as the number of pieces in a set.</p>
+ <img loading="lazy" src="/insights/additional-property-example.webp" alt="Example of named product attributes">
+ <p>Check the output against <a href="https://developers.google.com/search/docs/appearance/structured-data/product-variants">Google’s product variant guidance</a> and run the page through the <a href="https://search.google.com/test/rich-results">Rich Results Test</a> after publishing.</p></article><div class="actions"><a class="btn" href="/#checker">Check a product <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="btn outline" href="/snapshot.html">Request a free snapshot <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div></section></main>
+<footer><div class="wrap"><div class="bar"><a href="/" class="brand"><img src="/logo-icon.png" width="37" height="37" alt="">My AI Discovery Lab</a>
+<a href="/snapshot.html">Free snapshot</a><a href="/#faq">FAQ</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a>
+<button class="plain" id="settings">Cookie settings</button></div>
+<div class="bar small"><span>© My AI Discovery Lab</span><a href="mailto:audit@myaidiscoverylab.com">audit@myaidiscoverylab.com</a></div></div></footer>
+<dialog id="cookies" aria-labelledby="cookieTitle"><h2 id="cookieTitle">Cookie settings</h2>
+<p>Optional Google Analytics and AdSense cookies help measure traffic and support ads. They stay off unless you accept. <a href="/privacy.html">Privacy policy</a></p>
+<div class="actions"><button id="decline" class="btn outline">Decline</button><button id="accept" class="btn">Accept</button></div></dialog>
+</body></html>

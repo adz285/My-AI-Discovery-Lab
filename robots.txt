@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://myaidiscoverylab.com/sitemap.xml
+Sitemap: https://www.myaidiscoverylab.com/sitemap.xml
