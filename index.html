@@ -52,22 +52,37 @@
 </div></section>
 <section id="report" tabindex="-1" hidden class="wrap space">
 <div class="bar"><span id="kind" class="eyebrow"></span><a href="#checker" id="restart">New check ↑</a></div>
-<h2 id="reportTitle">Shopper test</h2>
-<p id="context"></p>
+<h2 id="reportTitle">AI readability report</h2>
+<p id="context">This report checks the data on the product page. It can show whether a listing fits a request, but it can’t predict an AI assistant’s choices.</p>
+<div id="requestLine"><strong>Shopper request</strong><span id="criteria"></span><button class="plain" id="changeBrief">Edit request ↓</button></div>
+<div id="overview"></div>
+<div id="verdict" role="status"></div>
+<div id="verifyBox"><span>Has an AI assistant recommended it? <strong id="observed">Not tested</strong></span>
+<button type="button" id="verify" class="plain">Check an actual AI answer ↓</button></div>
+<h3 id="briefTitle">What does the shopper need?</h3>
 <div id="brief" class="panel">
 <label>Max. price <span id="currency"></span><input type="number" min="0" step="any" id="budget" placeholder="Any"></label>
 <label>Must-have details <span>(separate with commas)</span><input id="wants" placeholder="e.g. orange, mesh, size 9" maxlength="180"></label>
 <label class="check"><input type="checkbox" checked id="stock"> In stock now</label></div>
-<div class="actions"><button class="btn outline" id="add">+ Compare another listing</button><button class="btn" id="download">Download fix list ↓</button><button class="plain" id="print">Print / PDF</button></div>
+<div class="actions"><button class="btn outline" id="add">+ Compare another listing</button><button class="btn" id="download">Download report ↓</button><button class="plain" id="print">Print / PDF</button><button class="plain" id="review">View updated results ↑</button></div>
 <div id="compare" hidden class="panel"><form id="second" class="scan"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 .1l3-3A5 5 0 0 0 13 3l-1.5 1.5M14 11a5 5 0 0 0-7-.1l-3 3A5 5 0 0 0 11 21l1.5-1.5"/></svg><input id="other" aria-label="Second product URL" inputmode="url" placeholder="Second product URL" required maxlength="2048"><button class="btn">Compare <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button></form>
 <label>Or choose a second saved page<input type="file" id="secondFile" accept=".html,.htm,.json,.jsonld,.txt"></label><p id="compareNote" role="status"></p></div>
-<div id="verdict" role="status"></div><div id="results"></div>
-<details id="blind"><summary>Test the same brief in an AI assistant</summary>
-<p>Try an unbranded search in a fresh chat with web access. See whether your product appears and check the sources. Results can vary from one search to the next.</p>
+<div id="results"></div>
+<details id="blind"><summary>Check a real AI shopping answer</summary>
+<p>Enter a product category. Copy the question into a fresh chat with web search enabled. It leaves out your store name so you can see whether the assistant finds you on its own.</p>
 <label>Product category<input id="category" maxlength="100" placeholder="e.g. trail running shoes"></label>
 <label>Shopper prompt<textarea id="prompt" readonly rows="4"></textarea></label>
-<button class="btn outline" id="copy">Copy shopper prompt</button><p class="small" id="copyStatus" role="status"></p></details>
-<p class="small">This is a rules-based test of product JSON-LD. Details use exact phrases in the name, brand, identifiers and specifications. A missing phrase means we couldn’t confirm it. Prices exclude delivery. AI services may use other sources.</p>
+<button class="btn outline" id="copy">Copy shopper prompt</button><p class="small" id="copyStatus" role="status"></p>
+<label for="answer">Paste the assistant’s answer, including product links</label>
+<textarea id="answer" rows="4" maxlength="40000" placeholder="Paste a public shopping answer here. Leave out personal details."></textarea>
+<div id="mentions" role="status"></div>
+<p class="small">We check the answer in this browser for product names and page links. Links are compared without query parameters. A mention alone doesn’t confirm a recommendation. Results can vary by search.</p>
+<button class="plain" id="clearAnswer" hidden>Clear answer</button>
+</details>
+<details id="methodology"><summary>How to read this report</summary>
+<p>We look for eight details in the page’s structured product data (JSON-LD). A clear result requires a product name, a specific offer with price, currency and availability, and a product link. We also flag conflicting prices, conflicting stock and incomplete scans. The count shows fields found, not a probability of recommendation.</p>
+<p>For each option we compare the listed price before delivery and stock status with your request. We look for phrases in the name, brand, product codes and specifications. A phrase can be ambiguous. Check the wording and the actual item before making a claim.</p>
+<p>We don’t test indexing, live inventory, accuracy of the listing or rankings. No AI assistant is queried automatically.</p></details>
 <div class="panel bar"><div><h3>Need help with the fixes?</h3><p>Get a free review of one or two product pages.</p></div><a class="btn outline" href="/snapshot.html">Request a free snapshot <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div></section>
 <section id="method" class="wrap steps">
 <div><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3M2 12h20"/></svg></span><h3>Read the listing</h3><p>Check eight product details, from identifiers to price and availability.</p></div><div><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 1-8 8H9l-6 3 1.8-6A8.8 8.8 0 1 1 20 11ZM8 10h8m-8 4h5"/></svg></span><h3>Think like a shopper</h3><p>Set a budget and must-haves. Compare two products on the same terms.</p></div><div><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H5v16h14V5h-4M9 3h6v4H9zM8 12l1 1 2-2m2 1h3m-8 5 1 1 2-2m2 1h3"/></svg></span><h3>Get a fix list</h3><p>Download the missing fields and specific next steps for your developer.</p></div>

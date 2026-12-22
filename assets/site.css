@@ -120,6 +120,44 @@ article{font-size:18px}
 article img{border-radius:14px;margin:30px auto}
 article h2{font-size:30px;margin:36px 0 12px}
 #report:focus{outline:none}
+#report{padding-top:38px}
+#reportTitle{margin:15px 0 8px}
+#context{margin:0 0 22px}
+#requestLine{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;margin-bottom:18px;font-size:15px}
+#criteria{color:var(--text)}
+#changeBrief{margin-left:auto}
+#briefTitle,#blind{scroll-margin-top:20px}
+.alternate{font-size:14px;margin:9px 24px 0;align-self:start;text-align:left}
+#overview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+#overview:has(>:only-child){grid-template-columns:1fr}
+.digest{border:1px solid #cddbee;border-radius:18px;box-shadow:0 4px 16px #14294809;display:flex;flex-direction:column;overflow:hidden}
+.digestHead{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:19px 24px;background:linear-gradient(100deg,#f3f7ff,#fafcff);border-bottom:1px solid var(--line)}
+.digestHead h3{font-size:23px;margin:3px 0}
+.coverage{display:grid;grid-template-columns:auto auto;align-items:baseline;gap:6px;font-size:13px;color:var(--text);white-space:nowrap}
+.coverage strong{font-size:20px;letter-spacing:-.6px;color:var(--ink)}
+.coverage div{grid-column:1/-1;display:flex;gap:3px}
+.coverage i{height:5px;border-radius:3px;flex:1;background:#dbe4ef}
+.coverage .filled{background:var(--blue)}
+.digest label{margin:16px 24px 0;color:var(--text);font-size:13px}
+.digest select{color:var(--ink);padding:9px;margin-bottom:0;font-size:15px}
+.answers{display:grid;gap:16px;padding:20px 24px;flex:1;align-content:start}
+.digest:only-child .answers{grid-template-columns:1fr 1fr;gap:28px}
+.digest:only-child .answers>div+div{border-left:1px solid var(--line);padding-left:28px}
+.answers span{font-size:14px;color:var(--text);font-weight:570}
+.finding{font-size:21px;display:flex;line-height:1.25;align-items:center;gap:9px;letter-spacing:-.5px;margin:5px 0}
+.finding b{border:1.6px solid currentColor;display:inline-grid;place-items:center;width:21px;height:21px;border-radius:50%;font-size:15px;flex:none}
+.answers p,.priority{margin:6px 0 0;font-size:15px;line-height:1.5}
+.priority{background:#f5f8fe;border-top:1px solid var(--line);padding:15px 24px;display:flex;gap:13px}
+.priority strong{white-space:nowrap;color:#1852cd}
+#verifyBox{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;font-size:15px;padding:17px 0;border-bottom:1px solid var(--line)}
+#verifyBox strong{margin-left:5px}
+#briefTitle{margin:26px 0 12px}
+#results{margin-top:26px}
+#results:empty{display:none}
+#blind label[for=answer]{margin-top:24px}
+#clearAnswer{margin-bottom:24px}
+.answerNote{background:var(--mist);padding:16px;border-radius:12px}
+.answerNote strong{display:block;color:var(--ink)}
 #brief,#compare{display:flex;align-items:center;gap:20px;padding:21px;background:var(--mist);flex-wrap:wrap}
 #brief label:first-child{width:160px}
 #brief label:nth-child(2),#compare form{flex:1;min-width:230px}
@@ -158,6 +196,19 @@ article h2{font-size:30px;margin:36px 0 12px}
  #source:before{margin-right:6px}
 }
 @media(max-width:800px){
+ #overview,.digest:only-child .answers{grid-template-columns:1fr;gap:16px}
+ .digest:only-child .answers>div+div{padding-left:0;border-left:0}
+ .digestHead,.answers,.priority{padding:15px 17px}
+ .digest label{margin:14px 17px 0}
+ .alternate{margin-left:17px}
+ #requestLine{font-size:14px;gap:4px}
+ #criteria{order:1;width:100%}
+ .digestHead h3{font-size:19px}
+ .finding{font-size:19px}
+ .priority{display:block}
+ .priority strong{display:block;margin-bottom:4px}
+ #verifyBox strong{margin:0}
+ #context{font-size:14px}
  .split,.cards,.inputs,#results,.steps{grid-template-columns:1fr}
  .wrap{width:89%}
  header .bar{min-height:67px}
@@ -183,6 +234,11 @@ article h2{font-size:30px;margin:36px 0 12px}
  .eyebrow{font-size:11px}
 }
 @media(max-width:520px){
+ .digestHead{flex-wrap:wrap;gap:4px}
+ .coverage{width:100%;grid-template-columns:auto auto minmax(55px,1fr);align-items:center}
+ .coverage strong{font-size:16px}
+ .coverage div{grid-column:auto;margin-left:6px}
+ #report .bar:first-child{font-size:13px}
  .scan{display:grid;grid-template-columns:22px 1fr;padding:10px;gap:8px}
  .scan .btn{grid-column:1/-1;font-size:16px;padding:12px}
  .scan input{padding:6px 0;width:100%}
@@ -199,6 +255,8 @@ article h2{font-size:30px;margin:36px 0 12px}
  .panel .btn{white-space:normal}
 }
 @media print{
+ #verifyBox,#blind,#methodology,#kind button,.alternate,#changeBrief,.editor:not(:has(pre:not([hidden]))){display:none!important}
+ .digest,.answers>div{break-inside:avoid}
  header,footer,.hero,#report~*,.actions,#compare,#restart,#report>.bar:last-child,.skip{display:none!important}
  #report{padding:0;width:100%}
  .panel{box-shadow:none}

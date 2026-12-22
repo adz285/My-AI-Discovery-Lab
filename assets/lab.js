@@ -1,5 +1,6 @@
 import {inspect} from './product.js';
 import {assess,verdict} from './brief.js';
+import {explain,mention,money,stockText} from './readability.js';
 const $ = id=>document.getElementById(id);
 function el(tag,content,cls) {
   const n=document.createElement(tag);
@@ -111,12 +112,18 @@ $('add').onclick=()=>{
 };
 $('restart').onclick=()=>{
   generation++;
+  clearAnswer();
   $('report').hidden=true;
   $('url').value=$('paste').value=$('file').value=$('other').value=$('notice').textContent='';
   $('url').focus();
 };
 $('print').onclick=()=>window.print();
-$('brief').oninput=render;
+$('changeBrief').onclick=()=>{
+  $('briefTitle').scrollIntoView({block:'start'});
+  $('budget').focus({preventScroll:true});
+};
+$('review').onclick=()=>{$('report').focus({preventScroll:true});$('report').scrollIntoView();};
+$('brief').oninput=()=>{clearAnswer();render();};
 
 function current(entry) {return entry.rows[entry.index];}
 function promptText() {
@@ -134,7 +141,31 @@ function updatePrompt() {
   $('prompt').value=promptText();
   $('copyStatus').textContent='';
 }
-$('category').oninput=updatePrompt;
+$('category').oninput=()=>{clearAnswer();updatePrompt();};
+$('verify').onclick=()=>{
+  $('blind').open=true;
+  $('category').focus({preventScroll:true});
+  $('blind').scrollIntoView({block:'start'});
+};
+function clearAnswer(){
+  $('answer').value='';
+  $('mentions').replaceChildren();
+  $('clearAnswer').hidden=true;
+  $('observed').textContent='Not tested';
+}
+$('clearAnswer').onclick=clearAnswer;
+$('answer').oninput=()=>{
+  const answer=$('answer').value.trim();
+  if (!answer) return clearAnswer();
+  $('observed').textContent='Review the answer below';
+  $('clearAnswer').hidden=false;
+  $('mentions').replaceChildren(...listings.map(entry=>{
+    const row=current(entry);
+    const note=el('p',null,'answerNote');
+    note.append(el('strong',row.name||'Product'),document.createTextNode(mention(answer,row,entry.source)));
+    return note;
+  }));
+};
 $('copy').onclick=async()=>{
   if (!$('category').value.trim()) {
     $('copyStatus').textContent='Enter a product category first.';
@@ -150,6 +181,8 @@ $('copy').onclick=async()=>{
   }
 };
 function show() {
+  clearAnswer();
+  $('blind').open=false;
   $('notice').textContent=$('compareNote').textContent=$('secondFile').value='';
   $('compare').hidden=true;
   setSource(false);
@@ -165,10 +198,8 @@ function show() {
     };
     $('kind').append(share);
   } else if (location.hash==='#sample') history.replaceState(null,'',location.pathname+location.search);
-  $('reportTitle').textContent=empty?'No product data found':'Would it make the shortlist?';
-  $('context').textContent=empty?'We found no Product or ProductGroup in the initial JSON-LD. The shop may add it after loading or use a different format. Try a saved page under “Use page source”.':
-    'Choose an offer and edit the brief. Try changing the price limit or adding a feature such as waterproof.';
-  $('blind').hidden=$('brief').hidden=$('add').hidden=empty;
+  $('reportTitle').textContent=empty?'We couldn’t assess this page':'AI readability report';
+  for (const id of ['blind','brief','briefTitle','verifyBox','add','requestLine','review']) $(id).hidden=empty;
   $('results').replaceChildren();
   $('add').textContent=listings.length===2?'Remove listing B':'+ Compare another listing';
   render();
@@ -182,59 +213,115 @@ function fact(label,value,cls) {
   return line;
 }
 
+function summaryCard(entry,letter,test,brief) {
+  const row=current(entry);
+  const info=test.summary=explain(row,entry,test);
+  const box=el('section',null,'digest');
+  const head=el('div',null,'digestHead');
+  const identity=el('div');
+  if (listings.length>1) identity.append(el('span','Listing '+letter,'eyebrow'));
+  identity.append(el('h3',row?.name||entry.source));
+  if (row && entry.rows.length===1) {
+    identity.append(el('span',[row.brand,money(row.price,row.currency),stockText(row.stock)].filter(Boolean).join(' · '),'small'));
+  }
+  head.append(identity);
+  if (info.coverage!==null) {
+    const meter=el('div',null,'coverage');
+    meter.append(el('strong',info.coverage+' / 8'),el('span','field groups found'));
+    const segments=el('div');
+    for (let n=0;n<8;n++) segments.append(el('i',null,n<info.coverage?'filled':''));
+    meter.append(segments);head.append(meter);
+  }
+  box.append(head);
+  if (entry.rows.length>1) {
+    const label=el('label','Selected option · '+entry.rows.length+' offers found');
+    const select=el('select');
+    select.id='option'+letter;
+    entry.rows.forEach((r,n)=>{
+      const caption=[n+1,r.attributes?.match(/^size = ([^,]+)/)?.[1],money(r.price,r.currency),stockText(r.stock),r.sku||r.name,
+        r.attributes?.replace(/^size = [^,]+(, )?/,'')].filter(Boolean).join(' · ');
+      select.add(new Option(caption,String(n),false,entry.index===n));
+    });
+    select.onchange=()=>{entry.index=Number(select.value);clearAnswer();render();$(select.id).focus({preventScroll:true});};
+    label.append(select);box.append(label);
+    if (info.state!=='yes' && test.result.length) {
+      const better=entry.rows.findIndex((other,i)=>{
+        if (i===entry.index || (row.name!==other.name && row.brand!==other.brand)) return false;
+        const alternative=assess(other,entry.rows,brief);
+        return alternative.qualified && explain(other,entry,alternative).state==='yes';
+      });
+      if (better>=0) {
+        const other=entry.rows[better];
+        const switchOffer=el('button','View matching offer '+(better+1)+' · '+money(other.price,other.currency)+' →','plain alternate');
+        switchOffer.onclick=()=>{select.value=String(better);select.onchange();};
+        box.append(switchOffer);
+        info.alternative='Offer '+(better+1)+' matches the request. Check '+(other.sku||other.name)+' at '+money(other.price,other.currency)+'.';
+      }
+    }
+  }
+  const answers=el('div',null,'answers');
+  for (const [q,title,description,state] of [
+    ['Can AI read the product data?',info.readability,info.evidence,info.clarity],
+    ['Could AI recommend this option?',info.match,info.reason,info.state]
+  ]) {
+    const part=el('div');
+    const status=el('strong',null,'finding '+state);
+    status.append(el('b',state==='yes'?'✓':state==='no'?'×':'?'),document.createTextNode(title));
+    part.append(el('span',q),status,el('p',description));
+    answers.append(part);
+  }
+  const action=el('div',null,'priority');
+  action.append(el('strong','Next step'),el('span',info.action));
+  box.append(answers,action);
+  return box;
+}
+
 function render() {
   updatePrompt();
   const currency=current(listings[0])?.currency || '';
   $('currency').textContent=currency;
   const brief={stock:$('stock').checked,budget:$('budget').value,currency,wants:$('wants').value};
-  const cards=[];
+  const cards=[],summaries=[];
   tests=[];
   listings.forEach((entry,i)=>{
     const row=current(entry), letter=i?'B':'A';
     const card=el('div',null,'panel result');
-    cards.push(card);
-    card.append(el('div','Listing '+letter,'eyebrow'),el('h3',row?.name||'Unnamed product'),el('p',entry.source,'small'));
+    card.append(el('div',listings.length===1?'Evidence & fixes':'Listing '+letter+' · Evidence & fixes','eyebrow'),el('h3',row?.name||'Unnamed product'),el('p',entry.source,'small'));
     const warnings=[];
     if (entry.invalid) warnings.push(entry.invalid+' unreadable JSON-LD block(s). Validate the syntax.');
     if (entry.truncated) warnings.push('Partial scan. Paste a smaller product block to check omitted records.');
     if (!row) {
       warnings.push('Check the URL and page source. If no product markup exists, publish a Product with a verified name, image and Offer, then retest.');
-      card.append(el('p',warnings.join(' ')));
-      tests.push({fixes:warnings,result:[],facts:[]});return;
+      const empty={fixes:warnings,result:[],facts:[]};
+      tests.push(empty);summaries.push(summaryCard(entry,letter,empty));return;
     }
-    if (entry.rows.length>1) {
-      const label=el('label','Product / offer ('+entry.rows.length+')');
-      const select=el('select');
-      select.id='option'+letter;
-      entry.rows.forEach((r,n)=>{
-        const caption=[n+1,r.sku||r.name,r.attributes,r.currency,r.price,r.stock].filter(Boolean).join(' · ');
-        select.add(new Option(caption,String(n),false,entry.index===n));
-      });
-      select.onchange=()=>{entry.index=Number(select.value);render();$(select.id).focus({preventScroll:true});};
-      label.append(select);card.append(label);
-    }
+    cards.push(card);
     const test=assess(row,entry.rows,brief);
     test.fixes.unshift(...warnings);
     tests.push(test);
-    const status=test.failed?'Requirement missed':test.qualified?'Checks matched':'Unconfirmed';
-    if (test.result.length) card.append(el('p',status+' · '+test.count+'/'+test.result.length,'score '+(test.failed?'no':test.qualified?'yes':'unknown')));
+    summaries.push(summaryCard(entry,letter,test,brief));
+    if (test.result.length) card.append(el('p',test.count+' of '+test.result.length+' shopper checks matched','score'));
     for (const r of test.result) card.append(fact(r.question,({yes:'✓ ',no:'× ',unknown:'? '})[r.state]+r.reason,r.state));
     const detail=el('details');
-    detail.open=$('detail'+letter)?.open ?? (listings.length===1);
+    detail.open=$('detail'+letter)?.open ?? false;
     detail.id='detail'+letter;
-    detail.append(el('summary','Published fields · '+test.facts.filter(f=>f[1]).length+'/8'));
-    for (const [name,value] of test.facts) detail.append(fact(name,value||'Missing',value?'':'unknown'));
+    detail.append(el('summary','See what the page publishes'));
+    for (const [name,value] of test.facts) {
+      const display=name==='Availability'?stockText(value):name==='Price & currency'?money(row.price,row.currency):value;
+      detail.append(fact(name,value?display:'Missing',value?'':'unknown'));
+    }
     card.append(detail);
     const fixes=el('div');
-    fixes.append(el('h3','What to fix'));
+    fixes.append(el('h3',test.fixes.length?'What to check or fix':'No missing fields detected'));
     const ul=el('ul');
     for (const fix of test.fixes) ul.append(el('li',fix));
-    if (!test.fixes.length) ul.append(el('li','All eight fields are present. Verify the price and stock on the storefront. Only change a genuine mismatch if the offer itself changes.'));
+    if (!test.fixes.length) ul.append(el('li','Confirm the price and stock at checkout. An accurate sold-out status or a price above budget is a valid reason to exclude an option.'));
     fixes.append(ul);card.append(fixes);
     if (!i) card.append(editor(entry,row,brief,test));
   });
-  $('verdict').textContent=!listings[0].rows.length?'':brief.stock && !brief.wants.trim() && !brief.budget?
-    'Checking stock only. Add your budget and must-haves above to test a shopping decision.':verdict(tests);
+  $('overview').replaceChildren(...summaries);
+  $('criteria').textContent=tests[0].result.map(t=>t.question).join(' · ')||'No requirements selected';
+  $('verdict').textContent=listings.length<2?'':verdict(tests.map(t=>({...t,qualified:t.summary.state==='yes'})));
   $('results').replaceChildren(...cards);
 }
 
@@ -275,16 +362,20 @@ function editor(entry,row,brief,test) {
   value.oninput=preview;
   const controls=el('div',null,'editInputs');
   controls.append(field,value);
-  box.append(el('h3','Try a fix on listing A'),el('p','Preview a verified detail before you publish. The snippet belongs inside the existing Product. Your shop stays unchanged.','small'),controls,result,code);
+  box.append(el('h3',listings.length===1?'Preview a change':'Try a fix on listing A'),el('p','Preview a verified detail before you publish. The snippet belongs inside the existing Product. Your shop stays unchanged.','small'),controls,result,code);
   preview();
   return box;
 }
 
 $('download').onclick=()=>{
   const lines=['My AI Discovery Lab | '+new Date().toISOString(),$('kind').textContent,$('verdict').textContent,
-    'Based on JSON-LD only. Text matches are mentions, not proof of a claim.'];
+    'Based on structured product data. This report cannot predict or guarantee a recommendation.'];
   tests.forEach((t,i)=>{
-    lines.push('',i?'LISTING B':'LISTING A',listings[i].source, ...t.result.map(r=>r.question+' — '+r.state+' ('+r.reason+')'),
+    const s=t.summary;
+    lines.push('',i?'LISTING B':'LISTING A',listings[i].source,current(listings[i])?.name||'',
+      s.coverage===null?'No assessment':s.coverage+' of 8 fields found',
+      s.readability,s.evidence,s.match,s.reason,s.alternative||'','Next step — '+s.action,'',
+      ...t.result.map(r=>r.question+' — '+r.state+' ('+r.reason+')'),
       '',...t.facts.map(([k,v])=>k+' — '+(v||'Missing')),'','Next steps',
       ...t.fixes.map(f=>'[ ] '+f),'[ ] Check the selected offer against the storefront and retest after publishing.',t.preview||'');
   });

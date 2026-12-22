@@ -1,4 +1,5 @@
 import {checks,conflicts} from './product.js';
+import {money,stockText} from './readability.js';
 
 const normal = s=>String(s).toLowerCase().normalize('NFKC').replace(/[^\p{Letter}\p{Number}.]+/gu,' ').trim();
 
@@ -7,23 +8,30 @@ export function assess(row,rows,{stock,budget,currency,wants}) {
   const issues = conflicts(row,rows);
   const result = [];
   const fixes = [];
-  const test = (question,state,reason)=>result.push({question,state,reason});
+  const test = (kind,question,state,reason,limit)=>result.push({kind,question,state,reason,limit});
   if (stock) {
-    const known = row.typed && !issues.includes('stock');
+    const known = row.typed && !row.aggregate && !issues.includes('stock');
     const state = known && row.stock==='InStock' ? 'yes' :
       known && ['OutOfStock','SoldOut','Discontinued','BackOrder','PreOrder','PreSale'].includes(row.stock) ? 'no' : 'unknown';
-    test('In stock now',state,issues.includes('stock')?'Conflicting records':known && row.stock || 'Unconfirmed');
+    test('stock','In stock now',state,issues.includes('stock')?'Stock records disagree':known && row.stock ? stockText(row.stock) : 'Stock cannot be confirmed');
   }
   if (budget!=='') {
-    const known = row.typed && row.price && row.currency && row.currency===currency && !issues.includes('price');
-    test('Up to '+currency+' '+budget,known ? (+row.price<=+budget?'yes':'no') : 'unknown',
-      issues.includes('price')?'Conflicting prices': row.currency && row.currency!==currency?'Different currency':known?facts[1][1]:'Unconfirmed');
+    const known = row.typed && !row.aggregate && row.price && row.currency && row.currency===currency && !issues.includes('price');
+    const limit=money(budget,currency) || budget;
+    test('budget','Up to '+limit,known ? (+row.price<=+budget?'yes':'no') : 'unknown',
+      issues.includes('price')?'Price records disagree': row.currency && row.currency!==currency?'Cannot compare currencies':known?money(row.price,row.currency):'Price cannot be confirmed',limit);
   }
   const phrases = new Set(wants.split(',').map(normal).filter(Boolean));
-  const fields = [facts[7],facts[0],facts[5],facts[4]];
+  const fields = [['specifications',row.attributes],['product name',row.name],['brand',row.brand],
+    ...[row.sku,row.gtin,row.mpn].map(value=>['product code',value||''])];
   for (const phrase of phrases) {
-    const match = fields.find(([,value])=>(' '+normal(value)+' ').includes(' '+phrase+' '));
-    test('“'+phrase+'”',match?'yes':'unknown',match?'Mentioned in '+match[0].toLowerCase():'No mention');
+    const match = fields.find(([,value])=>{
+      const words=' '+normal(value)+' ';
+      const at=words.indexOf(' '+phrase+' ');
+      return at>=0 && !/\b(no|not|non|without|isn t)$/.test(words.slice(0,at)) &&
+        !/^ (free|false|no)\b/.test(words.slice(at+phrase.length+1));
+    });
+    test('detail','“'+phrase+'”',match?'yes':'unknown',match?'Mentioned in '+match[0]:'Not confirmed');
     if (!match) fixes.push('Check “'+phrase+'” against the actual item. If accurate, add the specific detail to the listing and its structured fields.');
   }
   if (!row.typed) fixes.unshift('Check offers.@type. Attach an individual Offer with a price and stock state to this product.');

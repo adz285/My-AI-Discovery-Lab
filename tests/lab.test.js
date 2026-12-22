@@ -3,11 +3,53 @@ import assert from 'node:assert/strict';
 import {extract,publicIP,publicPage} from '../api/check.js';
 import {assess,verdict} from '../assets/brief.js';
 import {inspect,conflicts} from '../assets/product.js';
+import {explain,mention} from '../assets/readability.js';
 
 const offer={'@type':'Offer',price:105,priceCurrency:'GBP',availability:'https://schema.org/InStock'};
 const p={'@type':'Product',name:'Orange boot',offers:offer};
 const brief={budget:120,wants:'orange,mesh',stock:true,currency:'GBP'};
 const read=obj=>inspect([JSON.stringify(obj)]).rows;
+const full={...p,brand:'Hill',sku:'BT-1',image:'https://shop.example.com/image',url:'https://shop.example.com/boot',color:'Orange'};
+function report(obj,options=brief,flags={}) {
+  const rows=read(obj);
+  return explain(rows[0],{rows,...flags},assess(rows[0],rows,options));
+}
+
+test('a complete field count can still leave an essential detail unconfirmed',()=>{
+  const r=report(full);
+  assert.equal(r.coverage,8);
+  assert.equal(r.clarity,'yes');
+  assert.equal(r.state,'unknown');
+  assert.match(r.action,/mesh/);
+  assert.equal(report({...full,material:'Mesh'}).state,'yes');
+  assert.equal(report({...full,name:'Orange boot without mesh'}).state,'unknown');
+});
+
+test('readable but unsuitable options remain readable',()=>{
+  for (const change of [{availability:'OutOfStock'},{price:130}]) {
+    const r=report({...full,offers:{...offer,...change}});
+    assert.equal(r.clarity,'yes');
+    assert.equal(r.state,'no');
+  }
+});
+
+test('a stock check never overrides missing, conflicting or partial data',()=>{
+  const options={stock:true,wants:'',budget:'',currency:'GBP'};
+  for (const obj of [p,{...full,offers:{...offer,price:null}},{...full,offers:[offer,{...offer,price:110}]}]) {
+    assert.equal(report(obj,options).state,'unknown');
+  }
+  assert.equal(report(full,options,{truncated:true}).state,'unknown');
+  assert.equal(report(full,options,{invalid:1}).state,'unknown');
+  assert.equal(explain(undefined,{rows:[]},{}).coverage,null);
+  assert.equal(report(full,{...options,stock:false}).state,'unknown');
+});
+
+test('an AI answer can contain a link or name without recommending the item',()=>{
+  assert.match(mention('Avoid the orange boot.',full,''),/wording/);
+  assert.match(mention('See https://shop.example.com/boot?source=test',full,''),/page link/);
+  assert.match(mention('See https://other.example.com/boot',full,''),/No matching/);
+  assert.match(mention('Orange booties',full,''),/No matching/);
+});
 
 test('multiple scripts, grouped variants, graph references, no stock leakage',()=>{
   const group={'@graph':[{'@type':'ProductGroup',brand:{name:'Hill'},hasVariant:[{'@id':'#a'},{...p,offers:{...offer,availability:'OutOfStock'}}]},
