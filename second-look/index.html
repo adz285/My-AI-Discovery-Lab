@@ -1,0 +1,55 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Second Look · Adeel Ahmed</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4ef;color:#102d32;font:16px/1.45 'Segoe UI',sans-serif}main{max-width:1100px;margin:auto;padding:24px}header,.row,.line{display:flex;align-items:center;justify-content:space-between;gap:10px}header{padding-bottom:18px;border-bottom:1px solid #cad2cc}header strong{font-size:23px;letter-spacing:-1px}small,.hint{color:#4a6263;font-size:14px}.flag{font:bold 12px monospace;letter-spacing:1px;text-transform:uppercase;color:#166859}h1{font:normal clamp(35px,5vw,60px)/1.05 Georgia;letter-spacing:-2px;margin:28px 0 12px}p{margin:9px 0 16px}button,input{font:inherit;border:1px solid #b1c1bc;border-radius:9px;padding:10px;background:white;color:inherit;min-height:44px}button{cursor:pointer;font-weight:600}button:hover{border-color:#106458}button:focus-visible,input:focus-visible{outline:3px solid #d18a28}button[aria-pressed=true],.dark{background:#11383d;color:white}.row{flex-wrap:wrap}.band{background:#103a3f;padding:20px 24px;border-radius:16px;margin:20px 0;display:grid;grid-template-columns:repeat(3,1fr);color:white}.band span{display:block;font-size:14px;color:#c7dbd8}.band b{font:32px Georgia;color:#b5f0ba}.grid{display:grid;grid-template-columns:1fr 1.1fr;gap:18px}.card{padding:22px;border-radius:16px;background:white;border:1px solid #d9dfd8;min-width:0}h2{font-size:21px;margin:5px 0 14px}#cases button{display:flex;align-items:center;justify-content:space-between;text-align:left;width:100%;gap:6px;margin:5px 0;padding:12px;border-color:transparent;border-bottom-color:#e3e9e4}#cases button[aria-pressed=true]{background:#e2f3ef;color:#10383d;border-color:#408274}em{font:13px monospace;font-style:normal;color:#526b70}i{font:600 12px 'Segoe UI';border-radius:16px;padding:5px 9px;background:#ddf3df;color:#20533a}i.hold{background:#ffebcc;color:#743800}.line{padding:10px 0;border-bottom:1px solid #e1e7e2}.line input{width:53%}.box{background:#f3f4ef;padding:14px;border-radius:12px;margin:15px 0;overflow-wrap:anywhere}#reason{border-left:4px solid #267663;padding-left:14px}#reason.warn{border-color:#d37d19}details{padding:18px 0}summary{cursor:pointer;font-weight:bold}footer{border-top:1px solid #cad2cc;padding-top:16px;font-size:14px}#toggle{display:flex;gap:5px}#toggle button{font-size:15px} @media(max-width:740px){main{padding:15px}.grid{grid-template-columns:1fr}.band{padding:14px;gap:9px}.band b{font-size:24px}.band span{font-size:12px}.card{padding:14px}header small{max-width:44%;text-align:right}#toggle{width:100%}#toggle button{flex:1}.line{flex-wrap:wrap}}
+</style><main>
+<header><strong>◩ Second Look</strong><small>Adeel Ahmed · Workflow prototype</small></header>
+<h1>Would you flag this invoice?</h1>
+<p>One supplier sent the same bill twice. Switch from an exact match to a supplier check, then try changing the reference yourself.</p>
+<div class="row"><div id="toggle"><button id="raw">1 · Exact match</button><button id="smart">2 · Supplier check</button></div><button id="reset">Reset sample ↺</button></div>
+<div class="band" aria-live="polite"><div><span>Invoices checked</span><b>5</b></div><div><span>Flagged for review</span><b id="held"></b></div><div><span>Value under review</span><b id="sum"></b></div></div>
+<div class="grid"><section class="card"><div class="flag">01 / Incoming batch</div><h2>Choose an invoice</h2><div id="cases"></div><p class="hint">Fictional sample. “Clear” means these checks found no issue. No payments are made.</p></section>
+<section class="card" id="inspect"><div class="flag">02 / Review desk</div><h2 id="name"></h2>
+<label class="line">Reference<input id="ref" maxlength="36" autocomplete="off"></label>
+<div class="line">Order total <b id="order"></b></div>
+<label class="line">Invoice (£)<input id="amount" type="number" step="0.01" min="0.01" max="99999.99"></label>
+<div class="box"><b>Already recorded</b><div id="ledger"></div></div>
+<div id="reason" aria-live="polite"></div>
+</section></div>
+<details><summary>How to test it and where it could go wrong</summary><p>Start with Mill Lane. The ledger has INV-041 and the incoming reference is inv 041. The first rule compares the text exactly. The second ignores case, spaces and hyphens within the same supplier. Change the amount to £481 and both a reference match and an order difference should appear.</p><p>Try Brook Paper. A different supplier can issue the same reference. Then try West Moor, where the reference matches but the amount differs. A person needs to decide whether it is a correction.</p><p>Some suppliers use punctuation deliberately. This is why the prototype flags possible matches for review. It uses fixed sample rows and local rules, with no live Sage connection, OCR or AI inference. A production version would need supplier-specific matching, persistent records, permissions and an audit trail.</p></details>
+<footer>Independent demo built with OpenAI Codex · Sample data only · Edits stay in this tab until reload</footer></main>
+<script>
+const $=id=>document.getElementById(id),money=n=>'£'+(n/100).toFixed(2)
+const base=[['Mill Lane','inv 041',48000,48000],['Brook Paper','INV-041',48000,48000],['West Moor','WM-18',15900,15900],['Elm Packaging','EP-57',21800,19800],['Vale Supplies','VS-22',7700,7700]]
+const paid=[['Mill Lane','INV-041',48000],['West Moor','WM-18',14900],['Vale Supplies','VS-21',7700]]
+function check(row,smart){
+const [supplier,ref,amount,order]=row
+const key=s=>smart?s.toUpperCase().replace(/[\s-]/g,''):s
+const reasons=[]
+if(!ref.replace(/[\s-]/g,''))reasons.push('Enter a reference.')
+if(!Number.isSafeInteger(amount)||amount<1||amount>9999999)reasons.push('Enter a valid positive amount with up to two decimal places.')
+else if(amount!==order)reasons.push('The invoice is '+money(Math.abs(amount-order))+(amount>order?' above':' below')+' the order.')
+const hit=paid.find(p=>p[0]===supplier&&key(p[1])===key(ref))
+if(hit)reasons.push('Same supplier and matching reference. '+(amount===hit[2]?'The amount matches too. Check for a duplicate.':'The amount differs. Check for a correction.'))
+return reasons
+}
+let rows,active,smart
+function draw(){
+let held=0,sum=0,missing=false
+$('raw').setAttribute('aria-pressed',!smart);$('smart').setAttribute('aria-pressed',smart)
+rows.forEach((row,i)=>{
+let issues=check(row,smart),button=$('cases').children[i]
+if(issues.length){held++;if(Number.isSafeInteger(row[2])&&row[2]>0&&row[2]<=9999999)sum+=row[2];else missing=true}
+button.setAttribute('aria-pressed',i===active)
+button.innerHTML='<span>'+row[0]+'<br><em>'+(row[2]===null?'Check amount':money(row[2]))+'</em></span><i class="'+(issues.length?'hold':'')+'">'+(issues.length?'Review':'Clear')+'</i>'
+if(i===active){$('reason').className=issues.length?'warn':'';$('reason').textContent=issues.length?issues.join(' '):'No flag. '+(!smart&&check(row,true).length?'The exact rule missed a formatting difference. Try the supplier check.':'No matching reference for this supplier and the order total agrees.')}
+})
+$('held').textContent=held;$('sum').textContent=missing?'Incomplete':money(sum)
+}
+function select(i){active=i;const [n,r,v,o]=rows[i];$('name').textContent=n;$('ref').value=r;$('amount').value=v===null?'':(v/100).toFixed(2);$('order').textContent=money(o);let entry=paid.find(p=>p[0]===n);$('ledger').textContent=entry?entry[1]+' · '+money(entry[2]):'No entry for this supplier in the sample.';draw()}
+base.forEach((_,i)=>{let b=document.createElement('button');b.onclick=()=>{select(i);if(innerWidth<=740)$('inspect').scrollIntoView()};$('cases').append(b)})
+$('ref').oninput=e=>{rows[active][1]=e.target.value;draw()}
+$('amount').oninput=e=>{let v=e.target.value;rows[active][2]=/^\d+(\.\d{1,2})?$/.test(v)?Math.round(Number(v)*100):null;draw()}
+$('raw').onclick=()=>{smart=false;draw()};$('smart').onclick=()=>{smart=true;draw()}
+function restart(){rows=base.map(r=>r.slice());smart=false;select(0)}
+$('reset').onclick=restart;restart()
+</script></html>
