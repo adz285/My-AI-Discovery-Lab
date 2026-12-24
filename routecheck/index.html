@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Routecheck · Test the destination</title>
+<meta name="description" content="Replay a real link mismatch, try a coding agent's patch and catch a regression that a pass count misses.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTEiIGZpbGw9IiMxNjJlMmMiLz48cGF0aCBkPSJNOSAxMmg2YzYgMCA0IDE2IDExIDE2aDVNOSAyOGg1YzYgMCA2LTE2IDEyLTE2aDUiIHN0cm9rZT0iI2M0ZjY2OSIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIzMCIgY3k9IjEyIiByPSIzLjUiIGZpbGw9IiNjNGY2NjkiLz48Y2lyY2xlIGN4PSIzMCIgY3k9IjI4IiByPSIzLjUiIGZpbGw9IiNmZjk3NmYiLz48L3N2Zz4K">
+<style>*{box-sizing:border-box}
+:root{--paper:#f6f7f2;--ink:#132e2c;--teal:#146658;--muted:#536760;--line:#d6ded6;--red:#a83c1c;--lime:#c3f479;--salmon:#ff9871;--mono:ui-monospace,Consolas,"Liberation Mono",monospace}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 "Segoe UI",Arial,sans-serif}
+button,select{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit;text-underline-offset:3px}
+a:hover,summary:hover{color:var(--teal)}
+button{border:0;padding:0;background:none}
+:focus-visible{outline:3px solid #367de0;outline-offset:3px}
+.wrap{width:min(1160px,92%);margin:auto}
+header{border-bottom:1px solid var(--line)}
+.nav,.brand,.nav-end,.download,.controls,.boardtop,.legend,.lower,.summary,.action,.diffrow{display:flex;align-items:center}
+.nav,.controls,.boardtop,.lower,.action{justify-content:space-between}
+.nav{height:70px}
+.brand{font-weight:750;font-size:22px;letter-spacing:-1px;gap:10px}
+.nav-end{gap:25px;font-size:14px;font-weight:600}
+.nav a{text-decoration:none}
+.download,.secondary{border:1px solid #b5c5bd;background:#fff;border-radius:8px;padding:8px 15px;gap:9px;font-weight:600}
+.download svg{stroke:currentColor;stroke-width:1.7;fill:none}
+.intro{margin:39px 0 29px}
+.label,.colname,.boardtop span,#flag,.stamp,.chip{font:600 11px/1.35 var(--mono);letter-spacing:1.2px;text-transform:uppercase}
+.intro .label,.delivery .label,.subtitle .label{color:var(--teal)}
+.label b{display:inline-block;width:9px;height:9px;border-radius:50%;background:#29816c;margin-right:5px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(42px,5.2vw,73px);line-height:1.06;letter-spacing:-.065em;margin:12px 0 13px;font-weight:670}
+h1 span{color:var(--teal)}
+.intro p{font-size:18px;max-width:725px;color:var(--muted);line-height:1.45}
+.controls{gap:15px;margin-bottom:15px}
+#presets{display:flex;gap:4px;background:#e5eae3;padding:4px;border-radius:11px}
+#presets button{font-size:14px;font-weight:600;padding:9px 17px;border-radius:8px}
+#presets button:hover,.secondary:hover,.download:hover{background:#edf3eb}
+#presets [aria-pressed=true],#presets [aria-pressed=true]:hover{color:white;background:var(--ink);box-shadow:0 2px 4px #0c251a20}
+.stamp{color:var(--muted);font-weight:400;letter-spacing:.1px;text-transform:none;font-size:13px}
+.stamp a{font-weight:600}
+.bench{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(345px,1fr);border-radius:19px;overflow:hidden;background:white;box-shadow:0 5px 20px #132e2c09,0 0 0 1px var(--line)}
+.board{background:radial-gradient(#38514b 0.65px,transparent 1px) 0 1px/17px 17px,#112b29;color:white;display:flex;flex-direction:column;justify-content:space-between;padding:22px 30px 20px}
+.boardtop{border-bottom:1px solid #3d5650;padding-bottom:16px}
+.boardtop span{color:#cfdfd9}
+.boardtop strong{font:600 15px var(--mono);color:var(--lime)}
+.map{display:grid;grid-template-columns:34% 1fr 35%;margin:18px 0;position:relative}
+.colname{color:#acc0ba;margin-bottom:13px;letter-spacing:1.4px;font-size:10px}
+#sources,#ends{display:flex;flex-direction:column;justify-content:space-between;gap:10px;height:277px}
+.source,.end{position:relative;display:flex;align-items:center;gap:11px;text-align:left;width:100%;background:#203e3a;border:1px solid #46645d;border-radius:9px;padding:0 13px;height:56px;color:#f4fff8;font-size:14px;font-weight:600;line-height:1.2}
+.source:hover{background:#33524c}
+.source[aria-pressed=true]{background:#294839;border-color:var(--lime);box-shadow:0 0 0 2px #c3f47920}
+.source.bad[aria-pressed=true]{background:#473732;border-color:var(--salmon);box-shadow:0 0 0 2px #ff977022}
+.source span,.end span{font:13px var(--mono);color:var(--lime)}
+.source span{display:grid;place-items:center;border:1px solid currentColor;border-radius:50%;height:20px;min-width:20px;font-weight:bold}
+.source.bad span{color:var(--salmon)}
+.end{height:47px;background:#193633;border-color:#3d5852;font-size:13px}
+.end span{color:#b3c8c0;font-size:11px}
+.end div{overflow-wrap:anywhere;min-width:0}
+.sweepbox{margin-top:32px;display:grid;grid-template-columns:1.6fr 1fr;align-items:center;gap:32px;background:#e7eee5;padding:25px 28px;border:1px solid var(--line);border-radius:13px}
+.sweepbox p{font-size:15px;color:var(--muted)}
+.sweepbox .fine{margin-top:9px;font-size:13px}
+.sweepbox .secondary{margin:0;background:var(--ink);color:var(--lime);padding:11px 16px}
+#sweepResult{font:14px/1.5 var(--mono);color:var(--teal);font-weight:600}
+#sweepResult:not(:empty){margin:14px 0 8px}
+#case{font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.end.active{border-color:var(--lime)}
+.end.problem{border-color:var(--salmon)}
+#tracks{margin-top:26px;position:relative}
+#wires{position:absolute;overflow:visible;inset:0;pointer-events:none}
+.wire{stroke-width:2.5;stroke-linecap:round;fill:none}
+.flow{stroke:#fff;stroke-width:2.5;stroke-dasharray:4 65;animation:march 2.8s linear infinite}
+@keyframes march{to{stroke-dashoffset:-138}}
+@media(prefers-reduced-motion:reduce){.flow{display:none}}
+.legend{font-size:12px;gap:20px;color:#cbd9d3}
+.legend i{display:inline-block;width:15px;height:3px;vertical-align:middle;margin-right:7px;background:var(--lime)}
+.legend span:nth-child(2) i{background:var(--salmon)}
+.hint{margin-left:auto;color:#b4c9c1}
+.inspector{padding:25px 27px;display:flex;flex-direction:column;gap:17px}
+#flag,.chip{display:inline-block;letter-spacing:.6px;padding:4px 8px;border-radius:5px}
+.warn{color:var(--red);background:#ffede4}
+.pass{color:#15634f;background:#def4e8}
+.neutral{background:#edf1ed;color:var(--muted)}
+h2{font-size:25px;letter-spacing:-.045em;line-height:1.12;margin:8px 0;font-weight:670}
+.readout p,.delivery p,#method p{color:var(--muted);font-size:14px}
+.editor{border-top:1px solid #e2e7e1;padding-top:13px}
+.editor label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+select{width:100%;padding:9px 10px;font-size:14px;border:1px solid #c5d2cc;border-radius:7px;background:white}
+.route{margin-top:13px}
+.route .label{color:var(--muted);font-size:10px;letter-spacing:.65px}
+.route a{float:right;text-transform:none;font-size:11px;font-weight:500;letter-spacing:0;color:var(--teal)}
+code,.diffrow small{font:12px/1.35 var(--mono);overflow-wrap:anywhere}
+.route code{display:block;margin-top:4px}
+#actual.bad{color:var(--red)}
+.action{background:var(--teal);color:white;padding:11px 16px;border-radius:8px;font-size:15px;font-weight:600;margin-top:auto}
+.action span{font-size:20px;line-height:1}
+.action:hover{background:#17483e}
+.caption{font-size:13px;color:var(--muted);margin:14px 0 40px}
+.caption button{font-weight:600;text-decoration:underline;text-underline-offset:3px;margin-left:5px}
+.lower{gap:9px;flex-wrap:wrap;margin-bottom:12px}
+.summary{gap:18px;font:13px var(--mono)}
+.summary b{font-size:18px}
+.diff{border-block:1px solid #c9d4ca}
+.diffrow{gap:15px;font-size:14px;min-height:57px;padding:10px 0}
+.diffrow+.diffrow{border-top:1px solid var(--line)}
+.diffrow a{width:19%;font-weight:600}
+.diffrow small{flex:1;color:var(--muted)}
+.chip{font-size:10px}
+.handover{display:grid;grid-template-columns:1fr 1fr;gap:7%;margin:45px 0}
+.delivery h2{margin-top:13px}
+.delivery p{font-size:15px;margin:12px 0}
+.delivery .fine{font-size:13px}
+.secondary{font-size:14px;margin:4px 0 15px}
+#message{margin-left:10px;font-size:13px}
+details{font-size:14px}
+summary{cursor:pointer;font-weight:600}
+textarea{width:100%;height:235px;padding:12px;border-radius:8px;border:1px solid #adbbb6;font:13px/1.5 var(--mono);margin-top:10px}
+pre{padding:14px 20px;background:var(--ink);color:var(--lime);border-radius:8px;line-height:1.75}
+pre code{font-size:14px}
+#method{border-top:1px solid var(--line);padding:24px 0}
+#method p{max-width:770px;margin-top:13px}
+footer{border-top:1px solid var(--line);font-size:13px;color:var(--muted);padding:25px 0 38px}
+select{appearance:none;padding-right:32px;background:white url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiI+PHBhdGggZD0iTTMgNmw1IDUgNS01IiBmaWxsPSJub25lIiBzdHJva2U9IiMxNDNlMzUiIHN0cm9rZS13aWR0aD0iMiIvPjwvc3ZnPgo=") right 10px center/14px no-repeat}
+.readout p,.delivery p,#method p,.sweepbox p{font-size:16px}
+.label,.colname,.boardtop span,#flag,.stamp,.chip,.route .label,.route a,.end span,.end,.legend,.sweepbox .fine,.delivery .fine{font-size:12px}
+.end{font-size:14px}
+.end div{line-height:1.1}
+.action{justify-content:center}
+@media(max-width:1100px){
+.board{padding:21px 19px}
+.map{grid-template-columns:36% 1fr 39%}
+.source,.end{padding:0 9px;gap:7px;font-size:13px}
+.end span{font-size:10px}
+}
+@media(max-width:940px){
+.bench{grid-template-columns:1fr}
+.controls{align-items:start;flex-direction:column;gap:10px}
+.inspector{display:grid;grid-template-columns:1fr 1.1fr;gap:12px 25px}
+.editor{grid-area:1/2/3/3;border:0;padding:0}
+.action{align-self:end}
+#sources,#ends{height:245px}
+.end{height:41px}
+.source{height:50px}
+.map{grid-template-columns:32% 1fr 35%}
+.handover{gap:25px}
+}
+@media(min-width:941px) and (max-height:850px){
+.intro{margin:20px 0}
+h1{font-size:52px;margin:8px 0}
+.intro p{font-size:16px;max-width:800px}
+.nav{height:58px}
+.inspector{padding:19px 24px;gap:12px}
+.controls{margin-bottom:10px}
+.board{padding-top:16px;padding-bottom:16px}
+.map{margin:12px 0}
+.route{margin-top:10px}
+.caption{margin:10px 0 30px}
+}
+@media(max-width:690px){
+.sweepbox{grid-template-columns:1fr;gap:15px;padding:18px}
+h1 span{display:block}
+.nav{height:60px}
+.nav-end{font-size:12px}
+#how{display:none}
+.download{padding:7px 10px}
+.brand{font-size:19px;gap:7px}
+.brand img{width:28px;height:28px}
+.intro{margin:24px 0 18px}
+.intro p{font-size:15px}
+h1{font-size:clamp(38px,10.4vw,52px);max-width:9em}
+#presets{display:grid;width:100%;grid-template-columns:1fr 1fr}
+#presets button{padding:8px 3px;font-size:13px}
+.stamp{font-size:12px}
+.controls{margin-bottom:9px}
+.board{padding:16px 13px}
+.boardtop{padding-bottom:12px}
+.boardtop span{font-size:10px;letter-spacing:.6px}
+.boardtop strong{font-size:12px}
+.map{grid-template-columns:37% 1fr 38%;margin:15px 0}
+.source,.end{padding:0 6px;gap:5px;font-size:12px}
+.end{flex-direction:column;align-items:start;justify-content:center;gap:2px;font-size:11px}
+.end span{font-size:9px}
+.source span{height:15px;min-width:15px;font-size:11px}
+.hint{display:none}
+.inspector{display:flex;padding:20px;gap:16px}
+.caption{margin-bottom:30px}
+.summary{gap:10px;font-size:11px}
+.diffrow{flex-wrap:wrap;justify-content:space-between;gap:6px}
+.diffrow a{width:auto}
+.diffrow small{order:3;flex-basis:100%}
+.handover{display:block;margin:30px 0}
+.delivery+.delivery{margin-top:30px}
+pre{padding:12px}
+pre code{font-size:12px}
+}
+@media(max-width:1100px){
+.end span{font-size:12px}
+.end{flex-direction:column;align-items:start;justify-content:center;gap:2px;font-size:12px}
+}
+@media(max-width:690px){
+.end span,.end,.colname,.boardtop span,.label,.route .label{font-size:12px;letter-spacing:0}
+.end{padding:0 4px}
+#ends,#sources{height:295px}
+.end{height:51px}
+.source{height:60px}
+#tracks{margin-top:29px}
+.delivery,.editor,.inspector,.board,.column,.bench{min-width:0}
+select{max-width:100%;font-size:14px}
+}
+</style>
+
+</head>
+<body>
+<header><div class="wrap nav">
+<div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTEiIGZpbGw9IiMxNjJlMmMiLz48cGF0aCBkPSJNOSAxMmg2YzYgMCA0IDE2IDExIDE2aDVNOSAyOGg1YzYgMCA2LTE2IDEyLTE2aDUiIHN0cm9rZT0iI2M0ZjY2OSIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIzMCIgY3k9IjEyIiByPSIzLjUiIGZpbGw9IiNjNGY2NjkiLz48Y2lyY2xlIGN4PSIzMCIgY3k9IjI4IiByPSIzLjUiIGZpbGw9IiNmZjk3NmYiLz48L3N2Zz4K" alt="" width="33" height="33">Routecheck</div>
+<div class="nav-end"><a href="#method" id="how">How it works</a><a class="download" href="data:text/plain;charset=utf-8;base64,IiIiUm91dGVjaGVjayB8IFB5dGhvbiAzLjkrLCBubyBwYWNrYWdlcy4gUmVhZC1vbmx5LCBmaXhlZCBwdWJsaWMgZGVzdGluYXRpb25zLgoKcHl0aG9uIHJvdXRlY2hlY2sucHkgICAgICAgICAgICAgICAgIyBjaGVjayB0aGUgbGl2ZSBwYWdlIChDSSkKcHl0aG9uIHJvdXRlY2hlY2sucHkgLS1wcmV2aWV3ICAgICAgIyBzaW11bGF0ZSBvbmx5IHRoZSBvYnNlcnZlZCBpbmRleCBjb3JyZWN0aW9uCnB5dGhvbiByb3V0ZWNoZWNrLnB5IC0tc25hcHNob3QgICAgICMgb2ZmbGluZSByZXByb2R1Y3Rpb24sIG5vIG5ldHdvcmsKcHl0aG9uIHJvdXRlY2hlY2sucHkgLS1maWxlIGxhYnMuaHRtbCAgIyBjaGVjayBhIGxvY2FsIGNhbmRpZGF0ZSB3aXRob3V0IG5ldHdvcmsKCjAgPSBmb3VyIG1hdGNoZXMsIDEgPSBtaXNtYXRjaCwgMiA9IHVuYWJsZSB0byBjaGVjay4gTmV2ZXIgZWRpdHMgdGhlIHNpdGUuCiIiIgppbXBvcnQgYXJncGFyc2UKZnJvbSBodG1sLnBhcnNlciBpbXBvcnQgSFRNTFBhcnNlcgppbXBvcnQgc3lzCmZyb20gdXJsbGliLnBhcnNlIGltcG9ydCB1cmxqb2luCmZyb20gdXJsbGliLnJlcXVlc3QgaW1wb3J0IGJ1aWxkX29wZW5lciwgSFRUUFJlZGlyZWN0SGFuZGxlcgoKQkFTRSA9ICJodHRwczovL2N0YWlvLmRldiIKTEFCUyA9IEJBU0UgKyAiL2VuL2xhYnMvIgpJTkRFWCA9ICIvZW4vcG9kY2FzdC8iCiMgUmV2aWV3ZWQgcGFpcnMsIGtleWVkIGJ5IGFydGljbGUgcGF0aC4gQSBoZWFkaW5nIG9yIGVwaXNvZGUgbnVtYmVyIGlzbid0IHVuaXF1ZS4KUEFJUlMgPSBbCiAgICAoIm15LWFpLWNsb25lL3ZvaWNlLWNsb25pbmciLCAibXktYWktY2xvbmUvdm9pY2UtY2xvbmluZyIsICJTMDFFMDEiLCAidm9pY2UiKSwKICAgICgiYWdlbnRpYy1zZWFyY2gvdmlzaWJpbGl0eS10b29scy10ZXN0IiwgImFnZW50aWMtc2VhcmNoL2xsbS12aXNpYmlsaXR5LXRvb2xzIiwgIlMwM0UwMSIsICJ2aXNpYmlsaXR5IiksCiAgICAoImFnZW50aWMtc2VhcmNoL2ZyYW1ld29yay10ZXN0IiwgImFnZW50aWMtc2VhcmNoL2dlby12cy1hZW8tdGVzdCIsICJTMDNFMDIiLCAiZ2VvIiksCiAgICAoImFnZW50aWMtc2VhcmNoL2xsbXMtdHh0LWV4cGVyaW1lbnQiLCAiYWdlbnRpYy1zZWFyY2gvbGxtcy10eHQtZXhwZXJpbWVudCIsICJTMDNFMDMiLCAibGxtcy50eHQiKSwKXQpTUEVDUyA9IFsoTEFCUyArIGEgKyAiLyIsIEJBU0UgKyBJTkRFWCArIGIgKyAiLyIsIHJlZiwgY2x1ZSkKICAgICAgICAgZm9yIGEsIGIsIHJlZiwgY2x1ZSBpbiBQQUlSU10KCgpjbGFzcyBQYWdlKEhUTUxQYXJzZXIpOgogICAgIiIiUmVhZCB0aGUgcmVuZGVyZWQgYXJ0aWNsZSBhbmNob3JzIGluIHRoZSBwdWJsaWMsIHNlcnZlci1zZW50IEhUTUwuIiIiCiAgICBkZWYgX19pbml0X18oc2VsZik6CiAgICAgICAgc3VwZXIoKS5fX2luaXRfXygpCiAgICAgICAgc2VsZi5jYXJkcywgc2VsZi5oMSA9IFtdLCBbXQogICAgICAgIHNlbGYuY2FyZCA9IHNlbGYubGluayA9IE5vbmUKICAgICAgICBzZWxmLmhlYWRpbmcgPSBGYWxzZQoKICAgIGRlZiBoYW5kbGVfc3RhcnR0YWcoc2VsZiwgdGFnLCBhdHRycyk6CiAgICAgICAgaWYgdGFnID09ICJhcnRpY2xlIjoKICAgICAgICAgICAgc2VsZi5jYXJkID0gW10KICAgICAgICBlbGlmIHRhZyA9PSAiYSIgYW5kIHNlbGYuY2FyZCBpcyBub3QgTm9uZToKICAgICAgICAgICAgc2VsZi5saW5rID0gW3VybGpvaW4oTEFCUywgZGljdChhdHRycykuZ2V0KCJocmVmIikgb3IgIiIpLCAiIl0KICAgICAgICBlbGlmIHRhZyA9PSAiaDEiOgogICAgICAgICAgICBzZWxmLmhlYWRpbmcgPSBUcnVlCgogICAgZGVmIGhhbmRsZV9kYXRhKHNlbGYsIGRhdGEpOgogICAgICAgIGlmIHNlbGYubGluayBpcyBub3QgTm9uZToKICAgICAgICAgICAgc2VsZi5saW5rWzFdICs9IGRhdGEKICAgICAgICBpZiBzZWxmLmhlYWRpbmc6CiAgICAgICAgICAgIHNlbGYuaDEuYXBwZW5kKGRhdGEpCgogICAgZGVmIGhhbmRsZV9lbmR0YWcoc2VsZiwgdGFnKToKICAgICAgICBpZiB0YWcgPT0gImEiIGFuZCBzZWxmLmxpbmsgaXMgbm90IE5vbmU6CiAgICAgICAgICAgIHNlbGYuY2FyZC5hcHBlbmQoc2VsZi5saW5rKQogICAgICAgICAgICBzZWxmLmxpbmsgPSBOb25lCiAgICAgICAgZWxpZiB0YWcgPT0gImFydGljbGUiIGFuZCBzZWxmLmNhcmQgaXMgbm90IE5vbmU6CiAgICAgICAgICAgIHNlbGYuY2FyZHMuYXBwZW5kKHNlbGYuY2FyZCkKICAgICAgICAgICAgc2VsZi5jYXJkID0gc2VsZi5saW5rID0gTm9uZQogICAgICAgIGVsaWYgdGFnID09ICJoMSI6CiAgICAgICAgICAgIHNlbGYuaGVhZGluZyA9IEZhbHNlCgogICAgZGVmIGRlc3RpbmF0aW9ucyhzZWxmLCBhcnRpY2xlKToKICAgICAgICBjYXJkcyA9IFtjYXJkIGZvciBjYXJkIGluIHNlbGYuY2FyZHMgaWYgYW55KHVybCA9PSBhcnRpY2xlIGZvciB1cmwsIF8gaW4gY2FyZCldCiAgICAgICAgaWYgbGVuKGNhcmRzKSAhPSAxOgogICAgICAgICAgICByZXR1cm4gW10KICAgICAgICByZXR1cm4gW3VybCBmb3IgdXJsLCB0aXRsZSBpbiBjYXJkc1swXSBpZiB0aXRsZS5zdHJpcCgpLmxvd2VyKCkgPT0gImxpc3RlbiJdCgoKY2xhc3MgTm9SZWRpcmVjdHMoSFRUUFJlZGlyZWN0SGFuZGxlcik6CiAgICBkZWYgcmVkaXJlY3RfcmVxdWVzdChzZWxmLCAqYXJncyk6CiAgICAgICAgcmV0dXJuIE5vbmUKCgpkZWYgcmVhZCh1cmwpOgogICAgIyBPbmx5IGZldGNoIHJldmlld2VkIFVSTHMuIE5ldmVyIGZvbGxvdyBhIGxpbmsgc2NyYXBlZCBmcm9tIGEgcGFnZS4KICAgIHdpdGggYnVpbGRfb3BlbmVyKE5vUmVkaXJlY3RzKS5vcGVuKHVybCwgdGltZW91dD04KSBhcyByZXNwb25zZToKICAgICAgICBpZiByZXNwb25zZS5zdGF0dXMgIT0gMjAwOgogICAgICAgICAgICByYWlzZSBWYWx1ZUVycm9yKCJ1bmV4cGVjdGVkIHN0YXR1cyAlZCIgJSByZXNwb25zZS5zdGF0dXMpCiAgICAgICAgZGF0YSA9IHJlc3BvbnNlLnJlYWQoMl8wMDBfMDAxKQogICAgICAgIGlmIGxlbihkYXRhKSA+IDJfMDAwXzAwMDoKICAgICAgICAgICAgcmFpc2UgVmFsdWVFcnJvcigicGFnZSB0b28gbGFyZ2UiKQogICAgcGFnZSA9IFBhZ2UoKQogICAgcGFnZS5mZWVkKGRhdGEuZGVjb2RlKCJ1dGYtOCIpKQogICAgcGFnZS5jbG9zZSgpCiAgICByZXR1cm4gcGFnZQoKCmRlZiBtYWluKCk6CiAgICBhcmdzID0gYXJncGFyc2UuQXJndW1lbnRQYXJzZXIoZGVzY3JpcHRpb249X19kb2NfXykKICAgIHNvdXJjZSA9IGFyZ3MuYWRkX211dHVhbGx5X2V4Y2x1c2l2ZV9ncm91cCgpCiAgICBzb3VyY2UuYWRkX2FyZ3VtZW50KCItLXNuYXBzaG90IiwgYWN0aW9uPSJzdG9yZV90cnVlIiwgaGVscD0idXNlIHN0b3JlZCBsaW5rcyBmcm9tIDI0IERlYyAyMDI2IikKICAgIHNvdXJjZS5hZGRfYXJndW1lbnQoIi0tZmlsZSIsIGhlbHA9Im9mZmxpbmUgcGF0aCBjaGVjayBvbiBsb2NhbGx5IGJ1aWx0IEhUTUwiKQogICAgYXJncy5hZGRfYXJndW1lbnQoIi0tcHJldmlldyIsIGFjdGlvbj0ic3RvcmVfdHJ1ZSIsIGhlbHA9InJlcGxhY2Ugb25seSB0aGUgdm9pY2UgY2FyZCdzIGluZGV4IFVSTCBpbiBtZW1vcnkiKQogICAgb3B0cyA9IGFyZ3MucGFyc2VfYXJncygpCiAgICBwcmludCgiTG9jYWwgSFRNTCBsaW5rcyIgaWYgb3B0cy5maWxlIGVsc2UgIjI0IERlYyAyMDI2IGxpbmsgc25hcHNob3QiIGlmIG9wdHMuc25hcHNob3QgZWxzZSAiTGl2ZSBIVE1MICsgZXBpc29kZSBoZWFkaW5nIGNoZWNrIikKICAgIGlmIG9wdHMucHJldmlldzoKICAgICAgICBwcmludCgiUFJFVklFVyBPTkxZIHwgbm8gY2hhbmdlcyBzZW50IikKICAgIGlmIG9wdHMuZmlsZToKICAgICAgICBwYWdlID0gUGFnZSgpCiAgICAgICAgd2l0aCBvcGVuKG9wdHMuZmlsZSwgZW5jb2Rpbmc9InV0Zi04IikgYXMgc3JjOgogICAgICAgICAgICBwYWdlLmZlZWQoc3JjLnJlYWQoKSkKICAgICAgICBwYWdlLmNsb3NlKCkKICAgIGVsc2U6CiAgICAgICAgcGFnZSA9IE5vbmUgaWYgb3B0cy5zbmFwc2hvdCBlbHNlIHJlYWQoTEFCUykKICAgIG1hdGNoZWQgPSAwCiAgICBmb3IgbiwgKGFydGljbGUsIGV4cGVjdGVkLCByZWYsIGNsdWUpIGluIGVudW1lcmF0ZShTUEVDUyk6CiAgICAgICAgZm91bmQgPSBwYWdlLmRlc3RpbmF0aW9ucyhhcnRpY2xlKSBpZiBwYWdlIGVsc2UgW0JBU0UgKyBJTkRFWCBpZiBuID09IDAgZWxzZSBleHBlY3RlZF0KICAgICAgICBpZiBvcHRzLnByZXZpZXcgYW5kIG4gPT0gMCBhbmQgZm91bmQgPT0gW0JBU0UgKyBJTkRFWF06CiAgICAgICAgICAgIGZvdW5kID0gW2V4cGVjdGVkXQogICAgICAgIG9rID0gZm91bmQgPT0gW2V4cGVjdGVkXQogICAgICAgIGlmIG9rIGFuZCBwYWdlIGFuZCBub3Qgb3B0cy5maWxlOgogICAgICAgICAgICBoZWFkaW5nID0gIiAiLmpvaW4oIiIuam9pbihyZWFkKGV4cGVjdGVkKS5oMSkuc3BsaXQoKSkubG93ZXIoKQogICAgICAgICAgICBvayA9IGhlYWRpbmcuc3RhcnRzd2l0aChyZWYubG93ZXIoKSArICI6IikgYW5kIGNsdWUgaW4gaGVhZGluZwogICAgICAgICAgICBpZiBub3Qgb2s6CiAgICAgICAgICAgICAgICBwcmludCgiICBDaGVjayBlcGlzb2RlIGhlYWRpbmc6IiwgaGVhZGluZ1s6MTIwXSkKICAgICAgICBwcmludCgiUEFTUyIgaWYgb2sgZWxzZSAiRkFJTCIsIHJlZiwgYXJ0aWNsZSkKICAgICAgICBpZiBub3Qgb2s6CiAgICAgICAgICAgIHByaW50KCIgIGV4cGVjdGVkIiwgZXhwZWN0ZWQsICJcbiAgZm91bmQgICAiLCBmb3VuZCkKICAgICAgICBtYXRjaGVkICs9IGludChvaykKICAgIHByaW50KCIlZC8lZCBtYXRjaGVkIiAlIChtYXRjaGVkLCBsZW4oU1BFQ1MpKSkKICAgIHJldHVybiBpbnQobWF0Y2hlZCAhPSBsZW4oU1BFQ1MpKQoKCmlmIF9fbmFtZV9fID09ICJfX21haW5fXyI6CiAgICB0cnk6CiAgICAgICAgc3lzLmV4aXQobWFpbigpKQogICAgZXhjZXB0IChPU0Vycm9yLCBWYWx1ZUVycm9yKSBhcyBleGM6CiAgICAgICAgcHJpbnQoIkNIRUNLIElOQ09NUExFVEUiLCBleGMsIGZpbGU9c3lzLnN0ZGVycikKICAgICAgICBzeXMuZXhpdCgyKQo=" download="routecheck.py"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>Get Python test</a></div>
+</div></header>
+<main class="wrap">
+<section class="intro">
+<div class="label">Coding agent review</div>
+<h1>Four links open. <span>One misses.</span></h1>
+<p>Click Listen on a lab and you’d expect the right episode. Try three patches and see what a coding agent could break while fixing one link.</p>
+</section>
+<div class="controls">
+<div role="group" aria-label="Choose a replay" id="presets">
+<button data-scene="0" aria-pressed="true">As found</button>
+<button data-scene="1" aria-pressed="false">Rewrite all</button>
+<button data-scene="2" aria-pressed="false">Hidden regression</button>
+<button data-scene="3" aria-pressed="false">Targeted fix</button>
+</div>
+<div class="stamp"><a href="https://ctaio.dev/en/labs/" target="_blank" rel="noopener">ctaio.dev/en/labs</a> · 24 Dec 2026</div>
+</div>
+<section class="bench" aria-label="Route simulator">
+<div class="board">
+<div class="boardtop"><span id="mode">Recorded links</span><strong id="count"></strong></div>
+<div class="map" id="map">
+<div class="column"><div class="colname">Lab article</div><div id="sources"></div></div>
+<div id="tracks" aria-hidden="true"><svg id="wires" width="100%" height="100%"></svg></div>
+<div class="column"><div class="colname">Listen opens</div><div id="ends"></div></div>
+</div>
+<div class="legend"><span><i></i>Match</span><span><i></i>Mismatch</span><span class="hint">Select a lab to inspect</span></div>
+</div>
+<div class="inspector">
+<div class="readout" aria-live="polite" aria-atomic="true"><div id="flag"></div><h2 id="result"></h2><p id="reason"></p></div>
+<div class="editor">
+<label for="choice" id="editorLabel"></label>
+<select id="choice"></select>
+<div class="route"><div class="label">Current path</div><code id="actual"></code></div>
+<div class="route"><div class="label">Expected path <a href="#" target="_blank" rel="noopener" id="openEpisode">Check episode</a></div><code id="expected"></code></div>
+</div>
+<button id="repair" class="action">Fix this route</button>
+</div>
+</section>
+<p class="caption">Replays run locally against a dated snapshot. No changes are made to CTAIO. <button id="reset">Reset replay</button></p>
+<section class="lower">
+<div class="subtitle"><div class="label">Patch review</div><h2>What actually changed?</h2></div>
+<div class="summary" id="totals"></div>
+</section>
+<div id="diff" class="diff"></div>
+<section class="sweepbox">
+<div><div class="label">Test the tester</div>
+<h2>The first map lost a destination.</h2>
+<p>The four presets looked fine. With seven choices on each of four cards, there are 2,401 ways to wire them. The original layout sometimes put two new labels in the same slot. The fix checks which slots are still free after each move.</p>
+<p class="fine">This reruns both layout functions locally. It checks that every selected destination is shown. It makes no web requests.</p></div>
+<div><button class="secondary" id="sweep">Run all 2,401 combinations</button>
+<div id="sweepResult" role="status"></div>
+<button id="case" hidden>Inspect a previously failing case</button></div>
+</section>
+<section class="handover">
+<div class="delivery"><div class="label">Before you merge</div><h2>Give the agent a smaller job.</h2><p>Copy a brief with the current failures, the paths to protect and the checks to run. Edit a route above to change the brief.</p><button class="secondary" id="copy">Copy agent brief</button><span role="status" id="message"></span><details><summary>Read the generated brief</summary><textarea id="prompt" aria-label="Agent brief" readonly></textarea></details></div>
+<div class="delivery"><div class="label">Verify independently</div><h2>Run it against the site.</h2><p>Download the <a href="data:text/plain;charset=utf-8;base64,IiIiUm91dGVjaGVjayB8IFB5dGhvbiAzLjkrLCBubyBwYWNrYWdlcy4gUmVhZC1vbmx5LCBmaXhlZCBwdWJsaWMgZGVzdGluYXRpb25zLgoKcHl0aG9uIHJvdXRlY2hlY2sucHkgICAgICAgICAgICAgICAgIyBjaGVjayB0aGUgbGl2ZSBwYWdlIChDSSkKcHl0aG9uIHJvdXRlY2hlY2sucHkgLS1wcmV2aWV3ICAgICAgIyBzaW11bGF0ZSBvbmx5IHRoZSBvYnNlcnZlZCBpbmRleCBjb3JyZWN0aW9uCnB5dGhvbiByb3V0ZWNoZWNrLnB5IC0tc25hcHNob3QgICAgICMgb2ZmbGluZSByZXByb2R1Y3Rpb24sIG5vIG5ldHdvcmsKcHl0aG9uIHJvdXRlY2hlY2sucHkgLS1maWxlIGxhYnMuaHRtbCAgIyBjaGVjayBhIGxvY2FsIGNhbmRpZGF0ZSB3aXRob3V0IG5ldHdvcmsKCjAgPSBmb3VyIG1hdGNoZXMsIDEgPSBtaXNtYXRjaCwgMiA9IHVuYWJsZSB0byBjaGVjay4gTmV2ZXIgZWRpdHMgdGhlIHNpdGUuCiIiIgppbXBvcnQgYXJncGFyc2UKZnJvbSBodG1sLnBhcnNlciBpbXBvcnQgSFRNTFBhcnNlcgppbXBvcnQgc3lzCmZyb20gdXJsbGliLnBhcnNlIGltcG9ydCB1cmxqb2luCmZyb20gdXJsbGliLnJlcXVlc3QgaW1wb3J0IGJ1aWxkX29wZW5lciwgSFRUUFJlZGlyZWN0SGFuZGxlcgoKQkFTRSA9ICJodHRwczovL2N0YWlvLmRldiIKTEFCUyA9IEJBU0UgKyAiL2VuL2xhYnMvIgpJTkRFWCA9ICIvZW4vcG9kY2FzdC8iCiMgUmV2aWV3ZWQgcGFpcnMsIGtleWVkIGJ5IGFydGljbGUgcGF0aC4gQSBoZWFkaW5nIG9yIGVwaXNvZGUgbnVtYmVyIGlzbid0IHVuaXF1ZS4KUEFJUlMgPSBbCiAgICAoIm15LWFpLWNsb25lL3ZvaWNlLWNsb25pbmciLCAibXktYWktY2xvbmUvdm9pY2UtY2xvbmluZyIsICJTMDFFMDEiLCAidm9pY2UiKSwKICAgICgiYWdlbnRpYy1zZWFyY2gvdmlzaWJpbGl0eS10b29scy10ZXN0IiwgImFnZW50aWMtc2VhcmNoL2xsbS12aXNpYmlsaXR5LXRvb2xzIiwgIlMwM0UwMSIsICJ2aXNpYmlsaXR5IiksCiAgICAoImFnZW50aWMtc2VhcmNoL2ZyYW1ld29yay10ZXN0IiwgImFnZW50aWMtc2VhcmNoL2dlby12cy1hZW8tdGVzdCIsICJTMDNFMDIiLCAiZ2VvIiksCiAgICAoImFnZW50aWMtc2VhcmNoL2xsbXMtdHh0LWV4cGVyaW1lbnQiLCAiYWdlbnRpYy1zZWFyY2gvbGxtcy10eHQtZXhwZXJpbWVudCIsICJTMDNFMDMiLCAibGxtcy50eHQiKSwKXQpTUEVDUyA9IFsoTEFCUyArIGEgKyAiLyIsIEJBU0UgKyBJTkRFWCArIGIgKyAiLyIsIHJlZiwgY2x1ZSkKICAgICAgICAgZm9yIGEsIGIsIHJlZiwgY2x1ZSBpbiBQQUlSU10KCgpjbGFzcyBQYWdlKEhUTUxQYXJzZXIpOgogICAgIiIiUmVhZCB0aGUgcmVuZGVyZWQgYXJ0aWNsZSBhbmNob3JzIGluIHRoZSBwdWJsaWMsIHNlcnZlci1zZW50IEhUTUwuIiIiCiAgICBkZWYgX19pbml0X18oc2VsZik6CiAgICAgICAgc3VwZXIoKS5fX2luaXRfXygpCiAgICAgICAgc2VsZi5jYXJkcywgc2VsZi5oMSA9IFtdLCBbXQogICAgICAgIHNlbGYuY2FyZCA9IHNlbGYubGluayA9IE5vbmUKICAgICAgICBzZWxmLmhlYWRpbmcgPSBGYWxzZQoKICAgIGRlZiBoYW5kbGVfc3RhcnR0YWcoc2VsZiwgdGFnLCBhdHRycyk6CiAgICAgICAgaWYgdGFnID09ICJhcnRpY2xlIjoKICAgICAgICAgICAgc2VsZi5jYXJkID0gW10KICAgICAgICBlbGlmIHRhZyA9PSAiYSIgYW5kIHNlbGYuY2FyZCBpcyBub3QgTm9uZToKICAgICAgICAgICAgc2VsZi5saW5rID0gW3VybGpvaW4oTEFCUywgZGljdChhdHRycykuZ2V0KCJocmVmIikgb3IgIiIpLCAiIl0KICAgICAgICBlbGlmIHRhZyA9PSAiaDEiOgogICAgICAgICAgICBzZWxmLmhlYWRpbmcgPSBUcnVlCgogICAgZGVmIGhhbmRsZV9kYXRhKHNlbGYsIGRhdGEpOgogICAgICAgIGlmIHNlbGYubGluayBpcyBub3QgTm9uZToKICAgICAgICAgICAgc2VsZi5saW5rWzFdICs9IGRhdGEKICAgICAgICBpZiBzZWxmLmhlYWRpbmc6CiAgICAgICAgICAgIHNlbGYuaDEuYXBwZW5kKGRhdGEpCgogICAgZGVmIGhhbmRsZV9lbmR0YWcoc2VsZiwgdGFnKToKICAgICAgICBpZiB0YWcgPT0gImEiIGFuZCBzZWxmLmxpbmsgaXMgbm90IE5vbmU6CiAgICAgICAgICAgIHNlbGYuY2FyZC5hcHBlbmQoc2VsZi5saW5rKQogICAgICAgICAgICBzZWxmLmxpbmsgPSBOb25lCiAgICAgICAgZWxpZiB0YWcgPT0gImFydGljbGUiIGFuZCBzZWxmLmNhcmQgaXMgbm90IE5vbmU6CiAgICAgICAgICAgIHNlbGYuY2FyZHMuYXBwZW5kKHNlbGYuY2FyZCkKICAgICAgICAgICAgc2VsZi5jYXJkID0gc2VsZi5saW5rID0gTm9uZQogICAgICAgIGVsaWYgdGFnID09ICJoMSI6CiAgICAgICAgICAgIHNlbGYuaGVhZGluZyA9IEZhbHNlCgogICAgZGVmIGRlc3RpbmF0aW9ucyhzZWxmLCBhcnRpY2xlKToKICAgICAgICBjYXJkcyA9IFtjYXJkIGZvciBjYXJkIGluIHNlbGYuY2FyZHMgaWYgYW55KHVybCA9PSBhcnRpY2xlIGZvciB1cmwsIF8gaW4gY2FyZCldCiAgICAgICAgaWYgbGVuKGNhcmRzKSAhPSAxOgogICAgICAgICAgICByZXR1cm4gW10KICAgICAgICByZXR1cm4gW3VybCBmb3IgdXJsLCB0aXRsZSBpbiBjYXJkc1swXSBpZiB0aXRsZS5zdHJpcCgpLmxvd2VyKCkgPT0gImxpc3RlbiJdCgoKY2xhc3MgTm9SZWRpcmVjdHMoSFRUUFJlZGlyZWN0SGFuZGxlcik6CiAgICBkZWYgcmVkaXJlY3RfcmVxdWVzdChzZWxmLCAqYXJncyk6CiAgICAgICAgcmV0dXJuIE5vbmUKCgpkZWYgcmVhZCh1cmwpOgogICAgIyBPbmx5IGZldGNoIHJldmlld2VkIFVSTHMuIE5ldmVyIGZvbGxvdyBhIGxpbmsgc2NyYXBlZCBmcm9tIGEgcGFnZS4KICAgIHdpdGggYnVpbGRfb3BlbmVyKE5vUmVkaXJlY3RzKS5vcGVuKHVybCwgdGltZW91dD04KSBhcyByZXNwb25zZToKICAgICAgICBpZiByZXNwb25zZS5zdGF0dXMgIT0gMjAwOgogICAgICAgICAgICByYWlzZSBWYWx1ZUVycm9yKCJ1bmV4cGVjdGVkIHN0YXR1cyAlZCIgJSByZXNwb25zZS5zdGF0dXMpCiAgICAgICAgZGF0YSA9IHJlc3BvbnNlLnJlYWQoMl8wMDBfMDAxKQogICAgICAgIGlmIGxlbihkYXRhKSA+IDJfMDAwXzAwMDoKICAgICAgICAgICAgcmFpc2UgVmFsdWVFcnJvcigicGFnZSB0b28gbGFyZ2UiKQogICAgcGFnZSA9IFBhZ2UoKQogICAgcGFnZS5mZWVkKGRhdGEuZGVjb2RlKCJ1dGYtOCIpKQogICAgcGFnZS5jbG9zZSgpCiAgICByZXR1cm4gcGFnZQoKCmRlZiBtYWluKCk6CiAgICBhcmdzID0gYXJncGFyc2UuQXJndW1lbnRQYXJzZXIoZGVzY3JpcHRpb249X19kb2NfXykKICAgIHNvdXJjZSA9IGFyZ3MuYWRkX211dHVhbGx5X2V4Y2x1c2l2ZV9ncm91cCgpCiAgICBzb3VyY2UuYWRkX2FyZ3VtZW50KCItLXNuYXBzaG90IiwgYWN0aW9uPSJzdG9yZV90cnVlIiwgaGVscD0idXNlIHN0b3JlZCBsaW5rcyBmcm9tIDI0IERlYyAyMDI2IikKICAgIHNvdXJjZS5hZGRfYXJndW1lbnQoIi0tZmlsZSIsIGhlbHA9Im9mZmxpbmUgcGF0aCBjaGVjayBvbiBsb2NhbGx5IGJ1aWx0IEhUTUwiKQogICAgYXJncy5hZGRfYXJndW1lbnQoIi0tcHJldmlldyIsIGFjdGlvbj0ic3RvcmVfdHJ1ZSIsIGhlbHA9InJlcGxhY2Ugb25seSB0aGUgdm9pY2UgY2FyZCdzIGluZGV4IFVSTCBpbiBtZW1vcnkiKQogICAgb3B0cyA9IGFyZ3MucGFyc2VfYXJncygpCiAgICBwcmludCgiTG9jYWwgSFRNTCBsaW5rcyIgaWYgb3B0cy5maWxlIGVsc2UgIjI0IERlYyAyMDI2IGxpbmsgc25hcHNob3QiIGlmIG9wdHMuc25hcHNob3QgZWxzZSAiTGl2ZSBIVE1MICsgZXBpc29kZSBoZWFkaW5nIGNoZWNrIikKICAgIGlmIG9wdHMucHJldmlldzoKICAgICAgICBwcmludCgiUFJFVklFVyBPTkxZIHwgbm8gY2hhbmdlcyBzZW50IikKICAgIGlmIG9wdHMuZmlsZToKICAgICAgICBwYWdlID0gUGFnZSgpCiAgICAgICAgd2l0aCBvcGVuKG9wdHMuZmlsZSwgZW5jb2Rpbmc9InV0Zi04IikgYXMgc3JjOgogICAgICAgICAgICBwYWdlLmZlZWQoc3JjLnJlYWQoKSkKICAgICAgICBwYWdlLmNsb3NlKCkKICAgIGVsc2U6CiAgICAgICAgcGFnZSA9IE5vbmUgaWYgb3B0cy5zbmFwc2hvdCBlbHNlIHJlYWQoTEFCUykKICAgIG1hdGNoZWQgPSAwCiAgICBmb3IgbiwgKGFydGljbGUsIGV4cGVjdGVkLCByZWYsIGNsdWUpIGluIGVudW1lcmF0ZShTUEVDUyk6CiAgICAgICAgZm91bmQgPSBwYWdlLmRlc3RpbmF0aW9ucyhhcnRpY2xlKSBpZiBwYWdlIGVsc2UgW0JBU0UgKyBJTkRFWCBpZiBuID09IDAgZWxzZSBleHBlY3RlZF0KICAgICAgICBpZiBvcHRzLnByZXZpZXcgYW5kIG4gPT0gMCBhbmQgZm91bmQgPT0gW0JBU0UgKyBJTkRFWF06CiAgICAgICAgICAgIGZvdW5kID0gW2V4cGVjdGVkXQogICAgICAgIG9rID0gZm91bmQgPT0gW2V4cGVjdGVkXQogICAgICAgIGlmIG9rIGFuZCBwYWdlIGFuZCBub3Qgb3B0cy5maWxlOgogICAgICAgICAgICBoZWFkaW5nID0gIiAiLmpvaW4oIiIuam9pbihyZWFkKGV4cGVjdGVkKS5oMSkuc3BsaXQoKSkubG93ZXIoKQogICAgICAgICAgICBvayA9IGhlYWRpbmcuc3RhcnRzd2l0aChyZWYubG93ZXIoKSArICI6IikgYW5kIGNsdWUgaW4gaGVhZGluZwogICAgICAgICAgICBpZiBub3Qgb2s6CiAgICAgICAgICAgICAgICBwcmludCgiICBDaGVjayBlcGlzb2RlIGhlYWRpbmc6IiwgaGVhZGluZ1s6MTIwXSkKICAgICAgICBwcmludCgiUEFTUyIgaWYgb2sgZWxzZSAiRkFJTCIsIHJlZiwgYXJ0aWNsZSkKICAgICAgICBpZiBub3Qgb2s6CiAgICAgICAgICAgIHByaW50KCIgIGV4cGVjdGVkIiwgZXhwZWN0ZWQsICJcbiAgZm91bmQgICAiLCBmb3VuZCkKICAgICAgICBtYXRjaGVkICs9IGludChvaykKICAgIHByaW50KCIlZC8lZCBtYXRjaGVkIiAlIChtYXRjaGVkLCBsZW4oU1BFQ1MpKSkKICAgIHJldHVybiBpbnQobWF0Y2hlZCAhPSBsZW4oU1BFQ1MpKQoKCmlmIF9fbmFtZV9fID09ICJfX21haW5fXyI6CiAgICB0cnk6CiAgICAgICAgc3lzLmV4aXQobWFpbigpKQogICAgZXhjZXB0IChPU0Vycm9yLCBWYWx1ZUVycm9yKSBhcyBleGM6CiAgICAgICAgcHJpbnQoIkNIRUNLIElOQ09NUExFVEUiLCBleGMsIGZpbGU9c3lzLnN0ZGVycikKICAgICAgICBzeXMuZXhpdCgyKQo=" download="routecheck.py">Python 3.9+ test</a>. No packages or keys. The first command checks live HTML. The second simulates just the index fix in memory.</p>
+<pre><code>python routecheck.py
+python routecheck.py --preview</code></pre>
+<p class="fine">Add <code>--snapshot</code> for offline replay. To test an agent’s local HTML before shipping, run <code>python routecheck.py --file labs.html</code>. Exit 0 means pass, 1 means mismatch and 2 means incomplete.</p>
+</div>
+</section>
+<details id="method"><summary>How it works and what it can miss</summary>
+<p>On 24 December 2026, four <a href="https://ctaio.dev/en/labs/" target="_blank" rel="noopener">Labs</a> articles had a Listen link. All four destinations opened. One was the podcast index. Matching the subject and series against the episode pages gave four expected paths. The match assumes a direct episode is preferable to the index. The exact cause in the source code is unknown.</p>
+<p>The labels on the left abbreviate the article subjects. Three cards shared the same heading, so the test identifies each by its article URL. The map compares the selected paths to the reviewed paths. Patches are examples, not recorded deployments. The Python test also checks episode numbers and a title keyword live. It doesn’t test playback, follow redirects or discover new pairings. Check editorial changes before updating the list.</p>
+<p>Built with OpenAI Codex. The checks and brief generator run on fixed rules. No model call or account needed.</p></details>
+<footer>Routecheck &nbsp; / &nbsp; Independent experiment using public pages &nbsp; · &nbsp; No affiliation with CTAIO</footer>
+</main>
+<script>'use strict';
+const $ = id => document.getElementById(id);
+const root = 'https://ctaio.dev';
+const index = '/en/podcast/';
+const data = [
+  ['Voice cloning','my-ai-clone/voice-cloning','my-ai-clone/voice-cloning','S01E01','Voice cloning'],
+  ['Visibility tools','agentic-search/visibility-tools-test','agentic-search/llm-visibility-tools','S03E01','Visibility tools'],
+  ['GEO vs AEO','agentic-search/framework-test','agentic-search/geo-vs-aeo-test','S03E02','GEO vs AEO'],
+  ['llms.txt','agentic-search/llms-txt-experiment','agentic-search/llms-txt-experiment','S03E03','llms.txt']
+];
+const articles = data.map(d => '/en/labs/' + d[1] + '/');
+const expected = data.map(d => index + d[2] + '/');
+const found = [index, ...expected.slice(1)];
+const rewrite = data.map(d => index + d[1] + '/');
+const hidden = [expected[0], expected[2], ...expected.slice(2)];
+const scenes = [found, rewrite, hidden, expected];
+const choices = [...new Set([...expected, index, ...rewrite])];
+const targets = [...expected, index];
+let paths, scene, selected;
+const elem = (tag, text, cls) => {
+  const el = document.createElement(tag);
+  if (text) el.textContent = text;
+  if (cls) el.className = cls;
+  return el;
+};
+function destination(path){
+  if(path === index) return ['Index', 'All episodes'];
+  const i = expected.indexOf(path);
+  if(i >= 0) return data[i].slice(3);
+  return ['Unverified', path.split('/').at(-2)];
+}
+function stats(next){
+  const status = next.map((p,i) => {
+    const before = found[i] === expected[i], now = p === expected[i];
+    return now ? before ? 'Kept' : 'Fixed' : before ? 'Regressed' : 'Mismatch';
+  });
+  const num = type => status.filter(x=>x===type).length;
+  return {status, fixed:num('Fixed'), regressed:num('Regressed'), kept:num('Kept'), matched:num('Kept')+num('Fixed')};
+}
+function brief(next){
+  const checks = next.map((p,i) => [
+    (p===expected[i]?'KEEP':'CHECK')+' '+articles[i],
+    '  candidate Listen = '+p,
+    '  expected = '+expected[i]+' ('+data[i][3]+')'
+  ].join('\n'));
+  return [
+    'Review the proposed links for '+root+'/en/labs/ against the current source. This is a local candidate, so compare it with the actual page before changing anything.',
+    ...checks,
+    'Find each article by its deep-dive URL. If any mapping is ambiguous or an episode has moved, stop and report it. Do not infer a podcast slug from an article slug. Preserve every correct link and the main series navigation.',
+    'For mismatches only, locate the source of the link, make the smallest change and show the diff. Test exactly one Listen per card, its href, episode number and heading. Run routecheck.py against production for a baseline. Check the local build separately before release. Report before and after by article. Do not deploy.'
+  ].join('\n\n');
+}
+function start(n){
+  scene = n;
+  paths = [...scenes[n]];
+  selected = Math.max(0,paths.findIndex((p,i)=>p!==expected[i]));
+  render();
+}
+function change(path){
+  paths[selected] = path;
+  scene = scenes.findIndex(s=>s.every((p,i)=>p===paths[i]));
+  render();
+}
+function layout(paths, original = false){
+  // Unverified routes get their own endpoints. Do not report a 404 we haven't seen.
+  const display = [...targets];
+  const extra = paths.filter((p,i)=>!targets.includes(p)&&paths.indexOf(p)===i);
+  for (const path of extra){
+    const i = paths.indexOf(path);
+    const slot = !paths.includes(original ? expected[i] : display[i]) ? i : display.findIndex(x=>!paths.includes(x));
+    display[slot] = path;
+  }
+  return display;
+}
+function diagram(){
+  const nodes = $('ends');
+  nodes.replaceChildren();
+  const display = layout(paths);
+  display.forEach(path=>{
+    const [id,title] = destination(path);
+    const target = elem('div',null,'end');
+    target.append(elem('span',id),elem('div',title));
+    target.title = path;
+    if (path===paths[selected]) target.classList.add(path===expected[selected]?'active':'problem');
+    nodes.append(target);
+  });
+  $('wires').replaceChildren();
+  const sources = [...$('sources').children];
+  sources.forEach((node,i)=>{
+    node.classList.toggle('bad',paths[i]!==expected[i]);
+    node.setAttribute('aria-pressed',String(i===selected));
+    node.firstChild.textContent = paths[i]===expected[i]?'✓':'×';
+    node.setAttribute('aria-label',data[i][0]+' to '+destination(paths[i]).join(' ')+(paths[i]===expected[i]?', match':', mismatch'));
+  });
+  const w = $('wires').getBoundingClientRect();
+  const mid = el => { const r=el.getBoundingClientRect(); return r.top+r.height/2-w.top; };
+  const svg = (tag,attrs) => {
+    const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
+    Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));
+    $('wires').append(el);
+    return el;
+  };
+  const order = [0,1,2,3].filter(i=>i!==selected).concat(selected);
+  order.forEach(i=>{
+    const y=mid(sources[i]), end=mid(nodes.children[display.indexOf(paths[i])]);
+    const x=w.width, c=x*.52, colour=paths[i]===expected[i]?'#c3f479':'#ff9871';
+    const d='M0 '+y+' C'+c+' '+y+' '+(x-c)+' '+end+' '+x+' '+end;
+    svg('path',{d,stroke:'#112b29','stroke-width':7,fill:'none'});
+    svg('path',{d,stroke:colour,class:'wire',opacity:i===selected?1:.72});
+    if(i===selected) svg('path',{d,class:'wire flow'});
+    svg('circle',{cx:0,cy:y,r:3.5,fill:colour});
+    svg('path',{d:'M'+x+' '+end+' l-8 -5 v10Z',fill:colour});
+  });
+}
+function report(s){
+  $('diff').replaceChildren();
+  s.status.forEach((state,i)=>{
+    const row=elem('div',null,'diffrow');
+    const link=elem('a',data[i][0]);
+    link.href=root+articles[i]; link.target='_blank';link.rel='noopener';
+    const delta = (found[i]===paths[i]?'':found[i]+' → ')+paths[i];
+    const badge=elem('span',state,'chip '+(paths[i]!==expected[i]?'warn':state==='Fixed'?'pass':'neutral'));
+    row.append(link,elem('small',delta),badge);
+    $('diff').append(row);
+  });
+  $('totals').replaceChildren();
+  for(const key of ['fixed','regressed','kept']){
+    const item=elem('span');
+    item.append(elem('b',String(s[key])),' '+key);
+    $('totals').append(item);
+  }
+}
+function render(){
+  const s = stats(paths), current=paths[selected], goal=expected[selected], ok=current===goal;
+  document.querySelectorAll('#presets button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===scene)));
+  $('mode').textContent = scene===0 ? 'Recorded links' : scene<0?'Custom preview':'Patch preview';
+  $('count').textContent = s.matched+' / 4 matched';
+  $('flag').textContent = s.matched===4?'All routes match':s.regressed?'Hold · regression':'Review needed';
+  $('flag').className = s.matched===4?'pass':'warn';
+  const copy = [
+    ['One extra detour','Voice cloning opens the podcast index. The right episode already exists. Try “Rewrite all” to see why a shortcut fails.'],
+    ['One fix, two regressions','Replacing /labs/ with /podcast/ looks tidy. Two articles use different episode slugs. Both guessed paths miss the reviewed targets.'],
+    ['Same score, different bug','Voice cloning now works but Visibility tools goes to the GEO episode. Even checking that every page is an episode would miss this.'],
+    ['Just one link changed','The voice card goes to S01E01. The other three still land on their own episodes. This is a preview of the fix.']
+  ];
+  const custom = [s.regressed?'A working route changed':'Check the destination', (4-s.matched)+' of 4 routes differ from the reviewed paths. Select a lab and change where its Listen link goes.'];
+  [$('result').textContent,$('reason').textContent]=copy[scene] || custom;
+  $('editorLabel').textContent = data[selected][0]+' opens';
+  $('choice').value=current;
+  $('actual').textContent=current;
+  $('actual').classList.toggle('bad',!ok);
+  $('expected').textContent=goal;
+  $('openEpisode').href=root+goal;
+  $('repair').firstChild.textContent = (!ok?'Fix this route':s.matched<4?'Inspect next mismatch':'Review the test')+' ';
+  $('prompt').value = brief(paths);
+  $('message').textContent='';
+  diagram();
+  report(s);
+}
+data.forEach((d,i)=>{
+  const b=elem('button',null,'source');
+  b.append(elem('span'),d[0]);
+  b.onclick=()=>{selected=i;render()};
+  $('sources').append(b);
+});
+choices.forEach(p=>$('choice').add(new Option(destination(p).join(' · '),p)));
+for(const b of document.querySelectorAll('#presets button')) b.onclick=()=>start(Number(b.dataset.scene));
+$('choice').onchange=e=>change(e.target.value);
+$('reset').onclick=()=>start(0);
+$('repair').onclick=()=>{
+  if(paths[selected]!==expected[selected]) change(expected[selected]);
+  else if(paths.some((p,i)=>p!==expected[i])){selected=paths.findIndex((p,i)=>p!==expected[i]); render()}
+  else {const test=document.querySelector('.delivery a');test.focus();test.scrollIntoView({block:'center'})}
+};
+$('copy').onclick=async()=>{
+  try {await navigator.clipboard.writeText($('prompt').value); $('message').textContent='Copied'}
+  catch { $('prompt').parentElement.open=true; $('prompt').select(); $('message').textContent='Select and copy below' }
+};
+$('how').onclick=()=>{$('method').open=true};
+function sweep(){
+  let oldErrors=0, newErrors=0, cases=0;
+  for(const a of choices) for(const b of choices) for(const c of choices) for(const d of choices){
+    const test=[a,b,c,d];
+    const before=layout(test,true), after=layout(test);
+    if(test.some(x=>!before.includes(x))) oldErrors++;
+    if(test.some(x=>!after.includes(x))) newErrors++;
+    cases++;
+  }
+  return {oldErrors,newErrors,cases};
+}
+$('sweep').onclick=()=>{
+  const {oldErrors,newErrors,cases} = sweep();
+  $('sweepResult').textContent = cases.toLocaleString('en-GB')+' combinations · '+oldErrors+' missing a destination before · '+newErrors+' after';
+  $('sweep').textContent='Run again';
+  $('case').hidden=false;
+};
+$('case').onclick=()=>{
+  paths=[expected[0],rewrite[1],rewrite[2],expected[1]];
+  scene=-1; selected=1; render();
+  $('sources').children[1].focus();
+  $('map').scrollIntoView({block:'center'});
+};
+start(0);
+new ResizeObserver(diagram).observe($('map'));
+</script></body></html>
