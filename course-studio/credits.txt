@@ -1,0 +1,7 @@
+Course Studio • Independent application example by Adeel Ahmed, built with Codex assistance. Fictional content and original city illustration. No endorsement or affiliation. 
+Speech engine: vosk-browser 0.0.8, Ciaran O'Reilly, https://github.com/ccoreilly/vosk-browser, Apache-2.0. Worker extracted to recognise.js for separate loading. 
+Optional acoustic model: vosk-model-small-en-us-0.15, Copyright 2020 Alpha Cephei Inc. Repacked with a top-level directory for browser extraction. https://alphacephei.com/vosk/models • Apache-2.0.txt
+Manrope variable font via Fontsource. See Manrope-LICENSE.txt.
+PowerPoint / ZIP: PptxGenJS 3.12.0 and bundled JSZip. See PptxGenJS-LICENSE.txt and JSZip-LICENSE.txt. MIT terms used.
+WebM muxer 5.1.4 by Vanilagy, MIT, see WebM-LICENSE.txt.
+All dependencies served locally on this domain. No microphone access, analytics, server uploads or live integrations.
