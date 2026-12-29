@@ -1,4 +1,12 @@
 {
+  "rewrites": [
+    {"source":"/thecoffeecabin","destination":"/api/outreach?preview=thecoffeecabin"},
+    {"source":"/thecoffeecabin/index.html","destination":"/api/outreach?preview=thecoffeecabin"},
+    {"source":"/addisonsgarage","destination":"/api/outreach?preview=addisonsgarage"},
+    {"source":"/addisonsgarage/index.html","destination":"/api/outreach?preview=addisonsgarage"},
+    {"source":"/familykuts","destination":"/api/outreach?preview=familykuts"},
+    {"source":"/familykuts/index.html","destination":"/api/outreach?preview=familykuts"}
+  ],
   "redirects": [
     {"source":"/ai-discovery-audit.html","destination":"/#offers","permanent":true},
     {"source":"/favicon.ico","destination":"/logo-icon.png","permanent":true},

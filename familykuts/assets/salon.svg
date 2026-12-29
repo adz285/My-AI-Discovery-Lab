@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" stroke="#21263b" stroke-linejoin="round" stroke-linecap="round" stroke-width="4.5" fill="none">
+<defs>
+<g id="leaves">
+<path fill="#329786" d="M56 100C1 64 9 23 44 68C25 2 67 9 62 59C88 9 107 49 56 100Z"/>
+<path d="M53 48l2 46m18-33L57 88M36 68l17 23" stroke-width="3"/>
+<path fill="#fb7059" d="M27 88h59l-9 44H37Z"/>
+<rect x="23" y="85" width="67" height="13" rx="5" fill="#ff9870"/>
+</g>
+
+</defs>
+<ellipse cx="241" cy="294" rx="219" ry="9" stroke="none" fill="#9ccfbc"/>
+<path d="M75 293V36h330v257Z" fill="#ffd379"/>
+<path d="M90 117h300v33q-13 14-30 2-20 15-39 0-20 15-40 2-20 15-40-2-19 16-40 0-20 16-40 1-16 13-36 0-15 11-35-1Z" stroke="none" fill="#f4ae55"/>
+<path d="M105 257V100h157v157Z" fill="#b5e3ee"/>
+<path d="M111 203l56-68h19l-75 90Zm25 43 93-109h-13l-92 109Zm61 5 60-76v23l-43 53Z" fill="#e7f9fb" stroke="none"/>
+<rect x="97" y="252" width="174" height="15" fill="#fffbef" rx="4"/>
+<path d="M286 293V110h96v183Z" fill="#f36153"/>
+<rect x="300" y="144" width="67" height="107" rx="3" fill="#b5e3ee"/>
+<path d="M303 198l41-51h15l-56 70ZM319 248l46-57v12l-36 45Z" stroke="none" fill="#e7f9fb"/>
+<circle cx="302" cy="232" r="7" fill="#ffe496"/>
+<path d="M90 23h301v61H90Z" fill="#fff9ed"/>
+<rect x="78" y="14" width="325" height="15" fill="#f36153" rx="5"/>
+<g fill="#ef594e">
+<path d="M77 78h326l26 43q-17 31-39 0-17 31-38 0-17 31-37 0-17 31-37 0-18 31-38 0-18 31-38 0-18 31-38 0-18 31-38 0-18 31-38 0-18 31-38 0Z"/>
+</g>
+<g fill="#fff9ed">
+<path d="M110 78h32l-16 43q-18 31-38 0Z"/>
+<path d="M175 78h32l-5 43q-18 31-38 0Z"/>
+<path d="M240 78h32l6 43q-18 31-38 0Z"/>
+<path d="M305 78h33l14 43q-17 31-37 0Z"/>
+<path d="M370 78h33l26 43q-17 31-39 0Z"/>
+</g>
+<g fill="#21263b" stroke="none" font-family="Georgia, serif" font-weight="bold" text-anchor="middle">
+<text x="240" y="65" font-size="35" letter-spacing="-1">Family Kuts</text>
+<text x="334" y="278" font-family="Arial,sans-serif" font-size="21" letter-spacing="3">153</text>
+</g>
+<g transform="translate(180 195) rotate(25)" stroke-width="5">
+<path d="M-11 17 17-41Q25-23-2 13M11 17l-28-58q-8 18 19 54" fill="#fff9ed"/>
+<circle cx="-13" cy="24" r="11" stroke="#21263b"/>
+<circle cx="13" cy="24" r="11" stroke="#21263b"/>
+</g>
+<use href="#leaves" x="10" y="162"/>
+<use href="#leaves" transform="translate(465 184) scale(-.84 .84)"/>
+<path d="M23 292h434M41 101 23 112m12-30H11m27-18L21 52m418 24 18-9m-18 33 22 7"/>
+</svg>
+
