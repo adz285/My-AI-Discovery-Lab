@@ -1,22 +1,145 @@
 {
   "rewrites": [
-    {"source":"/thecoffeecabin","destination":"/api/outreach?preview=thecoffeecabin"},
-    {"source":"/thecoffeecabin/index.html","destination":"/api/outreach?preview=thecoffeecabin"},
-    {"source":"/addisonsgarage","destination":"/api/outreach?preview=addisonsgarage"},
-    {"source":"/addisonsgarage/index.html","destination":"/api/outreach?preview=addisonsgarage"},
-    {"source":"/familykuts","destination":"/api/outreach?preview=familykuts"},
-    {"source":"/familykuts/index.html","destination":"/api/outreach?preview=familykuts"}
+    {
+      "source": "/thecoffeecabin",
+      "destination": "/api/outreach?preview=thecoffeecabin"
+    },
+    {
+      "source": "/thecoffeecabin/index.html",
+      "destination": "/api/outreach?preview=thecoffeecabin"
+    },
+    {
+      "source": "/addisonsgarage",
+      "destination": "/api/outreach?preview=addisonsgarage"
+    },
+    {
+      "source": "/addisonsgarage/index.html",
+      "destination": "/api/outreach?preview=addisonsgarage"
+    },
+    {
+      "source": "/familykuts",
+      "destination": "/api/outreach?preview=familykuts"
+    },
+    {
+      "source": "/familykuts/index.html",
+      "destination": "/api/outreach?preview=familykuts"
+    },
+    {
+      "source": "/rubery-garage-services",
+      "destination": "/api/december-outreach?page=rubery-garage-services"
+    },
+    {
+      "source": "/d-and-e-motors",
+      "destination": "/api/december-outreach?page=d-and-e-motors"
+    },
+    {
+      "source": "/glendale-garage",
+      "destination": "/api/december-outreach?page=glendale-garage"
+    },
+    {
+      "source": "/ab-abbey",
+      "destination": "/api/december-outreach?page=ab-abbey"
+    },
+    {
+      "source": "/riber-roofs",
+      "destination": "/api/december-outreach?page=riber-roofs"
+    },
+    {
+      "source": "/andrew-stone",
+      "destination": "/api/december-outreach?page=andrew-stone"
+    },
+    {
+      "source": "/cdm-property-improvements",
+      "destination": "/api/december-outreach?page=cdm-property-improvements"
+    },
+    {
+      "source": "/chris-thornton-plumbing",
+      "destination": "/api/december-outreach?page=chris-thornton-plumbing"
+    },
+    {
+      "source": "/ds-electrical",
+      "destination": "/api/december-outreach?page=ds-electrical"
+    },
+    {
+      "source": "/dakin-electrical",
+      "destination": "/api/december-outreach?page=dakin-electrical"
+    },
+    {
+      "source": "/jc-electrical-developments",
+      "destination": "/api/december-outreach?page=jc-electrical-developments"
+    },
+    {
+      "source": "/j-hague-garden-services",
+      "destination": "/api/december-outreach?page=j-hague-garden-services"
+    },
+    {
+      "source": "/charnwood-construction",
+      "destination": "/api/december-outreach?page=charnwood-construction"
+    },
+    {
+      "source": "/rst-electrical",
+      "destination": "/api/december-outreach?page=rst-electrical"
+    },
+    {
+      "source": "/derbyshire-dales-electrical",
+      "destination": "/api/december-outreach?page=derbyshire-dales-electrical"
+    },
+    {
+      "source": "/dc-joinery-midlands",
+      "destination": "/api/december-outreach?page=dc-joinery-midlands"
+    },
+    {
+      "source": "/holbrook-garden-maintenance",
+      "destination": "/api/december-outreach?page=holbrook-garden-maintenance"
+    },
+    {
+      "source": "/jmd-paving",
+      "destination": "/api/december-outreach?page=jmd-paving"
+    },
+    {
+      "source": "/adapt-drainage",
+      "destination": "/api/december-outreach?page=adapt-drainage"
+    },
+    {
+      "source": "/scaife-heating",
+      "destination": "/api/december-outreach?page=scaife-heating"
+    }
   ],
   "redirects": [
-    {"source":"/ai-discovery-audit.html","destination":"/#offers","permanent":true},
-    {"source":"/favicon.ico","destination":"/logo-icon.png","permanent":true},
-    {"source":"/og-image.png","destination":"/assets/social.jpg","permanent":true}
+    {
+      "source": "/ai-discovery-audit.html",
+      "destination": "/#offers",
+      "permanent": true
+    },
+    {
+      "source": "/favicon.ico",
+      "destination": "/logo-icon.png",
+      "permanent": true
+    },
+    {
+      "source": "/og-image.png",
+      "destination": "/assets/social.jpg",
+      "permanent": true
+    }
   ],
   "headers": [
-    {"source":"/(.*)","headers":[
-      {"key":"X-Content-Type-Options","value":"nosniff"},
-      {"key":"Referrer-Policy","value":"strict-origin-when-cross-origin"}
-    ]}
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    }
   ],
-  "functions":{"api/check.js":{"maxDuration":15}}
+  "functions": {
+    "api/check.js": {
+      "maxDuration": 15
+    }
+  }
 }
