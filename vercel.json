@@ -315,6 +315,126 @@
     {
       "source": "/hunts-private-hire",
       "destination": "/api/uk-outreach?page=hunts-private-hire"
+    },
+    {
+      "source": "/phoenix-windows-and-doors-sw",
+      "destination": "/api/winter-outreach?page=phoenix-windows-and-doors-sw"
+    },
+    {
+      "source": "/tyne-property-services",
+      "destination": "/api/winter-outreach?page=tyne-property-services"
+    },
+    {
+      "source": "/saunders-of-preston",
+      "destination": "/api/winter-outreach?page=saunders-of-preston"
+    },
+    {
+      "source": "/cr-surfacing",
+      "destination": "/api/winter-outreach?page=cr-surfacing"
+    },
+    {
+      "source": "/gus4gas",
+      "destination": "/api/winter-outreach?page=gus4gas"
+    },
+    {
+      "source": "/cars-with-stars",
+      "destination": "/api/winter-outreach?page=cars-with-stars"
+    },
+    {
+      "source": "/djm-joiners-builders",
+      "destination": "/api/winter-outreach?page=djm-joiners-builders"
+    },
+    {
+      "source": "/stockwell-windows",
+      "destination": "/api/winter-outreach?page=stockwell-windows"
+    },
+    {
+      "source": "/kk-maintenance-and-refurbishment",
+      "destination": "/api/winter-outreach?page=kk-maintenance-and-refurbishment"
+    },
+    {
+      "source": "/yorkshire-glazing",
+      "destination": "/api/winter-outreach?page=yorkshire-glazing"
+    },
+    {
+      "source": "/primal-maintenance",
+      "destination": "/api/winter-outreach?page=primal-maintenance"
+    },
+    {
+      "source": "/glasrite",
+      "destination": "/api/winter-outreach?page=glasrite"
+    },
+    {
+      "source": "/bta-installations",
+      "destination": "/api/winter-outreach?page=bta-installations"
+    },
+    {
+      "source": "/ag-windoors",
+      "destination": "/api/winter-outreach?page=ag-windoors"
+    },
+    {
+      "source": "/lamsdale-glazing",
+      "destination": "/api/winter-outreach?page=lamsdale-glazing"
+    },
+    {
+      "source": "/golden-window-and-doors",
+      "destination": "/api/winter-outreach?page=golden-window-and-doors"
+    },
+    {
+      "source": "/new-outlook-developments",
+      "destination": "/api/winter-outreach?page=new-outlook-developments"
+    },
+    {
+      "source": "/newline-adaptations",
+      "destination": "/api/winter-outreach?page=newline-adaptations"
+    },
+    {
+      "source": "/dgb-joinery",
+      "destination": "/api/winter-outreach?page=dgb-joinery"
+    },
+    {
+      "source": "/victoria-window-systems",
+      "destination": "/api/winter-outreach?page=victoria-window-systems"
+    },
+    {
+      "source": "/djm-windows-and-doors",
+      "destination": "/api/winter-outreach?page=djm-windows-and-doors"
+    },
+    {
+      "source": "/mp-services-stoke",
+      "destination": "/api/winter-outreach?page=mp-services-stoke"
+    },
+    {
+      "source": "/asg-windows-and-repairs",
+      "destination": "/api/winter-outreach?page=asg-windows-and-repairs"
+    },
+    {
+      "source": "/cnj-carpentry",
+      "destination": "/api/winter-outreach?page=cnj-carpentry"
+    },
+    {
+      "source": "/rm-property-solutions-east-anglia",
+      "destination": "/api/winter-outreach?page=rm-property-solutions-east-anglia"
+    },
+    {
+      "source": "/matrix-window-solutions",
+      "destination": "/api/winter-outreach?page=matrix-window-solutions"
+    },
+    {
+      "source": "/riya-glass-and-glazing",
+      "destination": "/api/winter-outreach?page=riya-glass-and-glazing"
+    },
+    {
+      "source": "/bespoke-timber-look-windows",
+      "destination": "/api/winter-outreach?page=bespoke-timber-look-windows"
+    },
+    {
+      "source": "/fitting-windows",
+      "destination": "/api/winter-outreach?page=fitting-windows"
+    },
+    {
+      "source": "/sd-smart-designs",
+      "destination": "/api/winter-outreach?page=sd-smart-designs"
     }
   ],
   "redirects": [
