@@ -103,6 +103,126 @@
     {
       "source": "/scaife-heating",
       "destination": "/api/december-outreach?page=scaife-heating"
+    },
+    {
+      "source": "/central-felt-roofing",
+      "destination": "/api/photo-outreach?page=central-felt-roofing"
+    },
+    {
+      "source": "/pj-downs-gardening",
+      "destination": "/api/photo-outreach?page=pj-downs-gardening"
+    },
+    {
+      "source": "/gto-windows",
+      "destination": "/api/photo-outreach?page=gto-windows"
+    },
+    {
+      "source": "/paulson-plumbing-heating",
+      "destination": "/api/photo-outreach?page=paulson-plumbing-heating"
+    },
+    {
+      "source": "/paul-thompson-handyman",
+      "destination": "/api/photo-outreach?page=paul-thompson-handyman"
+    },
+    {
+      "source": "/awp-plumbing-gas",
+      "destination": "/api/photo-outreach?page=awp-plumbing-gas"
+    },
+    {
+      "source": "/rr-plumbing-heating-derby",
+      "destination": "/api/photo-outreach?page=rr-plumbing-heating-derby"
+    },
+    {
+      "source": "/kvb-windows",
+      "destination": "/api/photo-outreach?page=kvb-windows"
+    },
+    {
+      "source": "/ajh-bathroom-installations",
+      "destination": "/api/photo-outreach?page=ajh-bathroom-installations"
+    },
+    {
+      "source": "/r-britain-flooring",
+      "destination": "/api/photo-outreach?page=r-britain-flooring"
+    },
+    {
+      "source": "/ra-plumbing-gas",
+      "destination": "/api/photo-outreach?page=ra-plumbing-gas"
+    },
+    {
+      "source": "/hopkins-motors",
+      "destination": "/api/photo-outreach?page=hopkins-motors"
+    },
+    {
+      "source": "/rainsough-garage",
+      "destination": "/api/photo-outreach?page=rainsough-garage"
+    },
+    {
+      "source": "/briggs-and-skinner",
+      "destination": "/api/photo-outreach?page=briggs-and-skinner"
+    },
+    {
+      "source": "/jd-birch",
+      "destination": "/api/photo-outreach?page=jd-birch"
+    },
+    {
+      "source": "/ferguson-motor-repairs",
+      "destination": "/api/photo-outreach?page=ferguson-motor-repairs"
+    },
+    {
+      "source": "/castle-motors-2020",
+      "destination": "/api/photo-outreach?page=castle-motors-2020"
+    },
+    {
+      "source": "/faber-garage",
+      "destination": "/api/photo-outreach?page=faber-garage"
+    },
+    {
+      "source": "/southminster-mot",
+      "destination": "/api/photo-outreach?page=southminster-mot"
+    },
+    {
+      "source": "/barton-garage-parkham",
+      "destination": "/api/photo-outreach?page=barton-garage-parkham"
+    },
+    {
+      "source": "/mbm-mot-3393",
+      "destination": "/api/photo-outreach?page=mbm-mot-3393"
+    },
+    {
+      "source": "/carian-motors",
+      "destination": "/api/photo-outreach?page=carian-motors"
+    },
+    {
+      "source": "/smt-motors-hoveton",
+      "destination": "/api/photo-outreach?page=smt-motors-hoveton"
+    },
+    {
+      "source": "/j-lees-motor-services",
+      "destination": "/api/photo-outreach?page=j-lees-motor-services"
+    },
+    {
+      "source": "/holmefield-garage",
+      "destination": "/api/photo-outreach?page=holmefield-garage"
+    },
+    {
+      "source": "/whipperley-ring-service-station",
+      "destination": "/api/photo-outreach?page=whipperley-ring-service-station"
+    },
+    {
+      "source": "/globe-motors-keighley",
+      "destination": "/api/photo-outreach?page=globe-motors-keighley"
+    },
+    {
+      "source": "/epstein-auto-services",
+      "destination": "/api/photo-outreach?page=epstein-auto-services"
+    },
+    {
+      "source": "/astbury-garages",
+      "destination": "/api/photo-outreach?page=astbury-garages"
+    },
+    {
+      "source": "/belle-vue-garage-bp",
+      "destination": "/api/photo-outreach?page=belle-vue-garage-bp"
     }
   ],
   "redirects": [
