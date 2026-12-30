@@ -157,10 +157,6 @@
       "destination": "/api/photo-outreach?page=rainsough-garage"
     },
     {
-      "source": "/briggs-and-skinner",
-      "destination": "/api/photo-outreach?page=briggs-and-skinner"
-    },
-    {
       "source": "/jd-birch",
       "destination": "/api/photo-outreach?page=jd-birch"
     },
