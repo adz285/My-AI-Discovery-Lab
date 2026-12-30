@@ -2,6 +2,12 @@
 
 Static HTML and a Vercel Node function serve [My AI Discovery Lab](https://www.myaidiscoverylab.com/). Run `npm ci`, then `npm run dev` on Node 22 or 24. Visit http://127.0.0.1:4187 and use `npm test` for the parser and matching tests. The local server is for development only.
 
+## Web design portfolio
+
+The homepage uses local desktop and mobile images in `assets/work/` so the concept gallery is independent of time-limited outreach routes. Edit the project links and descriptions in `index.html` and the featured order in `assets/studio.js`. The enquiry form uses the existing Formspree inbox. Mock requests when testing.
+
+The original checker is at `/checker.html`. Old links like `/#sample` still open the checker.
+
 ## How the shopper test works
 
 - `api/check.js` reads a public HTTPS page. Each hop uses a validated public IPv4 address, a fixed user agent and a bounded response. The function parses initial HTML with parse5 and returns selected fields only. It does not run the target page's scripts.

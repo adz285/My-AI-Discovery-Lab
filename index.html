@@ -2,104 +2,171 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Free AI Product Discovery Checker | My AI Discovery Lab</title>
-<meta name="description" content="Test a product URL against a shopper’s requirements, compare two listings and download a practical structured data fix list.">
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My AI Discovery Lab | Web design for UK businesses</title>
+<meta name="description" content="Explore Adeel’s web design portfolio. Custom landing pages and websites for independent UK businesses, with a one-page website for £99 and optional hosting and care for £29 a month.">
 <link rel="canonical" href="https://www.myaidiscoverylab.com/">
-<link rel="icon" href="/logo-icon.png">
-<meta property="og:title" content="Free AI Product Discovery Checker | My AI Discovery Lab">
-<meta property="og:description" content="Test a product URL against a shopper’s requirements, compare two listings and download a practical structured data fix list.">
-<meta property="og:image" content="https://www.myaidiscoverylab.com/assets/social.jpg">
+<link rel="icon" href="/assets/studio.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="My AI Discovery Lab | Independent web design">
+<meta property="og:description" content="Custom one-page websites for UK businesses. £99 once, with optional hosting and care for £29 a month.">
+<meta property="og:image" content="https://www.myaidiscoverylab.com/assets/studio-social.jpg">
 <meta property="og:url" content="https://www.myaidiscoverylab.com/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/inter.woff2">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="preload" as="font" href="/assets/inter.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/studio.css">
+<script>
+  // Keep shared links to the original lab working, including the sample used in Adeel's demos.
+  function openLabLink(){
+    if (/^#(sample|checker|method|offers|report|proof|faq|scan)$/.test(location.hash))
+      location.replace('/checker.html'+location.search+(location.hash==='#report' ? '#sample' : location.hash))
+  }
+  openLabLink()
+  window.addEventListener('hashchange',openLabLink)
+</script>
 <script defer src="/assets/site.js"></script>
-<script type="module" src="/assets/lab.js"></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"My AI Discovery Lab","url":"https://www.myaidiscoverylab.com/","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Test a product URL against a shopper’s requirements, compare two listings and download a practical structured data fix list.","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"}}</script>
+<script defer src="/assets/studio.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"My AI Discovery Lab","url":"https://www.myaidiscoverylab.com/","email":"audit@myaidiscoverylab.com","areaServed":"GB","makesOffer":[{"@type":"Offer","priceCurrency":"GBP","price":"99","itemOffered":{"@type":"Service","name":"Custom one-page website with one round of revisions"}},{"@type":"Offer","name":"Optional hosting and care","itemOffered":{"@type":"Service","name":"Website hosting, maintenance and minor updates"},"priceSpecification":{"@type":"UnitPriceSpecification","price":"29","priceCurrency":"GBP","unitCode":"MON","unitText":"month"}}]}</script>
 </head>
-<body id="top">
+<body id="top" class="studio">
 <a href="#main" class="skip">Skip to content</a>
-<header><div class="wrap bar"><a href="/" class="brand"><img src="/logo-icon.png" width="37" height="37" alt="">My AI Discovery Lab</a>
-<button id="menu" type="button" aria-expanded="false" aria-controls="navigation">Menu ☰</button>
-<nav id="navigation" aria-label="Main">
-<a href="/#checker" aria-current="page">Product checker</a>
-<a href="/#method">How it works</a><a href="/#offers">Services</a>
-<a href="/insights.html" >Insights</a>
-<a class="btn dark" href="https://buy.stripe.com/bJe14hglS2UQ5BgfrReQM00">Book £149 audit <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></nav></div></header>
+<header class="studio-top"><div class="frame"><a class="wordmark" href="/" aria-label="My AI Discovery Lab home"><img src="/assets/studio.svg" width="40" height="40" alt="">My AI Discovery Lab</a><button type="button" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><span></span><span></span></button><nav aria-label="Main" id="navigation"><a href="/#work">Work</a><a href="/#services">Pricing</a><a href="/#process">Process</a><a href="/#faqs">FAQs</a></nav><a href="/#contact" class="action black">Let’s talk <span class="arr up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6.5-6.5L19 12l-6.5 6.5"/></svg></span></a></div></header>
 <main id="main">
-<section class="hero" id="checker"><div class="wrap split">
-<div class="intro"><div class="eyebrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3M2 12h20"/></svg> Free AI discovery checker</div>
-<h1>Would AI pick<br><em>your product?</em></h1>
-<p class="lead">Test your listing against a shopper’s brief, compare it with a competitor and see exactly what to fix.</p>
-<form id="scan" class="scan"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 .1l3-3A5 5 0 0 0 13 3l-1.5 1.5M14 11a5 5 0 0 0-7-.1l-3 3A5 5 0 0 0 11 21l1.5-1.5"/></svg><input id="url" type="text" inputmode="url" autocomplete="url" maxlength="2048" required aria-label="Public product page URL" placeholder="Paste a product URL"><button class="btn" id="go">Check product <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button></form>
-<div class="actions tools"><button class="plain" id="demo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m10 8 6 4-6 4Z" stroke="none" fill="currentColor"/></svg> Try a sample report</button><button class="plain" id="source" aria-expanded="false" aria-controls="import"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H5v14h4m6-14h4v14h-4m-2-11-2 8"/></svg> Use page source</button></div>
-<noscript>Enable JavaScript for the checker or <a href="/snapshot.html">request a free manual review</a>.</noscript>
-<p id="notice" role="status"></p>
-<div id="import" hidden><p class="small">Save the product page as HTML or copy its JSON-LD script. This stays in your browser. Maximum 8 MB.</p>
-<label>Saved HTML or JSON<input type="file" accept=".html,.htm,.json,.jsonld,.txt" id="file"></label>
-<textarea id="paste" rows="3" aria-label="Product JSON-LD or page HTML" placeholder="Or paste product JSON-LD here"></textarea><button class="btn" id="analyse">Check source <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button></div>
-</div>
-<div class="stage" aria-label="Example product data for an orange trail shoe">
-<i></i><i></i><i></i><i></i>
-<img src="/assets/trail.webp" alt="Orange and navy trail running shoe" width="1040" height="693" fetchpriority="high">
-<svg viewBox="0 0 500 420" aria-hidden="true"><path d="M195 151 148 85H90M388 172l42-42V78M300 275l40 58h60"/><circle cx="195" cy="151" r="5"/><circle cx="388" cy="172" r="5"/><circle cx="300" cy="275" r="5"/></svg>
-<div class="tag t1"><small>Colour</small>Orange <b>✓</b></div>
-<div class="tag t2"><small>Price</small>£119.00 <b>✓</b></div>
-<div class="tag t3"><small>Material</small>Missing <b>!</b></div>
-<span class="caption">FIG. 01 &nbsp; / &nbsp; SAMPLE SCAN</span></div>
-</div></section>
-<section id="report" tabindex="-1" hidden class="wrap space">
-<div class="bar"><span id="kind" class="eyebrow"></span><a href="#checker" id="restart">New check ↑</a></div>
-<h2 id="reportTitle">AI readability report</h2>
-<p id="context">This report checks the data on the product page. It can show whether a listing fits a request, but it can’t predict an AI assistant’s choices.</p>
-<div id="requestLine"><strong>Shopper request</strong><span id="criteria"></span><button class="plain" id="changeBrief">Edit request ↓</button></div>
-<div id="overview"></div>
-<div id="verdict" role="status"></div>
-<div id="verifyBox"><span>Has an AI assistant recommended it? <strong id="observed">Not tested</strong></span>
-<button type="button" id="verify" class="plain">Check an actual AI answer ↓</button></div>
-<h3 id="briefTitle">What does the shopper need?</h3>
-<div id="brief" class="panel">
-<label>Max. price <span id="currency"></span><input type="number" min="0" step="any" id="budget" placeholder="Any"></label>
-<label>Must-have details <span>(separate with commas)</span><input id="wants" placeholder="e.g. orange, mesh, size 9" maxlength="180"></label>
-<label class="check"><input type="checkbox" checked id="stock"> In stock now</label></div>
-<div class="actions"><button class="btn outline" id="add">+ Compare another listing</button><button class="btn" id="download">Download report ↓</button><button class="plain" id="print">Print / PDF</button><button class="plain" id="review">View updated results ↑</button></div>
-<div id="compare" hidden class="panel"><form id="second" class="scan"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 .1l3-3A5 5 0 0 0 13 3l-1.5 1.5M14 11a5 5 0 0 0-7-.1l-3 3A5 5 0 0 0 11 21l1.5-1.5"/></svg><input id="other" aria-label="Second product URL" inputmode="url" placeholder="Second product URL" required maxlength="2048"><button class="btn">Compare <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button></form>
-<label>Or choose a second saved page<input type="file" id="secondFile" accept=".html,.htm,.json,.jsonld,.txt"></label><p id="compareNote" role="status"></p></div>
-<div id="results"></div>
-<details id="blind"><summary>Check a real AI shopping answer</summary>
-<p>Enter a product category. Copy the question into a fresh chat with web search enabled. It leaves out your store name so you can see whether the assistant finds you on its own.</p>
-<label>Product category<input id="category" maxlength="100" placeholder="e.g. trail running shoes"></label>
-<label>Shopper prompt<textarea id="prompt" readonly rows="4"></textarea></label>
-<button class="btn outline" id="copy">Copy shopper prompt</button><p class="small" id="copyStatus" role="status"></p>
-<label for="answer">Paste the assistant’s answer, including product links</label>
-<textarea id="answer" rows="4" maxlength="40000" placeholder="Paste a public shopping answer here. Leave out personal details."></textarea>
-<div id="mentions" role="status"></div>
-<p class="small">We check the answer in this browser for product names and page links. Links are compared without query parameters. A mention alone doesn’t confirm a recommendation. Results can vary by search.</p>
-<button class="plain" id="clearAnswer" hidden>Clear answer</button>
-</details>
-<details id="methodology"><summary>How to read this report</summary>
-<p>We look for eight details in the page’s structured product data (JSON-LD). A clear result requires a product name, a specific offer with price, currency and availability, and a product link. We also flag conflicting prices, conflicting stock and incomplete scans. The count shows fields found, not a probability of recommendation.</p>
-<p>For each option we compare the listed price before delivery and stock status with your request. We look for phrases in the name, brand, product codes and specifications. A phrase can be ambiguous. Check the wording and the actual item before making a claim.</p>
-<p>We don’t test indexing, live inventory, accuracy of the listing or rankings. No AI assistant is queried automatically.</p></details>
-<div class="panel bar"><div><h3>Need help with the fixes?</h3><p>Get a free review of one or two product pages.</p></div><a class="btn outline" href="/snapshot.html">Request a free snapshot <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div></section>
-<section id="method" class="wrap steps">
-<div><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3M2 12h20"/></svg></span><h3>Read the listing</h3><p>Check eight product details, from identifiers to price and availability.</p></div><div><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 1-8 8H9l-6 3 1.8-6A8.8 8.8 0 1 1 20 11ZM8 10h8m-8 4h5"/></svg></span><h3>Think like a shopper</h3><p>Set a budget and must-haves. Compare two products on the same terms.</p></div><div><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H5v16h14V5h-4M9 3h6v4H9zM8 12l1 1 2-2m2 1h3m-8 5 1 1 2-2m2 1h3"/></svg></span><h3>Get a fix list</h3><p>Download the missing fields and specific next steps for your developer.</p></div>
+<section class="intro-stage" aria-labelledby="headline">
+ <div class="frame lead-layout">
+   <div class="pitch">
+    <div class="availability"><i></i>Available for new projects</div>
+    <h1 id="headline">Websites that<br><span>win you work.</span></h1>
+    <p>I design and build custom websites that help UK businesses turn visitors into calls, bookings and enquiries.</p>
+    <div class="hero-actions"><a class="action blue" href="#work">View my work <span class="arr down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6.5-6.5L19 12l-6.5 6.5"/></svg></span></a><a class="action outline" href="#contact">Start a project <span class="arr up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6.5-6.5L19 12l-6.5 6.5"/></svg></span></a></div>
+   </div>
+   <div class="showcase" role="group" aria-label="Featured website concepts">
+     <a href="/assets/work/faber.jpg" class="hardware" id="feature" aria-label="Preview Faber Garage concept">
+       <div class="laptop"><div class="screen"><img src="/assets/work/thumbs/faber.jpg" alt="Faber Garage website on a laptop" fetchpriority="high"></div><div class="base"></div></div>
+       <div class="phone"><div><img src="/assets/work/thumbs/faber-mobile.jpg" fetchpriority="high" alt="Mobile layout of the same design"></div></div>
+     </a>
+     <div class="controls" hidden>
+       <button id="prev" aria-label="Previous featured website"><span class="arr left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6.5-6.5L19 12l-6.5 6.5"/></svg></span></button>
+       <div class="pips"></div>
+       <button id="next" aria-label="Next featured website"><span class="arr right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6.5-6.5L19 12l-6.5 6.5"/></svg></span></button>
+       <span aria-live="polite" class="sr" id="featured-name"></span>
+     </div>
+   </div>
+ </div>
 </section>
-<section class="tint" id="proof"><div class="wrap space split"><div><div class="eyebrow">Inside the report</div><h2>One shoe. Two different answers.</h2><p class="lead">A shopper wants orange mesh trainers under £120. The colour and price match. Can the listing prove what the upper is made of?</p><button id="example" class="plain">Compare the sample listings <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button></div>
-<div class="panel proof"><span class="eyebrow">Sample · Trail 01</span><h3>“Is it mesh?”</h3><div>Before <strong>Material unknown</strong></div><div>After <strong>Mesh upper</strong></div><p>Add the verified material to the product’s structured data. Check the page again after publishing.</p></div></div></section>
-<section id="offers" class="wrap space"><div class="eyebrow">Services</div><h2>Get a second pair of eyes</h2>
-<div class="cards"><div class="panel"><h3>Free snapshot</h3><p>We’ll check one or two product pages and email you the priority fixes within 24–48 hours.</p><a class="btn outline" href="/snapshot.html">Request a free snapshot <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
-<div class="panel"><h3>AI Discovery Audit · £149</h3><p>Get a catalogue issue list, variant checks, example JSON-LD and an implementation plan. One payment, no subscription.</p><a class="btn dark" href="https://buy.stripe.com/bJe14hglS2UQ5BgfrReQM00">Book £149 audit <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div></div>
-<p>For implementation or monthly monitoring, <a href="mailto:audit@myaidiscoverylab.com?subject=Catalogue%20support">discuss your catalogue with us</a>.</p></section>
-<section id="faq" class="tint"><div class="wrap space narrow"><h2>Common questions</h2>
-<details><summary>Does this test real AI recommendations?</summary><p>The checker reads Product and ProductGroup JSON-LD in the page’s initial HTML. It runs your criteria against that evidence. AI assistants can also use page text, feeds and other sources. Only a real search can show what a particular assistant recommends at that moment.</p></details><details><summary>What happens if a store blocks the checker?</summary><p>Open the product page in your browser and save it as HTML, then select “Use page source” above. You can also paste the product JSON-LD directly. Files and pasted code are processed in this browser.</p></details><details><summary>Which shops can I test?</summary><p>Use a public HTTPS product page from Shopify, WooCommerce, a marketplace or a custom shop. Login-only listings, pages above 3.5 MB and some JavaScript storefronts may need the file option. Only test pages you have permission to check.</p></details><details><summary>How do you handle variants and conflicting offers?</summary><p>Choose an individual record from the report. We compare each offer separately so a colour from one option cannot be matched with the price of another. We flag different prices in the same currency or different stock states for a repeated identifier. Check whether different sellers or markets explain them.</p></details><details><summary>What does the £149 audit include?</summary><p>We review representative pages, check your theme and app output for conflicts, and deliver a prioritised issue list, JSON-LD examples and an implementation plan. Delivery is typically 48–72 hours after we confirm your intake. Implementation is quoted separately.</p></details></div></section></main>
-<footer><div class="wrap"><div class="bar"><a href="/" class="brand"><img src="/logo-icon.png" width="37" height="37" alt="">My AI Discovery Lab</a>
-<a href="/snapshot.html">Free snapshot</a><a href="/#faq">FAQ</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a>
-<button class="plain" id="settings">Cookie settings</button></div>
-<div class="bar small"><span>© My AI Discovery Lab</span><a href="mailto:audit@myaidiscoverylab.com">audit@myaidiscoverylab.com</a></div></div></footer>
-<dialog id="cookies" aria-labelledby="cookieTitle"><h2 id="cookieTitle">Cookie settings</h2>
-<p>Optional Google Analytics and AdSense cookies help measure traffic and support ads. They stay off unless you accept. <a href="/privacy.html">Privacy policy</a></p>
-<div class="actions"><button id="decline" class="btn outline">Decline</button><button id="accept" class="btn">Accept</button></div></dialog>
-</body></html>
+<section class="frame work" id="work" aria-labelledby="work-heading">
+ <div class="section-top"><div><div class="kicker">Portfolio · Design concepts</div><h2 id="work-heading">Selected work<span>.</span></h2></div>
+ <div class="filters" aria-label="Filter work by industry" role="group" hidden><button aria-pressed="true">All work</button><button aria-pressed="false">Home & garden</button><button aria-pressed="false">Hospitality</button><button aria-pressed="false">Automotive</button><button aria-pressed="false">Hair & beauty</button></div></div>
+ <p class="sr" id="matches" role="status"></p>
+ <div class="projects">
+  <a class="project" href="/assets/work/garden.jpg" data-id="garden" data-category="Home & garden" data-about="A garden path leads into the page. Visitors can pick the jobs they need and plan a visit before they call." aria-label="Preview P J Downs">
+    <div class="preview" style="--paper:#dae6dc"><div><img src="/assets/work/thumbs/garden.jpg" alt="" ></div></div>
+    <div class="caption"><div><h3>P J Downs</h3><p>Garden maintenance</p></div><span class="arr up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6.5-6.5L19 12l-6.5 6.5"/></svg></span></div>
+  </a>
+  <a class="project" href="/assets/work/cabin.jpg" data-id="cabin" data-category="Hospitality" data-about="An illustrated menu brings the tea room to life and separates casual lunches, afternoon tea and private parties." aria-label="Preview The Coffee Cabin">
+    <div class="preview" style="--paper:#f3dfd1"><div><img src="/assets/work/thumbs/cabin.jpg" alt="" ></div></div>
+    <div class="caption"><div><h3>The Coffee Cabin</h3><p>Tea room</p></div><span class="arr up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6.5-6.5L19 12l-6.5 6.5"/></svg></span></div>
+  </a>
+  <a class="project" href="/assets/work/belle.jpg" data-id="belle" data-category="Automotive" data-about="A landscape photograph sets the scene for a rural garage. The MOT planner helps drivers work out when to book." aria-label="Preview Belle Vue Garage">
+    <div class="preview" style="--paper:#d9dfeb"><div><img src="/assets/work/thumbs/belle.jpg" alt="" ></div></div>
+    <div class="caption"><div><h3>Belle Vue Garage</h3><p>4×4 specialist</p></div><span class="arr up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6.5-6.5L19 12l-6.5 6.5"/></svg></span></div>
+  </a>
+  <a class="project" href="/assets/work/ajh.jpg" data-id="ajh" data-category="Home & garden" data-about="Visitors can explore the fittings in a room and plan a bathroom project before asking for a quote." aria-label="Preview AJH Bathrooms">
+    <div class="preview" style="--paper:#e5ddcf"><div><img src="/assets/work/thumbs/ajh.jpg" alt="" loading="lazy"></div></div>
+    <div class="caption"><div><h3>AJH Bathrooms</h3><p>Bathroom installation</p></div><span class="arr up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6.5-6.5L19 12l-6.5 6.5"/></svg></span></div>
+  </a>
+  <a class="project" href="/assets/work/kuts.jpg" data-id="kuts" data-category="Hair & beauty" data-about="Playful illustrations show parents what to expect at a first haircut. Booking and directions stay within easy reach." aria-label="Preview Family Kuts">
+    <div class="preview" style="--paper:#f7e3d8"><div><img src="/assets/work/thumbs/kuts.jpg" alt="" loading="lazy"></div></div>
+    <div class="caption"><div><h3>Family Kuts</h3><p>Family hair salon</p></div><span class="arr up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6.5-6.5L19 12l-6.5 6.5"/></svg></span></div>
+  </a>
+  <a class="project" href="/assets/work/faber.jpg" data-id="faber" data-category="Automotive" data-about="A driver can find the right service, plan an MOT and call the garage directly from the same page." aria-label="Preview Faber Garage">
+    <div class="preview" style="--paper:#d6e3f9"><div><img src="/assets/work/thumbs/faber.jpg" alt="" loading="lazy"></div></div>
+    <div class="caption"><div><h3>Faber Garage</h3><p>Ford specialist</p></div><span class="arr up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6.5-6.5L19 12l-6.5 6.5"/></svg></span></div>
+  </a>
+  <a class="project" href="/assets/work/roof.jpg" data-id="roof" data-category="Home & garden" data-about="A close-up of the trade puts the work first. A short call planner helps the customer describe their roof and the repair it needs." aria-label="Preview Central Felt Roofing">
+    <div class="preview" style="--paper:#dae4df"><div><img src="/assets/work/thumbs/roof.jpg" alt="" loading="lazy"></div></div>
+    <div class="caption"><div><h3>Central Felt Roofing</h3><p>Flat roofing</p></div><span class="arr up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6.5-6.5L19 12l-6.5 6.5"/></svg></span></div>
+  </a>
+  <a class="project" href="/assets/work/floors.jpg" data-id="floors" data-category="Home & garden" data-about="Visitors can compare flooring options and estimate their room size before requesting a fitting quote." aria-label="Preview R Britain Flooring">
+    <div class="preview" style="--paper:#e5ded7"><div><img src="/assets/work/thumbs/floors.jpg" alt="" loading="lazy"></div></div>
+    <div class="caption"><div><h3>R Britain Flooring</h3><p>Flooring services</p></div><span class="arr up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6.5-6.5L19 12l-6.5 6.5"/></svg></span></div>
+  </a>
+  <a class="next-site" href="#contact"><strong>Your website<br>next?</strong><span>Tell me about your project <span class="arr up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6.5-6.5L19 12l-6.5 6.5"/></svg></span></span></a>
+ </div>
+ <p class="note">These are independent proposals. Names are shown for context and don’t imply an endorsement.</p>
+</section>
+<section id="services" class="band" aria-labelledby="price-title"><div class="frame block">
+ <div class="kicker">Services</div>
+ <h2 id="price-title">Website pricing<span>.</span></h2>
+ <div class="services">
+  <article>
+   <h3>One-page website</h3>
+   <p class="price"><strong>£99</strong> one-off</p>
+   <ul>
+    <li>A design tailored to your brand</li>
+    <li>Mobile and desktop layouts</li>
+    <li>Your services and contact details</li>
+    <li>One round of revisions</li>
+   </ul>
+   <a href="#contact" class="action blue" data-service="One-page website">Start my website <span class="arr up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6.5-6.5L19 12l-6.5 6.5"/></svg></span></a>
+  </article>
+  <article class="care">
+   <h3>Hosting &amp; care <span>Optional</span></h3>
+   <p class="price"><strong>£29</strong> per month</p>
+   <p>I’ll host and maintain your site, including small updates like changing opening hours or replacing a photo.</p>
+   <p>Arrange your own hosting and pay me <b>no monthly fee</b>.</p>
+   <a href="#contact" class="action outline" data-service="One-page website with hosting">Ask about hosting <span class="arr up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6.5-6.5L19 12l-6.5 6.5"/></svg></span></a>
+  </article>
+ </div>
+ <div class="more-sites">
+  <div><h3>Need more than one page?</h3>
+  <p>A site with up to five pages typically costs <strong>around £300</strong> in total. I’ll confirm the price before we start. Redesigns, larger changes and custom features are quoted separately.</p></div>
+  <div class="quote-links">
+   <a href="#contact" data-service="Multi-page website">Get a multi-page quote <span class="arr up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6.5-6.5L19 12l-6.5 6.5"/></svg></span></a>
+   <a href="#contact" data-service="Website redesign">Discuss a redesign <span class="arr up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6.5-6.5L19 12l-6.5 6.5"/></svg></span></a>
+  </div>
+ </div>
+</div></section>
+<section id="process" class="frame block duo">
+ <div><div class="kicker">Process</div><h2>From brief<br> to launch<span>.</span></h2><p class="about">I’m Adeel, the designer behind My AI Discovery Lab. You’ll work directly with me from the first idea to the final checks.</p></div>
+ <ol>
+ <li><h3>Tell me about your business</h3><p>What do people ask before they book? We’ll use those questions to plan the page and agree on a price and timeline.</p></li>
+ <li><h3>Try your new website</h3><p>Open a private preview on your phone or computer. Check the words, photos and layout and send me your changes.</p></li>
+ <li><h3>Approve and go live</h3><p>I’ll check links, forms and mobile layouts with you, then connect the agreed domain and publish when you’re ready.</p></li>
+ </ol>
+</section>
+<section id="faqs" class="frame block duo">
+ <div><div class="kicker">FAQs</div><h2>Common questions<span>.</span></h2></div>
+ <div>
+  <details><summary>What does the £99 cover?</summary><p>I’ll design and build a one-page website around your business. It includes your branding, services, photos, service area and a clear way for customers to get in touch. You’ll see a preview and can send one round of revisions before launch.</p></details>
+  <details><summary>Do I have to pay £29 every month?</summary><p>No. You can arrange your own hosting and pay me just £99 for the one-page website. If you’d like me to host it, the optional £29 monthly plan covers hosting, maintenance and minor changes. Your domain name is a separate cost.</p></details>
+  <details><summary>What counts as a minor change?</summary><p>Updating your opening hours, swapping a photo or changing a phone number are all included with hosting. For a new page, a redesign or more substantial work, I’ll agree a price with you first.</p></details>
+  <details><summary>Can you add bookings or WhatsApp?</summary><p>Yes. I can add WhatsApp and social links, connect a booking system, build an enquiry form or set up business email. Tell me what your customers need and I’ll confirm any extra costs before we start.</p></details>
+  <details><summary>What if I’ve received a preview link?</summary><p>Use the private link in your email to see the design I prepared. Reply to that email with your changes or questions. If the link has expired, include your business name when you get in touch.</p></details><details><summary>Can I use my own photos and logo?</summary><p>Yes. Bring the photos, logo and copy you have permission to use. If you’re missing anything, we’ll work out what to use before the site goes live.</p></details></div>
+</section>
+<section id="contact" class="contact"><div class="frame block duo">
+ <div><div class="kicker">Start a project</div><h2>Let’s talk<span>.</span></h2><p>Tell me what you do and what you’d like your website to help customers do. I’ll reply by email with next steps.</p>
+ <a class="mail" href="mailto:audit@myaidiscoverylab.com?subject=Website%20enquiry">audit@myaidiscoverylab.com <span class="arr up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6.5-6.5L19 12l-6.5 6.5"/></svg></span></a></div>
+ <form class="request" action="https://formspree.io/f/xdaldprq" method="post" data-receipt=".received">
+  <input type="hidden" name="_subject" value="Website design enquiry">
+  <input type="hidden" name="submission_source" value="studio_website">
+  <input type="text" name="_gotcha" hidden tabindex="-1" autocomplete="off">
+  <div class="pair"><label>Your name<input autocomplete="name" name="name" required maxlength="100"></label><label>Email address<input name="email" type="email" autocomplete="email" required maxlength="254"></label></div>
+  <label>What do you need?<select name="project" id="service"><option value="One-page website">One-page website · £99</option><option value="One-page website with hosting">£99 site + £29/mo hosting</option><option>Multi-page website</option><option>Website redesign</option><option>Help with a preview</option><option>Something else</option></select></label>
+  <label>About your project<textarea placeholder="Business name, what you do and what you have in mind…" name="message" required maxlength="4000" rows="4"></textarea></label>
+  <button class="action blue" type="submit">Send enquiry <span class="arr up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6.5-6.5L19 12l-6.5 6.5"/></svg></span></button>
+  <p role="status"></p><small>Your details are used to respond to your enquiry. <a href="/privacy.html">Privacy policy</a></small>
+ </form>
+ <div class="received" hidden tabindex="-1"><h3>Thanks for getting in touch.</h3><p>Your enquiry has been sent. I’ll reply to the email address you provided.</p><a href="/#contact">Send another enquiry <span class="arr up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6.5-6.5L19 12l-6.5 6.5"/></svg></span></a></div>
+</div></section>
+</main>
+<footer class="studio-foot"><div class="frame"><div class="footlinks"><a class="wordmark" href="/" aria-label="My AI Discovery Lab home"><img src="/assets/studio.svg" width="40" height="40" alt="">My AI Discovery Lab</a><a href="/#work">Work</a><a href="/#services">Pricing</a><a href="/#contact">Get in touch</a><a href="/checker.html">AI product checker</a><a href="/insights.html">Insights</a></div><div class="legals"><span>© My AI Discovery Lab</span><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><button type="button" id="settings">Cookie settings</button></div></div></footer>
+<dialog id="viewer" aria-labelledby="project-title">
+ <div class="tools"><h2 id="project-title"></h2><div class="switcher"><button aria-pressed="true">Desktop</button><button aria-pressed="false">Mobile</button></div><button class="close" aria-label="Close preview">×</button></div>
+ <div class="canvas" tabindex="0" aria-label="Scrollable website design"><img alt=""></div>
+ <div class="detail"><p></p><a href="#contact" class="action black">Start a project <span class="arr up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6.5-6.5L19 12l-6.5 6.5"/></svg></span></a></div>
+</dialog>
+<dialog id="cookies" aria-labelledby="cookieTitle"><h2 id="cookieTitle">Cookie settings</h2><p>Optional Google Analytics and AdSense cookies help measure traffic and support ads. They stay off unless you accept. <a href="/privacy.html">Privacy policy</a></p><div class="cookie-choices"><button id="decline" class="action outline">Decline</button><button id="accept" class="action black">Accept</button></div></dialog>
+</body>
+</html>

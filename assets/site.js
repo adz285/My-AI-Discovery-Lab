@@ -70,7 +70,17 @@ if (form) {
       if (!response.ok) throw Error();
       const result = await response.json();
       if (result.errors || result.ok===false) throw Error();
-      location.assign(form.dataset.next);
+      if (form.dataset.receipt) {
+        const receipt = document.querySelector(form.dataset.receipt);
+        form.reset();
+        status.textContent = '';
+        button.disabled = false;
+        form.hidden = true;
+        receipt.hidden = false;
+        receipt.focus();
+      } else {
+        location.assign(form.dataset.next);
+      }
     } catch {
       status.textContent = 'We couldn’t confirm delivery. Please retry or contact audit@myaidiscoverylab.com. Your details are still here.';
       button.disabled = false;

@@ -192,7 +192,7 @@ function show() {
   if (listings.every(l=>l.demo)) {
     const share=el('button','Copy demo link','plain');
     share.onclick=async()=>{
-      const url=location.origin+'/#sample';
+      const url=location.origin+'/checker.html#sample';
       try { await navigator.clipboard.writeText(url);share.textContent='Demo link copied'; }
       catch {share.replaceWith(el('span',url));}
     };
