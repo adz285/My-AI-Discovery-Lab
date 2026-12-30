@@ -223,6 +223,102 @@
     {
       "source": "/belle-vue-garage-bp",
       "destination": "/api/photo-outreach?page=belle-vue-garage-bp"
+    },
+    {
+      "source": "/g-hamson-and-son",
+      "destination": "/api/uk-outreach?page=g-hamson-and-son"
+    },
+    {
+      "source": "/somerton-motor-company",
+      "destination": "/api/uk-outreach?page=somerton-motor-company"
+    },
+    {
+      "source": "/woodbine-garage",
+      "destination": "/api/uk-outreach?page=woodbine-garage"
+    },
+    {
+      "source": "/forum-autos-coventry",
+      "destination": "/api/uk-outreach?page=forum-autos-coventry"
+    },
+    {
+      "source": "/mitcheldean-mot-centre",
+      "destination": "/api/uk-outreach?page=mitcheldean-mot-centre"
+    },
+    {
+      "source": "/hopkinsons-garage",
+      "destination": "/api/uk-outreach?page=hopkinsons-garage"
+    },
+    {
+      "source": "/clearview-windows-north-east",
+      "destination": "/api/uk-outreach?page=clearview-windows-north-east"
+    },
+    {
+      "source": "/top-glass-windows",
+      "destination": "/api/uk-outreach?page=top-glass-windows"
+    },
+    {
+      "source": "/eco-plus-double-glazing",
+      "destination": "/api/uk-outreach?page=eco-plus-double-glazing"
+    },
+    {
+      "source": "/lh-building-services-bristol",
+      "destination": "/api/uk-outreach?page=lh-building-services-bristol"
+    },
+    {
+      "source": "/prolific-glaze",
+      "destination": "/api/uk-outreach?page=prolific-glaze"
+    },
+    {
+      "source": "/j-green-installations",
+      "destination": "/api/uk-outreach?page=j-green-installations"
+    },
+    {
+      "source": "/awf-windows-and-doors",
+      "destination": "/api/uk-outreach?page=awf-windows-and-doors"
+    },
+    {
+      "source": "/aaa-glazing-systems-mcr",
+      "destination": "/api/uk-outreach?page=aaa-glazing-systems-mcr"
+    },
+    {
+      "source": "/omnia-facilities-management",
+      "destination": "/api/uk-outreach?page=omnia-facilities-management"
+    },
+    {
+      "source": "/empire-construction-and-joinery",
+      "destination": "/api/uk-outreach?page=empire-construction-and-joinery"
+    },
+    {
+      "source": "/crofton-park-windows",
+      "destination": "/api/uk-outreach?page=crofton-park-windows"
+    },
+    {
+      "source": "/saeed-and-mehdi-joinery",
+      "destination": "/api/uk-outreach?page=saeed-and-mehdi-joinery"
+    },
+    {
+      "source": "/matrix-doors-and-windows",
+      "destination": "/api/uk-outreach?page=matrix-doors-and-windows"
+    },
+    {
+      "source": "/jbc-windows",
+      "destination": "/api/uk-outreach?page=jbc-windows"
+    },
+    {
+      "source": "/white-and-fensome",
+      "destination": "/api/uk-outreach?page=white-and-fensome"
+    },
+    {
+      "source": "/eig-joinery",
+      "destination": "/api/uk-outreach?page=eig-joinery"
+    },
+    {
+      "source": "/foxhill-transfer",
+      "destination": "/api/uk-outreach?page=foxhill-transfer"
+    },
+    {
+      "source": "/hunts-private-hire",
+      "destination": "/api/uk-outreach?page=hunts-private-hire"
     }
   ],
   "redirects": [
