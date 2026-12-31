@@ -10,30 +10,54 @@ document.addEventListener('keydown',e=>{
 });
 
 const key = 'aidl_cookie_consent_v1';
+const ga = 'G-7QQ93HP5N6';
 function enable() {
-  const ga = 'G-7QQ93HP5N6';
   if (window.previewOnly || window.gtag) return;
+  window['ga-disable-'+ga]=false;
   window.dataLayer = window.dataLayer || [];
   window.gtag = function(){window.dataLayer.push(arguments)};
   window.gtag('js',new Date());
-  window.gtag('config',ga,{page_location: location.origin+location.pathname});
-  for (const url of ['https://www.googletagmanager.com/gtag/js?id='+ga,
-                     'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7230693944040551']) {
-    const script = document.createElement('script');
-    script.async = true;
-    script.crossOrigin = 'anonymous';
-    script.src = url;
-    document.head.append(script);
+  const options = {page_location:location.origin+location.pathname,allow_google_signals:false,allow_ad_personalization_signals:false};
+  if (document.referrer) options.page_referrer = new URL(document.referrer).origin;
+  const query = new URLSearchParams(location.search);
+  for (const [utm,field] of Object.entries({utm_source:'campaign_source',utm_medium:'campaign_medium',utm_campaign:'campaign_name'})) {
+    const value = query.get(utm);
+    if (value && /^[a-z][a-z0-9_ -]{0,63}$/i.test(value)) options[field]=value;
   }
+  window.gtag('config',ga,options);
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = 'https://www.googletagmanager.com/gtag/js?id='+ga;
+  document.head.append(script);
 }
-try { if (localStorage.getItem(key)==='accepted') enable(); } catch {}
+let choice;
+try {choice=localStorage.getItem(key);} catch {}
+const notice=document.createElement('aside');
+if (choice==='accepted') enable();
+else if (choice!=='declined' && !window.previewOnly) {
+  notice.id='analytics-choice';
+  notice.setAttribute('aria-label','Analytics cookies');
+  notice.innerHTML='<span>Allow Google Analytics cookies to measure visits and enquiries? <a href="/privacy.html">Privacy</a></span><div><button type="button" data-choice="decline">Decline</button><button type="button" data-choice="accept">Accept</button></div>';
+  notice.onclick=e=>{if(e.target.dataset.choice) choose(e.target.dataset.choice)};
+  document.body.prepend(notice);
+}
 byId('settings').onclick = ()=>byId('cookies').showModal();
-for (const id of ['accept','decline']) byId(id).onclick = ()=>{
-  try {localStorage.setItem(key,id==='accept'?'accepted':'declined');} catch {}
+for (const id of ['accept','decline']) byId(id).onclick = ()=>choose(id);
+function choose(id) {
+  const accept=id==='accept';
+  try {localStorage.setItem(key,accept?'accepted':'declined');} catch {}
+  notice.remove();
   byId('cookies').close();
-  if (id==='accept') enable();
-  else if (window.gtag) location.reload();
-};
+  if (accept) return enable();
+  window['ga-disable-'+ga]=true;
+  for(const name of ['_ga','_ga_'+ga.slice(2)]) {
+    for(const domain of ['', '; Domain=myaidiscoverylab.com']) document.cookie=name+'=; Max-Age=0; Path=/'+domain;
+  }
+  if (window.gtag) location.reload();
+}
+document.addEventListener('click',e=>{
+  if(e.target.closest('a[href^="mailto:"]')) window.gtag?.('event','email_click');
+});
 
 const form = document.querySelector('form.request');
 if (form) {
@@ -73,13 +97,14 @@ if (form) {
       if (result.errors || result.ok===false) throw Error();
       if (form.dataset.receipt) {
         const receipt = document.querySelector(form.dataset.receipt);
+        const service=form.elements.project?.selectedOptions[0]?.textContent;
         form.reset();
         status.textContent = '';
         button.disabled = false;
         form.hidden = true;
         receipt.hidden = false;
         receipt.focus();
-        if (form.elements.entry && window.gtag) window.gtag('event','generate_lead');
+        if (form.elements.entry && window.gtag) window.gtag('event','generate_lead',{service_name:service});
       } else {
         location.assign(form.dataset.next);
       }

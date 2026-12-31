@@ -1,5 +1,5 @@
 function track(event,item){
-  window.gtag?.('event',event,{item});
+  window.gtag?.('event',event,['select_offer','quote_start'].includes(event)?{service_name:item||'Undecided'}:{item});
 }
 const formEl=document.querySelector('form.request');
 const pick=formEl.elements.project;

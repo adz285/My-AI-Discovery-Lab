@@ -300,3 +300,9 @@ html:has(dialog[open]){overflow:hidden}
  .detail p{font-size:11px}
  .detail .action{min-height:34px;font-size:12px}
 }
+
+#analytics-choice{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 18px;background:#eef2fc;color:#182341;padding:9px 14px;font:500 14px/1.4 system-ui;text-align:center}
+#analytics-choice a{color:inherit;text-decoration:underline}
+#analytics-choice div{display:flex;gap:10px}
+#analytics-choice button{font:inherit;cursor:pointer;color:inherit;background:white;border:1px solid #abb8d1;border-radius:9px;min-width:94px;min-height:38px}
+#analytics-choice button:hover{border-color:currentColor}
