@@ -563,6 +563,14 @@
     {
       "source": "/hanlon-groundworks/preview.jpg",
       "destination": "/api/yearend?page=hanlon-groundworks&image=1"
+    },
+    {
+      "source": "/lion-wales",
+      "destination": "/api/yearend?page=lion-wales"
+    },
+    {
+      "source": "/lion-wales/preview.jpg",
+      "destination": "/api/yearend?page=lion-wales&image=1"
     }
   ],
   "redirects": [
