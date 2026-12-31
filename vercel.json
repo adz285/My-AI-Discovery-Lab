@@ -587,6 +587,14 @@
     {
       "source": "/gme-safety/preview.jpg",
       "destination": "/api/yearend?page=gme-safety&image=1"
+    },
+    {
+      "source": "/pendle-taxi",
+      "destination": "/api/yearend?page=pendle-taxi"
+    },
+    {
+      "source": "/pendle-taxi/preview.jpg",
+      "destination": "/api/yearend?page=pendle-taxi&image=1"
     }
   ],
   "redirects": [
