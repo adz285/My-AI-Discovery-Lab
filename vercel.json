@@ -531,6 +531,38 @@
     {
       "source": "/dhaka-motors-trading/preview.jpg",
       "destination": "/api/yearend?page=dhaka-motors-trading&image=1"
+    },
+    {
+      "source": "/ltb-brickwork",
+      "destination": "/api/yearend?page=ltb-brickwork"
+    },
+    {
+      "source": "/ltb-brickwork/preview.jpg",
+      "destination": "/api/yearend?page=ltb-brickwork&image=1"
+    },
+    {
+      "source": "/rock-groundwork",
+      "destination": "/api/yearend?page=rock-groundwork"
+    },
+    {
+      "source": "/rock-groundwork/preview.jpg",
+      "destination": "/api/yearend?page=rock-groundwork&image=1"
+    },
+    {
+      "source": "/danash-groundworks",
+      "destination": "/api/yearend?page=danash-groundworks"
+    },
+    {
+      "source": "/danash-groundworks/preview.jpg",
+      "destination": "/api/yearend?page=danash-groundworks&image=1"
+    },
+    {
+      "source": "/hanlon-groundworks",
+      "destination": "/api/yearend?page=hanlon-groundworks"
+    },
+    {
+      "source": "/hanlon-groundworks/preview.jpg",
+      "destination": "/api/yearend?page=hanlon-groundworks&image=1"
     }
   ],
   "redirects": [
