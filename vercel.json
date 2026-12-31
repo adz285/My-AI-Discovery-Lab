@@ -667,6 +667,46 @@
     {
       "source": "/bromham-windows/preview.jpg",
       "destination": "/api/yearend?page=bromham-windows&image=1"
+    },
+    {
+      "source": "/ar-fon-windows",
+      "destination": "/api/yearend?page=ar-fon-windows"
+    },
+    {
+      "source": "/ar-fon-windows/preview.jpg",
+      "destination": "/api/yearend?page=ar-fon-windows&image=1"
+    },
+    {
+      "source": "/nch-windows",
+      "destination": "/api/yearend?page=nch-windows"
+    },
+    {
+      "source": "/nch-windows/preview.jpg",
+      "destination": "/api/yearend?page=nch-windows&image=1"
+    },
+    {
+      "source": "/dbak-installations",
+      "destination": "/api/yearend?page=dbak-installations"
+    },
+    {
+      "source": "/dbak-installations/preview.jpg",
+      "destination": "/api/yearend?page=dbak-installations&image=1"
+    },
+    {
+      "source": "/the-glazing-co-mk",
+      "destination": "/api/yearend?page=the-glazing-co-mk"
+    },
+    {
+      "source": "/the-glazing-co-mk/preview.jpg",
+      "destination": "/api/yearend?page=the-glazing-co-mk&image=1"
+    },
+    {
+      "source": "/mm-building-roofing",
+      "destination": "/api/yearend?page=mm-building-roofing"
+    },
+    {
+      "source": "/mm-building-roofing/preview.jpg",
+      "destination": "/api/yearend?page=mm-building-roofing&image=1"
     }
   ],
   "redirects": [
