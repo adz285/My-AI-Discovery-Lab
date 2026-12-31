@@ -443,6 +443,22 @@
     {
       "source": "/cbs-build/preview.jpg",
       "destination": "/api/yearend?page=cbs-build&image=1"
+    },
+    {
+      "source": "/apple-tree-day-nursery",
+      "destination": "/api/yearend?page=apple-tree-day-nursery"
+    },
+    {
+      "source": "/apple-tree-day-nursery/preview.jpg",
+      "destination": "/api/yearend?page=apple-tree-day-nursery&image=1"
+    },
+    {
+      "source": "/buchanan-park-nursery",
+      "destination": "/api/yearend?page=buchanan-park-nursery"
+    },
+    {
+      "source": "/buchanan-park-nursery/preview.jpg",
+      "destination": "/api/yearend?page=buchanan-park-nursery&image=1"
     }
   ],
   "redirects": [
