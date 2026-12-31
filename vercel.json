@@ -595,6 +595,22 @@
     {
       "source": "/pendle-taxi/preview.jpg",
       "destination": "/api/yearend?page=pendle-taxi&image=1"
+    },
+    {
+      "source": "/jills-launderette",
+      "destination": "/api/yearend?page=jills-launderette"
+    },
+    {
+      "source": "/jills-launderette/preview.jpg",
+      "destination": "/api/yearend?page=jills-launderette&image=1"
+    },
+    {
+      "source": "/platinum-bar-hire",
+      "destination": "/api/yearend?page=platinum-bar-hire"
+    },
+    {
+      "source": "/platinum-bar-hire/preview.jpg",
+      "destination": "/api/yearend?page=platinum-bar-hire&image=1"
     }
   ],
   "redirects": [
