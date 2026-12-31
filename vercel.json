@@ -491,6 +491,14 @@
     {
       "source": "/little-scribblers/preview.jpg",
       "destination": "/api/yearend?page=little-scribblers&image=1"
+    },
+    {
+      "source": "/lhr-car-services",
+      "destination": "/api/yearend?page=lhr-car-services"
+    },
+    {
+      "source": "/lhr-car-services/preview.jpg",
+      "destination": "/api/yearend?page=lhr-car-services&image=1"
     }
   ],
   "redirects": [
