@@ -435,6 +435,14 @@
     {
       "source": "/sd-smart-designs",
       "destination": "/api/winter-outreach?page=sd-smart-designs"
+    },
+    {
+      "source": "/cbs-build",
+      "destination": "/api/yearend?page=cbs-build"
+    },
+    {
+      "source": "/cbs-build/preview.jpg",
+      "destination": "/api/yearend?page=cbs-build&image=1"
     }
   ],
   "redirects": [
