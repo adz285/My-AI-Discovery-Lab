@@ -627,6 +627,14 @@
     {
       "source": "/coppull-car-commercial/preview.jpg",
       "destination": "/api/yearend?page=coppull-car-commercial&image=1"
+    },
+    {
+      "source": "/db-professionals-construction",
+      "destination": "/api/yearend?page=db-professionals-construction"
+    },
+    {
+      "source": "/db-professionals-construction/preview.jpg",
+      "destination": "/api/yearend?page=db-professionals-construction&image=1"
     }
   ],
   "redirects": [
