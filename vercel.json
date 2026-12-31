@@ -459,6 +459,22 @@
     {
       "source": "/buchanan-park-nursery/preview.jpg",
       "destination": "/api/yearend?page=buchanan-park-nursery&image=1"
+    },
+    {
+      "source": "/warrior-build",
+      "destination": "/api/yearend?page=warrior-build"
+    },
+    {
+      "source": "/warrior-build/preview.jpg",
+      "destination": "/api/yearend?page=warrior-build&image=1"
+    },
+    {
+      "source": "/dj-paving",
+      "destination": "/api/yearend?page=dj-paving"
+    },
+    {
+      "source": "/dj-paving/preview.jpg",
+      "destination": "/api/yearend?page=dj-paving&image=1"
     }
   ],
   "redirects": [
