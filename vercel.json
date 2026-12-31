@@ -611,6 +611,22 @@
     {
       "source": "/platinum-bar-hire/preview.jpg",
       "destination": "/api/yearend?page=platinum-bar-hire&image=1"
+    },
+    {
+      "source": "/bhm-motors",
+      "destination": "/api/yearend?page=bhm-motors"
+    },
+    {
+      "source": "/bhm-motors/preview.jpg",
+      "destination": "/api/yearend?page=bhm-motors&image=1"
+    },
+    {
+      "source": "/coppull-car-commercial",
+      "destination": "/api/yearend?page=coppull-car-commercial"
+    },
+    {
+      "source": "/coppull-car-commercial/preview.jpg",
+      "destination": "/api/yearend?page=coppull-car-commercial&image=1"
     }
   ],
   "redirects": [
