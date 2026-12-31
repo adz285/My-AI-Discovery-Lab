@@ -723,6 +723,30 @@
     {
       "source": "/community-clubhouse-gardens/preview.jpg",
       "destination": "/api/yearend?page=community-clubhouse-gardens&image=1"
+    },
+    {
+      "source": "/elite-doors-windows-derby",
+      "destination": "/api/yearend?page=elite-doors-windows-derby"
+    },
+    {
+      "source": "/elite-doors-windows-derby/preview.jpg",
+      "destination": "/api/yearend?page=elite-doors-windows-derby&image=1"
+    },
+    {
+      "source": "/steve-robinson-windows",
+      "destination": "/api/yearend?page=steve-robinson-windows"
+    },
+    {
+      "source": "/steve-robinson-windows/preview.jpg",
+      "destination": "/api/yearend?page=steve-robinson-windows&image=1"
+    },
+    {
+      "source": "/lorien-windows",
+      "destination": "/api/yearend?page=lorien-windows"
+    },
+    {
+      "source": "/lorien-windows/preview.jpg",
+      "destination": "/api/yearend?page=lorien-windows&image=1"
     }
   ],
   "redirects": [
