@@ -571,6 +571,22 @@
     {
       "source": "/lion-wales/preview.jpg",
       "destination": "/api/yearend?page=lion-wales&image=1"
+    },
+    {
+      "source": "/lw-g-works",
+      "destination": "/api/yearend?page=lw-g-works"
+    },
+    {
+      "source": "/lw-g-works/preview.jpg",
+      "destination": "/api/yearend?page=lw-g-works&image=1"
+    },
+    {
+      "source": "/gme-safety",
+      "destination": "/api/yearend?page=gme-safety"
+    },
+    {
+      "source": "/gme-safety/preview.jpg",
+      "destination": "/api/yearend?page=gme-safety&image=1"
     }
   ],
   "redirects": [
