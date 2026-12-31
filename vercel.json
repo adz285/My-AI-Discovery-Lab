@@ -635,6 +635,38 @@
     {
       "source": "/db-professionals-construction/preview.jpg",
       "destination": "/api/yearend?page=db-professionals-construction&image=1"
+    },
+    {
+      "source": "/clear-choice-solutions",
+      "destination": "/api/yearend?page=clear-choice-solutions"
+    },
+    {
+      "source": "/clear-choice-solutions/preview.jpg",
+      "destination": "/api/yearend?page=clear-choice-solutions&image=1"
+    },
+    {
+      "source": "/twinbrook-windows",
+      "destination": "/api/yearend?page=twinbrook-windows"
+    },
+    {
+      "source": "/twinbrook-windows/preview.jpg",
+      "destination": "/api/yearend?page=twinbrook-windows&image=1"
+    },
+    {
+      "source": "/eastern-windows-newmarket",
+      "destination": "/api/yearend?page=eastern-windows-newmarket"
+    },
+    {
+      "source": "/eastern-windows-newmarket/preview.jpg",
+      "destination": "/api/yearend?page=eastern-windows-newmarket&image=1"
+    },
+    {
+      "source": "/bromham-windows",
+      "destination": "/api/yearend?page=bromham-windows"
+    },
+    {
+      "source": "/bromham-windows/preview.jpg",
+      "destination": "/api/yearend?page=bromham-windows&image=1"
     }
   ],
   "redirects": [
