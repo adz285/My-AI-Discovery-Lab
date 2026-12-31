@@ -12,7 +12,7 @@ document.addEventListener('keydown',e=>{
 const key = 'aidl_cookie_consent_v1';
 function enable() {
   const ga = 'G-7QQ93HP5N6';
-  if (window.gtag) return;
+  if (window.previewOnly || window.gtag) return;
   window.dataLayer = window.dataLayer || [];
   window.gtag = function(){window.dataLayer.push(arguments)};
   window.gtag('js',new Date());
@@ -63,6 +63,7 @@ if (form) {
       }
     }
     const button = form.querySelector('button');
+    if (button.disabled) return;
     button.disabled = true;
     status.textContent = 'Sending…';
     try {
@@ -78,6 +79,7 @@ if (form) {
         form.hidden = true;
         receipt.hidden = false;
         receipt.focus();
+        if (form.elements.entry && window.gtag) window.gtag('event','generate_lead');
       } else {
         location.assign(form.dataset.next);
       }
