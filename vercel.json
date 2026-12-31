@@ -707,6 +707,14 @@
     {
       "source": "/mm-building-roofing/preview.jpg",
       "destination": "/api/yearend?page=mm-building-roofing&image=1"
+    },
+    {
+      "source": "/picky-penelope",
+      "destination": "/api/yearend?page=picky-penelope"
+    },
+    {
+      "source": "/picky-penelope/preview.jpg",
+      "destination": "/api/yearend?page=picky-penelope&image=1"
     }
   ],
   "redirects": [
