@@ -491,6 +491,78 @@
     {
       "source": "/little-scribblers/preview.jpg",
       "destination": "/api/yearend?page=little-scribblers&image=1"
+    },
+    {
+      "source": "/lhr-car-services",
+      "destination": "/api/yearend?page=lhr-car-services"
+    },
+    {
+      "source": "/lhr-car-services/preview.jpg",
+      "destination": "/api/yearend?page=lhr-car-services&image=1"
+    },
+    {
+      "source": "/upton-park-dry-cleaners",
+      "destination": "/api/yearend?page=upton-park-dry-cleaners"
+    },
+    {
+      "source": "/upton-park-dry-cleaners/preview.jpg",
+      "destination": "/api/yearend?page=upton-park-dry-cleaners&image=1"
+    },
+    {
+      "source": "/master-bright",
+      "destination": "/api/yearend?page=master-bright"
+    },
+    {
+      "source": "/master-bright/preview.jpg",
+      "destination": "/api/yearend?page=master-bright&image=1"
+    },
+    {
+      "source": "/modern-hair-saloon",
+      "destination": "/api/yearend?page=modern-hair-saloon"
+    },
+    {
+      "source": "/modern-hair-saloon/preview.jpg",
+      "destination": "/api/yearend?page=modern-hair-saloon&image=1"
+    },
+    {
+      "source": "/dhaka-motors-trading",
+      "destination": "/api/yearend?page=dhaka-motors-trading"
+    },
+    {
+      "source": "/dhaka-motors-trading/preview.jpg",
+      "destination": "/api/yearend?page=dhaka-motors-trading&image=1"
+    },
+    {
+      "source": "/ltb-brickwork",
+      "destination": "/api/yearend?page=ltb-brickwork"
+    },
+    {
+      "source": "/ltb-brickwork/preview.jpg",
+      "destination": "/api/yearend?page=ltb-brickwork&image=1"
+    },
+    {
+      "source": "/rock-groundwork",
+      "destination": "/api/yearend?page=rock-groundwork"
+    },
+    {
+      "source": "/rock-groundwork/preview.jpg",
+      "destination": "/api/yearend?page=rock-groundwork&image=1"
+    },
+    {
+      "source": "/danash-groundworks",
+      "destination": "/api/yearend?page=danash-groundworks"
+    },
+    {
+      "source": "/danash-groundworks/preview.jpg",
+      "destination": "/api/yearend?page=danash-groundworks&image=1"
+    },
+    {
+      "source": "/hanlon-groundworks",
+      "destination": "/api/yearend?page=hanlon-groundworks"
+    },
+    {
+      "source": "/hanlon-groundworks/preview.jpg",
+      "destination": "/api/yearend?page=hanlon-groundworks&image=1"
     }
   ],
   "redirects": [
