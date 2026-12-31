@@ -475,6 +475,22 @@
     {
       "source": "/dj-paving/preview.jpg",
       "destination": "/api/yearend?page=dj-paving&image=1"
+    },
+    {
+      "source": "/red-robin-early-education",
+      "destination": "/api/yearend?page=red-robin-early-education"
+    },
+    {
+      "source": "/red-robin-early-education/preview.jpg",
+      "destination": "/api/yearend?page=red-robin-early-education&image=1"
+    },
+    {
+      "source": "/little-scribblers",
+      "destination": "/api/yearend?page=little-scribblers"
+    },
+    {
+      "source": "/little-scribblers/preview.jpg",
+      "destination": "/api/yearend?page=little-scribblers&image=1"
     }
   ],
   "redirects": [
