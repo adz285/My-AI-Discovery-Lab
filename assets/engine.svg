@@ -29,6 +29,6 @@
 <g stroke="#265aff" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
 <g transform="translate(104 122) rotate(-9)"><use href="#node"/><path d="m-11-12-13 12 13 12M11-12 24 0 11 12M5-21-5 21"/></g>
 <g transform="translate(591 126) rotate(10)"><use href="#node"/><path d="M-4-18Q-1 2 17 4-1 7-4 25-7 7-25 4-7 1-4-18ZM16-24v15m-7-7h14"/></g>
-<g transform="translate(111 444) rotate(8)"><use href="#node"/><rect x="-21" y="-16" width="42" height="32" rx="5"/><path d="M-20-12 0 3 20-12"/></g>
+<g transform="translate(111 444) rotate(8)"><use href="#node"/><path d="M-24-20h8l6 27h25l6-19h-34"/><circle cx="-6" cy="17" r="2.6"/><circle cx="12" cy="17" r="2.6"/></g>
 <g transform="translate(596 440) rotate(-9)"><use href="#node"/><rect x="-22" y="-21" width="16" height="16" rx="4"/><rect x="6" y="6" width="16" height="16" rx="4"/><path d="M-14-4v11q0 7 7 7H6M-5-13H8q6 0 6 7V5"/></g></g>
 </svg>

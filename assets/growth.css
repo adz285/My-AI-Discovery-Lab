@@ -1,0 +1,74 @@
+.sales .frame{grid-template-columns:50% 44%}
+.sales h1,.essay h1{font-size:clamp(43px,4.45vw,64px);line-height:1.06;text-wrap:balance}
+.starting{display:block;margin-top:24px;font-size:17px;letter-spacing:-.025em}
+.sales .action{margin-top:16px}
+.showcase h2{font-size:clamp(26px,2.1vw,34px)!important}
+.sub .showcase .kicker{margin-top:0}
+.compare{display:flex;background:#eff3fc;border-radius:12px;padding:5px;margin:22px 0}
+.compare button{font-size:15px;font-weight:600;width:50%;padding:11px 3px;border-radius:9px;color:#50617b}
+.compare [aria-pressed=true]{color:var(--blue);background:white;box-shadow:0 2px 6px #0c326313}
+.version h3{font-size:20px;letter-spacing:-.026em;line-height:1.35}
+.version p{margin:12px 0!important}
+.three,.reading{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:38px}
+.three article{border-top:1px solid #d8e2f6;padding:26px 12px 0 0}
+.three b{color:var(--blue);font-size:15px}
+.three h3{margin:14px 0 10px}
+.three p,.answers p,.readmore p{line-height:1.68}
+.outcomes h2,.digest h2{max-width:21em;text-wrap:balance}
+.answers,.digest{border-top:1px solid var(--line)}
+.answers .readmore{margin-top:32px}
+.alternatives{display:flex;align-items:center;gap:30px;flex-wrap:wrap;padding-bottom:65px}
+.partner a.readmore{border-radius:18px;background:linear-gradient(135deg,#f6f9ff,#ecf2ff);border:1px solid var(--line);padding:28px;display:flex;flex-direction:column;gap:15px;transition:border-color .2s}
+.readmore small{font-size:13px;color:#35517a;font-weight:600}
+.readmore strong{font-size:clamp(21px,1.75vw,27px);line-height:1.24;letter-spacing:-.04em;text-wrap:pretty}
+.partner .readmore span,.partner .allguides{margin-top:auto;color:#1647c9;font-weight:600;font-size:15px}
+.partner .readmore:hover{border-color:var(--blue)}
+.partner .allguides{display:inline-block;margin-top:26px}
+.library .reading+h2{margin-top:65px}
+.digest .related{margin:24px 0}
+.calculator{background:linear-gradient(115deg,#0b1b3d,#12398d);color:white}
+.calculator .duo{align-items:center}
+.calculator .kicker,.calculator h2 span{color:#a4c7ff}
+.calculator .about{color:#d7e6ff;line-height:1.6}
+.estimate{color:var(--ink);background:white;border-radius:20px;padding:clamp(21px,3vw,40px)}
+.estimate label{display:flex;justify-content:space-between;align-items:center;font-size:16px;gap:15px;font-weight:530;margin-bottom:14px;letter-spacing:-.02em}
+.estimate input{font-size:17px;text-align:center;width:105px;min-width:88px;border:1px solid #b7c9eb;border-radius:9px;padding:11px 0}
+.estimate output{color:#184cdb;font-size:clamp(22px,2vw,30px);letter-spacing:-.045em;font-weight:650;display:block;border-top:1px solid var(--line);padding-top:22px;margin:22px 0 10px;line-height:1.25}
+.estimate small{color:var(--text)}
+.prose{width:min(88%,738px);margin:auto;padding-block:clamp(42px,6vw,84px)}
+.essay p{font-size:clamp(17px,1.48vw,20px);line-height:1.78;margin-top:18px;max-width:none;letter-spacing:-.012em;color:#344561}
+.essay .opening,.essay .mast p{font-size:clamp(19px,1.68vw,23px);color:var(--ink);line-height:1.55;margin-top:0}
+.essay h2{font-size:clamp(28px,2.65vw,38px);margin-top:46px;letter-spacing:-.045em;line-height:1.16}
+.essay blockquote{margin:34px 0 0;background:var(--mist);padding:25px;border-left:4px solid var(--blue);font-weight:570;font-size:19px;letter-spacing:-.03em}
+.sources{margin-top:30px}
+.essay p a,.sources a{color:#1647c9;text-decoration:underline;text-underline-offset:4px}
+.sources a{display:block;margin-top:12px}
+@media(min-width:1021px) and (max-width:1130px){.partner .studio-top nav{gap:18px}}
+@media(max-width:900px){.three,.reading{gap:16px}.partner a.readmore{padding:20px}.partner .sales h1{font-size:41px}}
+@media(max-width:760px){
+.sales .frame,.three,.reading{grid-template-columns:100%}
+.partner .sales h1,.partner .essay h1{font-size:clamp(33px,9.5vw,49px);letter-spacing:-.055em}
+.sales .action{margin-bottom:14px}
+.estimate label{font-size:15px}
+.three article{padding-top:19px}
+.three h3{margin-top:8px}
+.alternatives{gap:12px}
+.answers .readmore{margin-top:20px}
+.essay .mast{padding-bottom:0}
+.sales .showcase{padding:21px}
+.eyeline,.sales .kicker,.outcomes .kicker{letter-spacing:.09em}
+.partner .sales .action{padding-inline:16px;font-size:14px}
+}
+
+#exampleType{font-size:18px;letter-spacing:-.035em;font-weight:660;cursor:pointer;color:var(--ink);background:var(--mist);padding:8px 24px 8px 9px;border-radius:10px}
+.pulse{display:grid;grid-template-columns:42% 50%;justify-content:space-between;align-items:center;padding-block:clamp(55px,6vw,86px);border-bottom:1px solid var(--line)}
+.pulse p{margin:12px 0;max-width:35em}
+.pulse a{color:#174ace;font-weight:600}
+.pulse a:hover{text-decoration:underline}
+.pulse h3{font-size:clamp(23px,2.05vw,30px);line-height:1.22;max-width:22em}
+@media(max-width:760px){.pulse{grid-template-columns:1fr;gap:26px}#exampleType{font-size:16px;padding-right:5px}}
+
+.partner .launch h1{font-size:clamp(48px,5.35vw,74px)}
+.partner .launch{padding-block:clamp(72px,7.3vw,108px)}
+@media(max-width:1020px){.partner .launch h1{font-size:5.65vw}}
+@media(max-width:760px){.partner .launch{padding:40px 0 0}.partner .launch h1{font-size:min(10.6vw,60px)}}

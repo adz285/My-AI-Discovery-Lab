@@ -107,22 +107,49 @@ document.querySelectorAll('a[href="#contact"]').forEach(a=>a.addEventListener('c
   sector.onchange();
   for(const a of document.querySelectorAll('[data-service]')){
     a.onclick=()=>selectQuote(a.dataset.service,a.dataset.source,
-      a.dataset.source==='industry'?sector.value:a.dataset.source==='garage-demo'?'Garages':'');
+      a.dataset.source==='industry'?sector.value:a.dataset.source==='garage-demo'?'Garages':a.dataset.source==='shop-demo'?'Online shops':'');
   }
   const steps=[...document.querySelectorAll('.steps button')];
-  const demo=[
+  const garage=[
     ['New website enquiry','“My brakes squeak. Can I bring the car in on Friday?”','Service request · Friday preferred','Log enquiry'],
     ['Request added to the job list','The service desk gets an alert. A repeat submission flags this request for review instead of adding another job.','Job 024 · Awaiting vehicle details','Prepare a reply'],
     ['Draft ready for review','“Could you share the model of your car and your preferred time on Friday?”','AI draft · Not sent','Review draft'],
     ['Calendar needs attention','The diary check failed. Edit the reply before a member of staff checks availability.','No booking confirmed','Start again']
   ];
+  const shop=[
+    ['Order 1042 · Paid','One navy jacket, size M. The buyer asks, “Will it arrive by Tuesday?”','Friday · 9.42pm','Route order'],
+    ['One jacket reserved','The order ID and exact size reach the packing list. Only one jacket remains, so the stock lead gets an alert.','Dispatch queue · 1 item','Draft a reply'],
+    ['Ready for a human check','“We’ve received your order. We’ll check whether Tuesday delivery is available before confirming a date.”','AI draft · Not sent','Check delivery'],
+    ['Delivery date unconfirmed','The carrier hasn’t confirmed Tuesday. Edit the draft and leave it for the dispatch team.','Staff review needed · Not sent','Start again']
+  ];
+  const enquiry=[
+    ['A new quote request','“Could you give me a price and let me know how soon we could start?”','Website form · 1 new message','Assign enquiry'],
+    ['Added to the quote list','A new row holds the request and contact details. The colleague handling quotes receives an alert.','Assigned · Waiting for details','Prepare a reply'],
+    ['A draft for your team','“Thanks for getting in touch. Could you tell us what you need and when you’d like to start? We’ll check availability and send a price.”','AI draft · Not sent','Review wording'],
+    ['Your team has the final say','Edit the draft below. The request stays open until someone has checked the details and followed up.','Awaiting approval · Not sent','Start again']
+  ];
+  let demo=enquiry;
+  const initialTitle=find('.example h2').innerHTML;
+  const initialBody=find('.example p').textContent;
+  find('#exampleType').onchange=e=>{
+    const retail=e.target.value==='shop';
+    const general=e.target.value==='enquiry';
+    demo=general?enquiry:retail?shop:garage;
+    find('.example h2').innerHTML=general?initialTitle:retail?'It’s 9.42pm.<br><span>You’ve just made a sale.</span>':'A driver needs <span>a brake check.</span>';
+    find('.example p').textContent=general?initialBody:retail?'Follow the order from checkout to dispatch. See how AI helps with a delivery question.':'Follow the request into a job list and see how your team can avoid promising an unavailable slot.';
+    const action=find('.example [data-source]');
+    action.dataset.service=retail?'Ecommerce automation':'Tailored package';
+    action.dataset.source=e.target.value+'-demo';
+    steps[0].textContent=retail?'Order':'Website';
+    stage(0);
+  };
   function stage(n){
     const [title,body,state,action]=demo[n];
     steps.forEach((b,i)=>b.setAttribute('aria-pressed',i===n));
-    find('#stage').innerHTML='<h3>'+title+'</h3><p>'+body+'</p>'+(n===3?'<textarea aria-label="Edit example reply" rows="3">Could you share the model and a time on Friday? We’ll check the diary and get back to you.</textarea>':'')+'<b>'+state+'</b>';
+    find('#stage').innerHTML='<h3>'+title+'</h3><p>'+body+'</p>'+(n===3?'<textarea aria-label="Edit example reply" rows="3">'+demo[2][1].slice(1,-1)+'</textarea>':'')+'<b>'+state+'</b>';
     find('#advance').textContent=action+' →';
     find('#advance').onclick=()=>stage((n+1)%4);
-    if(n!==0)track('demo_step',String(n+1));
+    if(n!==0)track('demo_step',find('#exampleType').value+'-'+(n+1));
   }
   steps.forEach((b,i)=>b.onclick=()=>stage(i));
   stage(0);
