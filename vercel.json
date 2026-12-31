@@ -732,6 +732,16 @@
       "source": "/og-image.png",
       "destination": "/assets/studio-social.jpg",
       "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/:service(website-design|workflow-automation|ai-integration|landing-page-design|api-integration|custom-business-software|email-marketing-automation|ecommerce-websites|websites-for-trades|garage-booking-automation|salon-booking-websites|retail-automation|local-seo|ecommerce-automation)/index.html",
+      "destination": "/:service/",
+      "permanent": true
     }
   ],
   "headers": [

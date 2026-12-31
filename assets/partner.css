@@ -156,3 +156,10 @@
 .question p{margin-top:7px}
 @media(max-width:760px){.partner .quick a{min-height:56px;padding-block:9px}.partner .engine{width:min(84%,370px)}.partner .launch{padding-top:36px}.partner .quick small{margin-left:0}.quick a>span:nth-child(2){flex:1;display:flex;justify-content:space-between;align-items:center}.partner .quick .arr{display:none}.partner .eyeline{font-size:clamp(9px,2.5vw,11px)}}
 @media(max-width:350px){.quick a>span:nth-child(2){display:block}.question .action{padding-inline:12px}}
+
+.local-note{border-top:1px solid #dce3ef;padding-block:clamp(32px,5vw,72px)}
+.partner .local-note h2{font-size:clamp(27px,3vw,40px);margin:14px 0}
+.partner .local-note p{max-width:68ch;line-height:1.65}
+.local-note a,.local-nav a{display:inline-block;color:#1647c9;font-weight:600;margin:16px 20px 0 0;text-decoration:underline;text-underline-offset:4px}
+.local-nav{padding-bottom:42px}
+.essay .concept{display:block;width:100%;height:auto;margin:24px 0;border-radius:16px}
