@@ -715,6 +715,14 @@
     {
       "source": "/picky-penelope/preview.jpg",
       "destination": "/api/yearend?page=picky-penelope&image=1"
+    },
+    {
+      "source": "/community-clubhouse-gardens",
+      "destination": "/api/yearend?page=community-clubhouse-gardens"
+    },
+    {
+      "source": "/community-clubhouse-gardens/preview.jpg",
+      "destination": "/api/yearend?page=community-clubhouse-gardens&image=1"
     }
   ],
   "redirects": [
