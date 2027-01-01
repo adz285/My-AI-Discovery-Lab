@@ -899,6 +899,30 @@
     {
       "source": "/gld-construction/preview.jpg",
       "destination": "/api/yearend?page=gld-construction&image=1"
+    },
+    {
+      "source": "/appleby-windows-and-doors",
+      "destination": "/api/yearend?page=appleby-windows-and-doors"
+    },
+    {
+      "source": "/appleby-windows-and-doors/preview.jpg",
+      "destination": "/api/yearend?page=appleby-windows-and-doors&image=1"
+    },
+    {
+      "source": "/pb-windows",
+      "destination": "/api/yearend?page=pb-windows"
+    },
+    {
+      "source": "/pb-windows/preview.jpg",
+      "destination": "/api/yearend?page=pb-windows&image=1"
+    },
+    {
+      "source": "/waterford-glazing",
+      "destination": "/api/yearend?page=waterford-glazing"
+    },
+    {
+      "source": "/waterford-glazing/preview.jpg",
+      "destination": "/api/yearend?page=waterford-glazing&image=1"
     }
   ],
   "redirects": [
