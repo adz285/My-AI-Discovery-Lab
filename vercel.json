@@ -843,6 +843,22 @@
     {
       "source": "/evs-motors-llanelli/preview.jpg",
       "destination": "/api/yearend?page=evs-motors-llanelli&image=1"
+    },
+    {
+      "source": "/first-trade-windows",
+      "destination": "/api/yearend?page=first-trade-windows"
+    },
+    {
+      "source": "/first-trade-windows/preview.jpg",
+      "destination": "/api/yearend?page=first-trade-windows&image=1"
+    },
+    {
+      "source": "/crystal-windows-south-wales",
+      "destination": "/api/yearend?page=crystal-windows-south-wales"
+    },
+    {
+      "source": "/crystal-windows-south-wales/preview.jpg",
+      "destination": "/api/yearend?page=crystal-windows-south-wales&image=1"
     }
   ],
   "redirects": [
