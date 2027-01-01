@@ -747,6 +747,54 @@
     {
       "source": "/lorien-windows/preview.jpg",
       "destination": "/api/yearend?page=lorien-windows&image=1"
+    },
+    {
+      "source": "/beckys-bakery-blackburn",
+      "destination": "/api/yearend?page=beckys-bakery-blackburn"
+    },
+    {
+      "source": "/beckys-bakery-blackburn/preview.jpg",
+      "destination": "/api/yearend?page=beckys-bakery-blackburn&image=1"
+    },
+    {
+      "source": "/admiral-windows-fire-escapes",
+      "destination": "/api/yearend?page=admiral-windows-fire-escapes"
+    },
+    {
+      "source": "/admiral-windows-fire-escapes/preview.jpg",
+      "destination": "/api/yearend?page=admiral-windows-fire-escapes&image=1"
+    },
+    {
+      "source": "/first-choice-downham",
+      "destination": "/api/yearend?page=first-choice-downham"
+    },
+    {
+      "source": "/first-choice-downham/preview.jpg",
+      "destination": "/api/yearend?page=first-choice-downham&image=1"
+    },
+    {
+      "source": "/k-cal-plastics",
+      "destination": "/api/yearend?page=k-cal-plastics"
+    },
+    {
+      "source": "/k-cal-plastics/preview.jpg",
+      "destination": "/api/yearend?page=k-cal-plastics&image=1"
+    },
+    {
+      "source": "/unit-glass-radstock",
+      "destination": "/api/yearend?page=unit-glass-radstock"
+    },
+    {
+      "source": "/unit-glass-radstock/preview.jpg",
+      "destination": "/api/yearend?page=unit-glass-radstock&image=1"
+    },
+    {
+      "source": "/cd-copland-motors",
+      "destination": "/api/yearend?page=cd-copland-motors"
+    },
+    {
+      "source": "/cd-copland-motors/preview.jpg",
+      "destination": "/api/yearend?page=cd-copland-motors&image=1"
     }
   ],
   "redirects": [
