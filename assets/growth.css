@@ -72,3 +72,5 @@
 .partner .launch{padding-block:clamp(72px,7.3vw,108px)}
 @media(max-width:1020px){.partner .launch h1{font-size:5.65vw}}
 @media(max-width:760px){.partner .launch{padding:40px 0 0}.partner .launch h1{font-size:min(10.6vw,60px)}}
+
+.try-guide a{display:inline-block;color:#1647c9;font-size:15px;font-weight:600;line-height:1.5;padding-block:12px;text-underline-offset:4px;text-decoration:underline}
