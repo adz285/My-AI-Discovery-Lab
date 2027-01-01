@@ -883,6 +883,22 @@
     {
       "source": "/cerney-motor-services/preview.jpg",
       "destination": "/api/yearend?page=cerney-motor-services&image=1"
+    },
+    {
+      "source": "/dennis-goulding",
+      "destination": "/api/yearend?page=dennis-goulding"
+    },
+    {
+      "source": "/dennis-goulding/preview.jpg",
+      "destination": "/api/yearend?page=dennis-goulding&image=1"
+    },
+    {
+      "source": "/gld-construction",
+      "destination": "/api/yearend?page=gld-construction"
+    },
+    {
+      "source": "/gld-construction/preview.jpg",
+      "destination": "/api/yearend?page=gld-construction&image=1"
     }
   ],
   "redirects": [
