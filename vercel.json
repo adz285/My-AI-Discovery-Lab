@@ -859,6 +859,14 @@
     {
       "source": "/crystal-windows-south-wales/preview.jpg",
       "destination": "/api/yearend?page=crystal-windows-south-wales&image=1"
+    },
+    {
+      "source": "/odonovan-brothers",
+      "destination": "/api/yearend?page=odonovan-brothers"
+    },
+    {
+      "source": "/odonovan-brothers/preview.jpg",
+      "destination": "/api/yearend?page=odonovan-brothers&image=1"
     }
   ],
   "redirects": [
