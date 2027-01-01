@@ -867,6 +867,22 @@
     {
       "source": "/odonovan-brothers/preview.jpg",
       "destination": "/api/yearend?page=odonovan-brothers&image=1"
+    },
+    {
+      "source": "/gsm-motor-mechanics",
+      "destination": "/api/yearend?page=gsm-motor-mechanics"
+    },
+    {
+      "source": "/gsm-motor-mechanics/preview.jpg",
+      "destination": "/api/yearend?page=gsm-motor-mechanics&image=1"
+    },
+    {
+      "source": "/cerney-motor-services",
+      "destination": "/api/yearend?page=cerney-motor-services"
+    },
+    {
+      "source": "/cerney-motor-services/preview.jpg",
+      "destination": "/api/yearend?page=cerney-motor-services&image=1"
     }
   ],
   "redirects": [
