@@ -795,6 +795,54 @@
     {
       "source": "/cd-copland-motors/preview.jpg",
       "destination": "/api/yearend?page=cd-copland-motors&image=1"
+    },
+    {
+      "source": "/wolf-garage-hale",
+      "destination": "/api/yearend?page=wolf-garage-hale"
+    },
+    {
+      "source": "/wolf-garage-hale/preview.jpg",
+      "destination": "/api/yearend?page=wolf-garage-hale&image=1"
+    },
+    {
+      "source": "/manic-mechanic-18",
+      "destination": "/api/yearend?page=manic-mechanic-18"
+    },
+    {
+      "source": "/manic-mechanic-18/preview.jpg",
+      "destination": "/api/yearend?page=manic-mechanic-18&image=1"
+    },
+    {
+      "source": "/vickers-motors-thetford",
+      "destination": "/api/yearend?page=vickers-motors-thetford"
+    },
+    {
+      "source": "/vickers-motors-thetford/preview.jpg",
+      "destination": "/api/yearend?page=vickers-motors-thetford&image=1"
+    },
+    {
+      "source": "/am-citroen-care",
+      "destination": "/api/yearend?page=am-citroen-care"
+    },
+    {
+      "source": "/am-citroen-care/preview.jpg",
+      "destination": "/api/yearend?page=am-citroen-care&image=1"
+    },
+    {
+      "source": "/hillfield-garage-selsey",
+      "destination": "/api/yearend?page=hillfield-garage-selsey"
+    },
+    {
+      "source": "/hillfield-garage-selsey/preview.jpg",
+      "destination": "/api/yearend?page=hillfield-garage-selsey&image=1"
+    },
+    {
+      "source": "/evs-motors-llanelli",
+      "destination": "/api/yearend?page=evs-motors-llanelli"
+    },
+    {
+      "source": "/evs-motors-llanelli/preview.jpg",
+      "destination": "/api/yearend?page=evs-motors-llanelli&image=1"
     }
   ],
   "redirects": [
