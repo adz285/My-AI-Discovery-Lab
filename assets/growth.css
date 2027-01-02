@@ -74,3 +74,6 @@
 @media(max-width:760px){.partner .launch{padding:40px 0 0}.partner .launch h1{font-size:min(10.6vw,60px)}}
 
 .try-guide a{display:inline-block;color:#1647c9;font-size:15px;font-weight:600;line-height:1.5;padding-block:12px;text-underline-offset:4px;text-decoration:underline}
+
+#workflow-task{margin-top:16px;width:100%;font:inherit;font-size:16px;background:white;color:var(--ink);padding:12px;border:1px solid #b7c9eb;border-radius:9px}
+.workflow-link:not([hidden]){display:block;margin-top:18px;font-weight:600;color:#184cdb}
